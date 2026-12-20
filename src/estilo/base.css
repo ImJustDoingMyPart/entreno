@@ -1,0 +1,851 @@
+/* Hoja de estructura, con el sistema visual de maestro (~/Proyectos/maestro, web/static/maestro.css):
+ * Material 3 con Google Sans Flex, íconos de Material Symbols, botones de 40 px en píldora, cajas
+ * de radio 8 y capas de estado al 8 y 12 %. Agnóstica de color: solo roles de temas.css.
+ *
+ * Una escala cerrada: espacios, radios, tipos, íconos, opacidades y duraciones salen del :root de
+ * abajo. Fuera de ese bloque no se escribe un número suelto en gap, padding, margin, border-radius,
+ * font, opacity o transition, ni un color a mano, en esta hoja ni en los <style> de los componentes.
+ * Si ningún valor sirve, se agrega uno a la escala.
+ *
+ * Familias (lo que se vive como el mismo tipo de cosa se ve igual, y se declara una sola vez acá):
+ *   Cajas       .tarjeta (y .tarjeta.foco, la que tiene la atención)
+ *   Filas       .renglones > .renglon (y .abierta, la que se está editando)
+ *   Flotantes   .flotante con .opcion: Menu.svelte y la lista de Desplegable.svelte
+ *   Controles   .btn, .icon-btn, .segmentado, .chip, .insignia, .interruptor, campos
+ *   Avisos      .aviso (warn, .alto, .info)
+ *   Progreso    .barra */
+
+/* Íconos: Material Symbols Outlined (el archivo de Beer CSS 5.0.3 que usa maestro, con eje FILL).
+ * block en vez de swap: con swap, mientras la fuente no llega se lee el nombre ("arrow_back"). */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(./fuentes/material-symbols-outlined.woff2) format('woff2');
+}
+
+/* ---------- Escala ---------- */
+:root {
+  --font: 'Google Sans Flex Variable', 'Google Sans', Roboto, 'Noto Sans', system-ui, sans-serif;
+  --mono: ui-monospace, 'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  /* Espacio: grilla de 4 px. hair es la unión de 2 px. */
+  --sp-hair: 0.125rem;
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-16: 4rem;
+
+  /* Radios. m: todo lo que es una caja o un chip; s: los campos; full: píldoras y círculos. */
+  --r-xs: 0.125rem;
+  --r-s: 0.25rem;
+  --r-m: 0.5rem;
+  --r-l: 0.75rem;
+  --r-xl: 1rem;
+  --r-full: 999px;
+
+  /* Tipos, por rol (escala de M3, más body-s de 13 px). display es la cifra grande: el reloj del
+   * descanso, el objetivo de la serie. */
+  --type-display: 400 3.5rem/1 var(--font);
+  --type-headline: 400 1.75rem/2.25rem var(--font);
+  --type-headline-s: 400 1.5rem/2rem var(--font);
+  --type-title-l: 500 1.375rem/1.75rem var(--font);
+  --type-title-m: 500 1rem/1.5rem var(--font);
+  --type-label-l: 500 0.875rem/1.25rem var(--font);
+  --type-label-m: 500 0.8125rem/1.25rem var(--font);
+  --type-label-s: 500 0.75rem/1rem var(--font);
+  --type-body-l: 400 1rem/1.5rem var(--font);
+  --type-body-m: 400 0.875rem/1.25rem var(--font);
+  --type-body-s: 400 0.8125rem/1.25rem var(--font);
+  --type-caption: 400 0.75rem/1rem var(--font);
+  --type-badge: 600 0.6875rem/1.25rem var(--font);
+  --type-mono: 400 0.875rem/1.25rem var(--mono);
+  /* La línea de la prescripción mientras se escribe. */
+  --type-prescripcion: 500 1.125rem/1.75rem var(--mono);
+
+  /* Íconos. El <i> mide 1em de lado. */
+  --icon-xs: 1rem;
+  --icon-s: 1.125rem;
+  --icon-m: 1.25rem;
+  --icon-l: 1.375rem;
+  --icon-xl: 1.5rem;
+  --icon-xxl: 2rem;
+
+  /* Opacidades: hover y press son las capas de estado de M3; tint, un fondo teñido con un color;
+   * faded, lo saltado o archivado; soft, un texto apenas atenuado. */
+  --a-hover: 8%;
+  --a-press: 12%;
+  --a-tint: 16%;
+  --a-disabled: 38%;
+  --a-faded: 40%;
+  --a-soft: 80%;
+
+  /* Movimiento: la curva estándar de M3. */
+  --dur-s: 150ms;
+  --dur-m: 200ms;
+  --dur-l: 300ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  /* El rebote del sello. */
+  --ease-rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Alto de la barra de navegación de abajo (M3: 80 px). */
+  --alto-nav: 5rem;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: var(--type-body-m);
+  letter-spacing: 0.0125rem;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font: var(--type-headline);
+}
+
+h2 {
+  font: var(--type-title-l);
+}
+
+h3 {
+  font: var(--type-title-m);
+}
+
+p {
+  margin: 0;
+}
+
+code {
+  font: var(--type-mono);
+}
+
+/* Material Symbols: el nombre del ícono como ligadura. */
+i {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: var(--icon-xl);
+  inline-size: 1em;
+  block-size: 1em;
+  line-height: 1;
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+i.lleno {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* El atributo hidden le gana a cualquier display de una familia (si no, un input oculto se ve). */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Desplazamiento ---------- */
+/* Sin flechas ni riel: un pulgar redondeado y separado del borde. */
+::-webkit-scrollbar {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  min-block-size: 2rem;
+  border: 0.25rem solid transparent;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--on-surface-variant) var(--a-disabled), transparent) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--on-surface-variant) var(--a-soft), transparent) padding-box;
+}
+
+/* La lista de un desplegable no recibe las reglas de arriba: hay que nombrarla. Van aparte para que
+ * un navegador sin ::picker no descarte también las generales. Los márgenes del riel esquivan la curva
+ * de las esquinas. */
+select::picker(select)::-webkit-scrollbar {
+  inline-size: 0.75rem;
+}
+
+select::picker(select)::-webkit-scrollbar-button {
+  display: none;
+}
+
+select::picker(select)::-webkit-scrollbar-track {
+  margin-block: var(--sp-2);
+  background: transparent;
+}
+
+select::picker(select)::-webkit-scrollbar-thumb {
+  min-block-size: 2rem;
+  border: 0.25rem solid transparent;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--on-surface-variant) var(--a-disabled), transparent) padding-box;
+}
+
+/* Firefox no tiene esos pseudoelementos. No va suelto: en Chrome anularía lo de arriba. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--outline) transparent;
+  }
+}
+
+/* ---------- Texto ---------- */
+.tenue {
+  color: var(--on-surface-variant);
+}
+
+.chico {
+  font: var(--type-body-s);
+}
+
+.mini {
+  font: var(--type-caption);
+}
+
+/* Lo que antes llevaba el degradé: el dato principal de una caja, en el color primario. */
+.acento {
+  color: var(--primary);
+}
+
+.error {
+  color: var(--error);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Disposición ---------- */
+.fila {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.pila {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.crece {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Cajas ---------- */
+.tarjeta {
+  border-radius: var(--r-m);
+  background: var(--surface-container-low);
+  padding: var(--sp-4);
+}
+
+/* La caja que tiene la atención: la próxima sesión, la serie actual, el descanso. */
+.tarjeta.foco {
+  background: var(--surface-container-high);
+}
+
+/* Una caja que es un botón (una carrera sugerida, un ejercicio de la lista). */
+button.tarjeta {
+  display: grid;
+  width: 100%;
+  text-align: left;
+}
+
+/* ---------- Controles ---------- */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+/* Un <button> sin clase no tiene forma: la forma la dan .btn, .icon-btn, .chip o la caja. */
+button {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: inherit;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* Botón de sello: píldora de 40 px con el ícono en un círculo propio, pegado al borde. Todo botón con
+ * texto lleva ícono (lo controla botones.test.ts). Sin variante es tonal; .primario es el relleno,
+ * .plano el secundario sin fondo y .peligro el de error. .chico mide 32 px y .grande 56, con el texto
+ * centrado. .solo es el de puro ícono, sin sello. Al pasar, el sello crece, y el que lleva <i class="gira">
+ * (solo íconos que girados dicen lo mismo) rota un cuarto de vuelta. */
+.btn {
+  --sello: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  block-size: 2.5rem;
+  min-inline-size: 0;
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-full);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font: var(--type-label-l);
+  letter-spacing: 0.00625rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn:not(.solo):has(> i:first-child) {
+  padding-inline-start: var(--sp-1);
+}
+
+.btn:not(.solo) > i:first-child {
+  display: grid;
+  place-items: center;
+  inline-size: var(--sello);
+  block-size: var(--sello);
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, currentColor var(--a-tint), transparent);
+  font-size: var(--icon-s);
+  transition: transform var(--dur-l) var(--ease-rebote);
+}
+
+.btn:not(.solo):not(:disabled):hover > i:first-child {
+  transform: scale(1.1);
+}
+
+.btn:not(.solo):not(:disabled):hover > i.gira:first-child {
+  transform: rotate(90deg);
+}
+
+.btn.primario {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn.plano {
+  background: transparent;
+  color: var(--primary);
+}
+
+.btn.peligro {
+  background: var(--error);
+  color: var(--on-error);
+}
+
+.btn.plano.peligro {
+  background: transparent;
+  color: var(--error);
+}
+
+.btn.chico {
+  --sello: 1.5rem;
+  gap: var(--sp-2);
+  block-size: 2rem;
+  padding: 0 var(--sp-3);
+}
+
+.btn.chico:not(.solo) > i:first-child {
+  font-size: var(--icon-xs);
+}
+
+.btn.grande {
+  --sello: 2.75rem;
+  position: relative;
+  block-size: 3.5rem;
+  padding: 0 var(--sp-16);
+  font: var(--type-title-m);
+}
+
+.btn.grande > i:first-child {
+  position: absolute;
+  inset-inline-start: var(--sp-2);
+  font-size: var(--icon-l);
+}
+
+.btn:disabled {
+  background: color-mix(in srgb, var(--on-surface) var(--a-press), transparent);
+  color: color-mix(in srgb, var(--on-surface) var(--a-disabled), transparent);
+}
+
+.btn.plano:disabled {
+  background: transparent;
+}
+
+/* Botón circular de 40 px con un ícono de 22. .tonal lo rellena. */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--r-full);
+  color: var(--on-surface-variant);
+}
+
+.icon-btn > i {
+  font-size: var(--icon-l);
+}
+
+.icon-btn.chico {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.icon-btn.chico > i {
+  font-size: var(--icon-m);
+}
+
+.icon-btn.tonal {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.icon-btn.peligro {
+  color: var(--error);
+}
+
+.icon-btn:disabled {
+  opacity: var(--a-disabled);
+}
+
+/* Selector de una opción entre varias: las puntas del grupo redondas y las uniones con radio chico;
+ * el elegido se redondea entero y se rellena. */
+.segmentado {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--sp-hair);
+}
+
+.segmentado > button {
+  block-size: 2.5rem;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-m);
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  font: var(--type-label-l);
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    border-radius var(--dur-m) var(--ease),
+    background-color var(--dur-m) var(--ease);
+}
+
+.segmentado > button:first-child {
+  border-start-start-radius: var(--r-full);
+  border-end-start-radius: var(--r-full);
+}
+
+.segmentado > button:last-child {
+  border-start-end-radius: var(--r-full);
+  border-end-end-radius: var(--r-full);
+}
+
+.segmentado > button.activa {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  border-radius: var(--r-full);
+}
+
+/* Chip de filtro: 32 px, borde sin elegir, tonal y con la tilde elegido. Variantes, zonas con
+ * agujetas, tipo de carrera, series del play. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  block-size: 2rem;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-m);
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
+  color: var(--on-surface-variant);
+  font: var(--type-label-l);
+  white-space: nowrap;
+}
+
+.chip > i {
+  font-size: var(--icon-s);
+}
+
+.chip:has(> i:first-child) {
+  padding-inline-start: var(--sp-2);
+}
+
+.chip.elegido {
+  box-shadow: none;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+/* Insignia: una etiqueta corta en una píldora (nivel del ejercicio, tipo de carrera). */
+.insignia {
+  display: inline-block;
+  flex: none;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-full);
+  font: var(--type-badge);
+  letter-spacing: 0.03rem;
+  background: var(--surface-container-highest);
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+
+.insignia.basico,
+.insignia.fuerte {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.insignia.secundario {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+/* Capa de estado de M3: el color del contenido, al 8 % al pasar y al 12 % al apretar. */
+:is(.btn, .icon-btn, .chip, .segmentado > button, button.tarjeta)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-s) var(--ease);
+}
+
+:is(.btn, .icon-btn, .chip, .segmentado > button, button.tarjeta):hover::after {
+  opacity: var(--a-hover);
+}
+
+:is(.btn, .icon-btn, .chip, .segmentado > button, button.tarjeta):active::after {
+  opacity: var(--a-press);
+}
+
+:is(.btn, .icon-btn):disabled::after {
+  display: none;
+}
+
+/* Campos: el text field con borde de M3, compacto (40 px). */
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-block-size: 2.5rem;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--outline);
+  border-radius: var(--r-s);
+  background: transparent;
+  font: var(--type-body-l);
+  transition: border-color var(--dur-s) var(--ease);
+}
+
+/* El select tiene su forma en src/componentes/Desplegable.svelte, el único de la app. */
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type='file'] {
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  font: var(--type-body-s);
+}
+
+input[type='file']::file-selector-button {
+  margin-inline-end: var(--sp-3);
+  block-size: 2.5rem;
+  padding: 0 var(--sp-6);
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font: var(--type-label-l);
+  cursor: pointer;
+}
+
+input[type='checkbox'] {
+  display: inline-block;
+  width: 1.125rem;
+  min-block-size: 0;
+  block-size: 1.125rem;
+  margin: 0 var(--sp-1);
+  padding: 0;
+  flex: none;
+  accent-color: var(--primary);
+}
+
+input[type='checkbox']:focus {
+  box-shadow: none;
+}
+
+label.campo,
+div.campo {
+  display: grid;
+  gap: var(--sp-1);
+  font: var(--type-label-m);
+  color: var(--on-surface-variant);
+}
+
+label.campo > :is(input, select, textarea),
+div.campo > :is(input, select, textarea) {
+  color: var(--on-surface);
+}
+
+/* Una opción con casilla: toda la fila se toca. */
+label.fila:has(> input[type='checkbox']) {
+  min-block-size: 2.5rem;
+  cursor: pointer;
+}
+
+/* ---------- Avisos ---------- */
+.aviso {
+  padding: var(--sp-3) var(--sp-4);
+  background: color-mix(in srgb, var(--status-warn) var(--a-tint), var(--surface-container));
+  color: var(--on-surface);
+}
+
+.aviso.alto {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+.aviso.info {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+/* ---------- Progreso ---------- */
+/* Barra de uso de maestro: 6 px, redondeada, con el riel tonal de M3. */
+.barra {
+  block-size: 0.375rem;
+  border-radius: var(--r-full);
+  background: var(--surface-container-highest);
+  overflow: hidden;
+}
+
+.barra > div {
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: width var(--dur-l) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
+}
+
+/* ---------- Flotantes ---------- */
+/* El menú de tres puntos y la lista de un desplegable: la caja flotante de maestro. El resaltado de
+ * cada opción queda a --sp-1 del borde y su radio es el de la caja menos esa distancia. */
+.flotante {
+  padding: var(--sp-1);
+  border: 0;
+  border-radius: var(--r-l);
+  background: var(--surface-container-highest);
+  color: var(--on-surface);
+  box-shadow: var(--sombra);
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0 var(--sp-3) 0 var(--sp-2);
+  border-radius: var(--r-m);
+  font: var(--type-body-m);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.opcion > i {
+  color: var(--on-surface-variant);
+  font-size: var(--icon-m);
+}
+
+.opcion[aria-checked='true'] {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+/* ---------- Listas de filas ---------- */
+/* Una lista para leer: nombre, detalle chico y un valor a la derecha. Al tocar una fila que se edita,
+ * se reemplaza por .abierta. .superserie une la fila con la de arriba con un riel. */
+.renglones {
+  display: grid;
+}
+
+.renglon {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  padding: var(--sp-2) var(--sp-1);
+  border-block-start: 1px solid var(--outline-variant);
+  text-align: left;
+}
+
+.renglones > :first-child {
+  border-block-start: 0;
+}
+
+.renglon > .texto {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+
+.renglon small {
+  color: var(--on-surface-variant);
+  font: var(--type-body-s);
+}
+
+.renglon > .valor {
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.renglon.superserie {
+  border-block-start: 0;
+  border-inline-start: 2px solid var(--primary);
+  padding-inline-start: var(--sp-3);
+}
+
+.abierta {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-1) calc(-1 * var(--sp-2));
+  padding: var(--sp-2) var(--sp-3) var(--sp-3);
+  border-radius: var(--r-m);
+  background: var(--surface-container-highest);
+}
+
+:is(button.renglon, .opcion)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-s) var(--ease);
+}
+
+:is(button.renglon, .opcion):hover::after {
+  opacity: var(--a-hover);
+}
+
+:is(button.renglon, .opcion):active::after {
+  opacity: var(--a-press);
+}
+
+/* ---------- Interruptor ---------- */
+/* El switch de M3, sobre un checkbox: para encender o apagar un ajuste. */
+input[type='checkbox'].interruptor {
+  appearance: none;
+  position: relative;
+  inline-size: 3.25rem;
+  block-size: 2rem;
+  margin: 0;
+  border: 2px solid var(--outline);
+  border-radius: var(--r-full);
+  background: var(--surface-container-highest);
+  cursor: pointer;
+  transition: background-color var(--dur-m) var(--ease);
+}
+
+.interruptor::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.375rem;
+  inset-inline-start: 0.375rem;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: var(--r-full);
+  background: var(--outline);
+  transition: transform var(--dur-l) var(--ease-rebote);
+}
+
+input[type='checkbox'].interruptor:checked {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.interruptor:checked::before {
+  background: var(--on-primary);
+  transform: translateX(1.25rem) scale(1.5);
+}
+
+input[type='checkbox'].interruptor:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

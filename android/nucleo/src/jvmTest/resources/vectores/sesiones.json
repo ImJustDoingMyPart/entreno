@@ -1,0 +1,2762 @@
+{
+ "ajustes": {
+  "pesoCorporal": 79,
+  "incremento": 2.5,
+  "barra": 20,
+  "discoCalentamiento": 10,
+  "tema": "sistema",
+  "descanso": {
+   "basico": 240,
+   "secundario": 180,
+   "accesorio": 120,
+   "superserie": 30,
+   "cambio": 300
+  },
+  "sonido": true,
+  "vibracion": true,
+  "aviso": true,
+  "avisoCalentamiento": true
+ },
+ "pasos": [
+  {
+   "k": 0,
+   "plantillaId": "00000000-0000-4000-8000-000000000032",
+   "recortar": false,
+   "orden": [
+    {
+     "item": 0,
+     "serie": 0
+    },
+    {
+     "item": 0,
+     "serie": 1
+    },
+    {
+     "item": 0,
+     "serie": 2
+    },
+    {
+     "item": 1,
+     "serie": 0
+    },
+    {
+     "item": 1,
+     "serie": 1
+    },
+    {
+     "item": 1,
+     "serie": 2
+    },
+    {
+     "item": 2,
+     "serie": 0
+    },
+    {
+     "item": 2,
+     "serie": 1
+    }
+   ],
+   "armada": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000033",
+     "ejercicioId": "00000000-0000-4000-8000-000000000001",
+     "prescripcion": "3x1-3@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 160
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 160
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 160
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000034",
+     "ejercicioId": "00000000-0000-4000-8000-000000000002",
+     "prescripcion": "3x1-3@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 105
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 105
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 105
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000035",
+     "ejercicioId": "00000000-0000-4000-8000-000000000009",
+     "prescripcion": "2x5-8@8-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 12.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 12.5
+       },
+       "hecho": null
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000033",
+     "ejercicioId": "00000000-0000-4000-8000-000000000001",
+     "prescripcion": "3x1-3@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 160
+       },
+       "hecho": {
+        "peso": 160,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1793624460000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 157.5
+       },
+       "hecho": {
+        "peso": 157.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793624520000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 157.5
+       },
+       "hecho": {
+        "peso": 157.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793624580000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000034",
+     "ejercicioId": "00000000-0000-4000-8000-000000000002",
+     "prescripcion": "3x1-3@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 105
+       },
+       "hecho": {
+        "peso": 105,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1793624640000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 102.5
+       },
+       "hecho": {
+        "peso": 102.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793624700000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 102.5
+       },
+       "hecho": {
+        "peso": 102.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793624760000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000035",
+     "ejercicioId": "00000000-0000-4000-8000-000000000009",
+     "prescripcion": "2x5-8@8-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 12.5
+       },
+       "hecho": {
+        "peso": 12.5,
+        "reps": 8,
+        "rpe": 9.5,
+        "ts": 1793624820000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 10
+       },
+       "hecho": {
+        "peso": 10,
+        "reps": 8,
+        "rpe": 9,
+        "ts": 1793624880000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": 1,
+   "plantillaId": "00000000-0000-4000-8000-000000000037",
+   "recortar": false,
+   "orden": [
+    {
+     "item": 0,
+     "serie": 0
+    },
+    {
+     "item": 0,
+     "serie": 1
+    },
+    {
+     "item": 0,
+     "serie": 2
+    },
+    {
+     "item": 0,
+     "serie": 3
+    },
+    {
+     "item": 1,
+     "serie": 0
+    },
+    {
+     "item": 1,
+     "serie": 1
+    },
+    {
+     "item": 1,
+     "serie": 2
+    },
+    {
+     "item": 1,
+     "serie": 3
+    },
+    {
+     "item": 2,
+     "serie": 0
+    },
+    {
+     "item": 2,
+     "serie": 1
+    },
+    {
+     "item": 3,
+     "serie": 0
+    }
+   ],
+   "armada": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000038",
+     "ejercicioId": "00000000-0000-4000-8000-000000000003",
+     "prescripcion": "2x1-3@7-9, 2x3-5@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 215
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 215
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 202.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 202.5
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000039",
+     "ejercicioId": "00000000-0000-4000-8000-000000000004",
+     "prescripcion": "2x3-6@7-9, 2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000040",
+     "ejercicioId": "00000000-0000-4000-8000-000000000006",
+     "prescripcion": "2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000041",
+     "ejercicioId": "00000000-0000-4000-8000-000000000012",
+     "prescripcion": "amrap",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": null
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000038",
+     "ejercicioId": "00000000-0000-4000-8000-000000000003",
+     "prescripcion": "2x1-3@7-9, 2x3-5@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 215
+       },
+       "hecho": {
+        "peso": 215,
+        "reps": 1,
+        "rpe": 9.5,
+        "ts": 1793797260000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 210
+       },
+       "hecho": {
+        "peso": 210,
+        "reps": 1,
+        "rpe": 9,
+        "ts": 1793797320000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 172.5
+       },
+       "hecho": {
+        "peso": 172.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793797380000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 172.5
+       },
+       "hecho": {
+        "peso": 172.5,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1793797440000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000039",
+     "ejercicioId": "00000000-0000-4000-8000-000000000004",
+     "prescripcion": "2x3-6@7-9, 2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793797500000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793797560000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 80
+       },
+       "hecho": {
+        "peso": 80,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1793797620000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 77.5
+       },
+       "hecho": {
+        "peso": 77.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793797680000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000040",
+     "ejercicioId": "00000000-0000-4000-8000-000000000006",
+     "prescripcion": "2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793797740000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1793797800000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000041",
+     "ejercicioId": "00000000-0000-4000-8000-000000000012",
+     "prescripcion": "amrap",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 12,
+        "rpe": 8,
+        "ts": 1793797860000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": 2,
+   "plantillaId": "00000000-0000-4000-8000-000000000042",
+   "recortar": false,
+   "orden": [
+    {
+     "item": 0,
+     "serie": 0
+    },
+    {
+     "item": 0,
+     "serie": 1
+    },
+    {
+     "item": 1,
+     "serie": 0
+    },
+    {
+     "item": 1,
+     "serie": 1
+    },
+    {
+     "item": 2,
+     "serie": 0
+    },
+    {
+     "item": 2,
+     "serie": 1
+    },
+    {
+     "item": 3,
+     "serie": 0
+    },
+    {
+     "item": 3,
+     "serie": 1
+    }
+   ],
+   "armada": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000043",
+     "ejercicioId": "00000000-0000-4000-8000-000000000001",
+     "prescripcion": "2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 135
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 135
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000044",
+     "ejercicioId": "00000000-0000-4000-8000-000000000028",
+     "prescripcion": "2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 135
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 135
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000045",
+     "ejercicioId": "00000000-0000-4000-8000-000000000002",
+     "prescripcion": "2x6@7-9 +cluster 20s # de a 2",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 87.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 87.5
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000046",
+     "ejercicioId": "00000000-0000-4000-8000-000000000029",
+     "prescripcion": "2x3-5@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": null
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": null
+       },
+       "hecho": null
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000043",
+     "ejercicioId": "00000000-0000-4000-8000-000000000001",
+     "prescripcion": "2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 135
+       },
+       "hecho": {
+        "peso": 135,
+        "reps": 6,
+        "rpe": 9.5,
+        "ts": 1793970060000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 132.5
+       },
+       "hecho": {
+        "peso": 132.5,
+        "reps": 6,
+        "rpe": 9,
+        "ts": 1793970120000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000044",
+     "ejercicioId": "00000000-0000-4000-8000-000000000028",
+     "prescripcion": "2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 135
+       },
+       "hecho": {
+        "peso": 135,
+        "reps": 6,
+        "rpe": 9,
+        "ts": 1793970180000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 135
+       },
+       "hecho": {
+        "peso": 135,
+        "reps": 6,
+        "rpe": 9.5,
+        "ts": 1793970240000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000045",
+     "ejercicioId": "00000000-0000-4000-8000-000000000002",
+     "prescripcion": "2x6@7-9 +cluster 20s # de a 2",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 87.5
+       },
+       "hecho": {
+        "peso": 87.5,
+        "reps": 6,
+        "rpe": 9,
+        "ts": 1793970300000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 87.5
+       },
+       "hecho": {
+        "peso": 87.5,
+        "reps": 6,
+        "rpe": 9,
+        "ts": 1793970360000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000046",
+     "ejercicioId": "00000000-0000-4000-8000-000000000029",
+     "prescripcion": "2x3-5@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": null
+       },
+       "hecho": {
+        "peso": 40,
+        "reps": 5,
+        "rpe": 9.5,
+        "ts": 1793970420000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 37.5
+       },
+       "hecho": {
+        "peso": 37.5,
+        "reps": 5,
+        "rpe": 9,
+        "ts": 1793970480000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": 3,
+   "plantillaId": "00000000-0000-4000-8000-000000000047",
+   "recortar": false,
+   "orden": [
+    {
+     "item": 0,
+     "serie": 0
+    },
+    {
+     "item": 1,
+     "serie": 0
+    },
+    {
+     "item": 2,
+     "serie": 0
+    },
+    {
+     "item": 3,
+     "serie": 0
+    },
+    {
+     "item": 0,
+     "serie": 1
+    },
+    {
+     "item": 0,
+     "serie": 2
+    },
+    {
+     "item": 1,
+     "serie": 1
+    },
+    {
+     "item": 2,
+     "serie": 1
+    },
+    {
+     "item": 3,
+     "serie": 1
+    },
+    {
+     "item": 3,
+     "serie": 2
+    },
+    {
+     "item": 3,
+     "serie": 3
+    },
+    {
+     "item": 4,
+     "serie": 0
+    }
+   ],
+   "armada": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000048",
+     "ejercicioId": "00000000-0000-4000-8000-000000000009",
+     "prescripcion": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 7.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 9,
+         "max": 10
+        },
+        "peso": 10
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "tipo": "drop",
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000049",
+     "ejercicioId": "00000000-0000-4000-8000-000000000031",
+     "prescripcion": "2x6-10@8",
+     "superserie": true,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 10
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 8
+        },
+        "peso": 18
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 10
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 8
+        },
+        "peso": 18
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000050",
+     "ejercicioId": "00000000-0000-4000-8000-000000000011",
+     "prescripcion": "5-8@8-9, amrap",
+     "superserie": true,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": null
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000051",
+     "ejercicioId": "00000000-0000-4000-8000-000000000010",
+     "prescripcion": "6-10@8-9, 6-10@9 +myo 2x4",
+     "superserie": true,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 10
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 17.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 10
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 9,
+         "max": 9
+        },
+        "peso": 17.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "tipo": "myo",
+       "objetivo": {
+        "reps": {
+         "min": 4,
+         "max": 4
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 17.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "tipo": "myo",
+       "objetivo": {
+        "reps": {
+         "min": 4,
+         "max": 4
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 17.5
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000052",
+     "ejercicioId": "00000000-0000-4000-8000-000000000012",
+     "prescripcion": "7min amrap",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "tiempo": 420,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": null
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000048",
+     "ejercicioId": "00000000-0000-4000-8000-000000000009",
+     "prescripcion": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 7.5
+       },
+       "hecho": {
+        "peso": 7.5,
+        "reps": 5,
+        "rpe": 9.5,
+        "ts": 1794142860000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 9,
+         "max": 10
+        },
+        "peso": 0
+       },
+       "hecho": null,
+       "saltada": true
+      },
+      {
+       "grupo": 1,
+       "tipo": "drop",
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 12,
+        "rpe": null,
+        "ts": 1794143160000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000049",
+     "ejercicioId": "00000000-0000-4000-8000-000000000031",
+     "prescripcion": "2x6-10@8",
+     "superserie": true,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 10
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 8
+        },
+        "peso": 18
+       },
+       "hecho": {
+        "peso": 18,
+        "reps": 6,
+        "rpe": 8,
+        "ts": 1794142920000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 10
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 8
+        },
+        "peso": 18
+       },
+       "hecho": {
+        "peso": 18,
+        "reps": 6,
+        "rpe": 8.5,
+        "ts": 1794143220000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000050",
+     "ejercicioId": "00000000-0000-4000-8000-000000000011",
+     "prescripcion": "5-8@8-9, amrap",
+     "superserie": true,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": null
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 5,
+        "rpe": 9,
+        "ts": 1794142980000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 12,
+        "rpe": 8,
+        "ts": 1794143280000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000051",
+     "ejercicioId": "00000000-0000-4000-8000-000000000010",
+     "prescripcion": "6-10@8-9, 6-10@9 +myo 2x4",
+     "superserie": true,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 10
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 17.5
+       },
+       "hecho": {
+        "peso": 17.5,
+        "reps": 6,
+        "rpe": 9.5,
+        "ts": 1794143040000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 10
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 9,
+         "max": 9
+        },
+        "peso": 15
+       },
+       "hecho": {
+        "peso": 15,
+        "reps": 6,
+        "rpe": 9,
+        "ts": 1794143340000
+       }
+      },
+      {
+       "grupo": 1,
+       "tipo": "myo",
+       "objetivo": {
+        "reps": {
+         "min": 4,
+         "max": 4
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 15
+       },
+       "hecho": null,
+       "saltada": true
+      },
+      {
+       "grupo": 1,
+       "tipo": "myo",
+       "objetivo": {
+        "reps": {
+         "min": 4,
+         "max": 4
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 15
+       },
+       "hecho": {
+        "peso": 15,
+        "reps": 4,
+        "rpe": null,
+        "ts": 1794143460000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000052",
+     "ejercicioId": "00000000-0000-4000-8000-000000000012",
+     "prescripcion": "7min amrap",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "tiempo": 420,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 50,
+        "rpe": 8,
+        "ts": 1794143520000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": 4,
+   "plantillaId": "00000000-0000-4000-8000-000000000032",
+   "recortar": true,
+   "orden": [
+    {
+     "item": 0,
+     "serie": 0
+    },
+    {
+     "item": 0,
+     "serie": 1
+    },
+    {
+     "item": 0,
+     "serie": 2
+    },
+    {
+     "item": 1,
+     "serie": 0
+    },
+    {
+     "item": 1,
+     "serie": 1
+    },
+    {
+     "item": 1,
+     "serie": 2
+    },
+    {
+     "item": 2,
+     "serie": 0
+    },
+    {
+     "item": 2,
+     "serie": 1
+    }
+   ],
+   "armada": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000033",
+     "ejercicioId": "00000000-0000-4000-8000-000000000001",
+     "prescripcion": "3x1-3@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 160
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 160
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 160
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000034",
+     "ejercicioId": "00000000-0000-4000-8000-000000000002",
+     "prescripcion": "3x1-3@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 105
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 105
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 105
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000035",
+     "ejercicioId": "00000000-0000-4000-8000-000000000009",
+     "prescripcion": "2x5-8@8-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 12.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 12.5
+       },
+       "hecho": null
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000033",
+     "ejercicioId": "00000000-0000-4000-8000-000000000001",
+     "prescripcion": "3x1-3@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 160
+       },
+       "hecho": {
+        "peso": 160,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1794315660000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 157.5
+       },
+       "hecho": {
+        "peso": 157.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794315720000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 157.5
+       },
+       "hecho": {
+        "peso": 157.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794315780000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000034",
+     "ejercicioId": "00000000-0000-4000-8000-000000000002",
+     "prescripcion": "3x1-3@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 105
+       },
+       "hecho": {
+        "peso": 105,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1794315840000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 102.5
+       },
+       "hecho": {
+        "peso": 102.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794315900000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 102.5
+       },
+       "hecho": {
+        "peso": 102.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794315960000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000035",
+     "ejercicioId": "00000000-0000-4000-8000-000000000009",
+     "prescripcion": "2x5-8@8-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 12.5
+       },
+       "hecho": {
+        "peso": 12.5,
+        "reps": 8,
+        "rpe": 9.5,
+        "ts": 1794316020000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 10
+       },
+       "hecho": {
+        "peso": 10,
+        "reps": 8,
+        "rpe": 9,
+        "ts": 1794316080000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": 5,
+   "plantillaId": "00000000-0000-4000-8000-000000000037",
+   "recortar": false,
+   "orden": [
+    {
+     "item": 0,
+     "serie": 0
+    },
+    {
+     "item": 0,
+     "serie": 1
+    },
+    {
+     "item": 0,
+     "serie": 2
+    },
+    {
+     "item": 0,
+     "serie": 3
+    },
+    {
+     "item": 1,
+     "serie": 0
+    },
+    {
+     "item": 1,
+     "serie": 1
+    },
+    {
+     "item": 1,
+     "serie": 2
+    },
+    {
+     "item": 1,
+     "serie": 3
+    },
+    {
+     "item": 2,
+     "serie": 0
+    },
+    {
+     "item": 2,
+     "serie": 1
+    },
+    {
+     "item": 3,
+     "serie": 0
+    }
+   ],
+   "armada": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000038",
+     "ejercicioId": "00000000-0000-4000-8000-000000000003",
+     "prescripcion": "2x1-3@7-9, 2x3-5@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 215
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 215
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 172.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 172.5
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000039",
+     "ejercicioId": "00000000-0000-4000-8000-000000000004",
+     "prescripcion": "2x3-6@7-9, 2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 80
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 80
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000040",
+     "ejercicioId": "00000000-0000-4000-8000-000000000006",
+     "prescripcion": "2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": null
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000041",
+     "ejercicioId": "00000000-0000-4000-8000-000000000012",
+     "prescripcion": "amrap",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": null
+      }
+     ]
+    }
+   ],
+   "final": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000038",
+     "ejercicioId": "00000000-0000-4000-8000-000000000003",
+     "prescripcion": "2x1-3@7-9, 2x3-5@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 215
+       },
+       "hecho": {
+        "peso": 215,
+        "reps": 1,
+        "rpe": 9.5,
+        "ts": 1794488460000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 210
+       },
+       "hecho": {
+        "peso": 210,
+        "reps": 1,
+        "rpe": 9,
+        "ts": 1794488520000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 172.5
+       },
+       "hecho": {
+        "peso": 172.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794488580000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 172.5
+       },
+       "hecho": {
+        "peso": 172.5,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1794488640000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000039",
+     "ejercicioId": "00000000-0000-4000-8000-000000000004",
+     "prescripcion": "2x3-6@7-9, 2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794488700000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794488760000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 80
+       },
+       "hecho": {
+        "peso": 80,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1794488820000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 77.5
+       },
+       "hecho": {
+        "peso": 77.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794488880000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000040",
+     "ejercicioId": "00000000-0000-4000-8000-000000000006",
+     "prescripcion": "2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794488940000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1794489000000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000041",
+     "ejercicioId": "00000000-0000-4000-8000-000000000012",
+     "prescripcion": "amrap",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 12,
+        "rpe": 8,
+        "ts": 1794489060000
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

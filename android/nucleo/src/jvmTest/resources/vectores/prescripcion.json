@@ -1,0 +1,1418 @@
+[
+ {
+  "linea": "8@7, 62.5% x8",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 8,
+       "max": 8
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 7,
+       "max": 7
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "8@7"
+     },
+     {
+      "series": 1,
+      "reps": {
+       "min": 8,
+       "max": 8
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "pct",
+       "valor": 62.5,
+       "base": "dia"
+      },
+      "extra": null,
+      "texto": "62.5% x8"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 8 @7",
+   "1 × 8 62,5 %"
+  ],
+  "roles": [
+   "top",
+   "back-off"
+  ]
+ },
+ {
+  "linea": "6@7, 67.5% x6",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 6,
+       "max": 6
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 7,
+       "max": 7
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "6@7"
+     },
+     {
+      "series": 1,
+      "reps": {
+       "min": 6,
+       "max": 6
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "pct",
+       "valor": 67.5,
+       "base": "dia"
+      },
+      "extra": null,
+      "texto": "67.5% x6"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 6 @7",
+   "1 × 6 67,5 %"
+  ],
+  "roles": [
+   "top",
+   "back-off"
+  ]
+ },
+ {
+  "linea": "1x6-8@9, 3x8@70%",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 6,
+       "max": 8
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 9,
+       "max": 9
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "1x6-8@9"
+     },
+     {
+      "series": 3,
+      "reps": {
+       "min": 8,
+       "max": 8
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "pct",
+       "valor": 70,
+       "base": "dia"
+      },
+      "extra": null,
+      "texto": "3x8@70%"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 6–8 @9",
+   "3 × 8 70 %"
+  ],
+  "roles": [
+   "top",
+   "back-off"
+  ]
+ },
+ {
+  "linea": "2x1-3@7-9, 2x3-5@7-9",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 2,
+      "reps": {
+       "min": 1,
+       "max": 3
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 7,
+       "max": 9
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "2x1-3@7-9"
+     },
+     {
+      "series": 2,
+      "reps": {
+       "min": 3,
+       "max": 5
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 7,
+       "max": 9
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "2x3-5@7-9"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "2 × 1–3 @7–9",
+   "2 × 3–5 @7–9"
+  ],
+  "roles": [
+   "top",
+   "back-off"
+  ]
+ },
+ {
+  "linea": "2x3-5@7-9",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 2,
+      "reps": {
+       "min": 3,
+       "max": 5
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 7,
+       "max": 9
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "2x3-5@7-9"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "2 × 3–5 @7–9"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "2x3-6@7-9",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 2,
+      "reps": {
+       "min": 3,
+       "max": 6
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 7,
+       "max": 9
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "2x3-6@7-9"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "2 × 3–6 @7–9"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "2x5-8@8-9",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 2,
+      "reps": {
+       "min": 5,
+       "max": 8
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8,
+       "max": 9
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "2x5-8@8-9"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "2 × 5–8 @8–9"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "2x6-10@8",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 2,
+      "reps": {
+       "min": 6,
+       "max": 10
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8,
+       "max": 8
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "2x6-10@8"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "2 × 6–10 @8"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "2x6@7-9 +cluster 20s # de a 2",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 2,
+      "reps": {
+       "min": 6,
+       "max": 6
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 7,
+       "max": 9
+      },
+      "carga": null,
+      "extra": {
+       "tipo": "cluster",
+       "pausa": 20
+      },
+      "texto": "2x6@7-9 +cluster 20s"
+     }
+    ],
+    "nota": "de a 2"
+   }
+  },
+  "describir": [
+   "2 × 6 @7–9 cluster, 20 s"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "3x1-3@7-9",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 3,
+      "reps": {
+       "min": 1,
+       "max": 3
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 7,
+       "max": 9
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "3x1-3@7-9"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "3 × 1–3 @7–9"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 5,
+       "max": 8
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8,
+       "max": 9
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "5-8@8-9"
+     },
+     {
+      "series": 1,
+      "reps": {
+       "min": 5,
+       "max": 8
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 9,
+       "max": 10
+      },
+      "carga": null,
+      "extra": {
+       "tipo": "drop",
+       "veces": 1,
+       "pct": 100
+      },
+      "texto": "5-8@9-10 +drop 1x100%"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 5–8 @8–9",
+   "1 × 5–8 @9–10 + 1 drops de −100 %"
+  ],
+  "roles": [
+   "top",
+   "series"
+  ]
+ },
+ {
+  "linea": "5-8@8-9, amrap",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 5,
+       "max": 8
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8,
+       "max": 9
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "5-8@8-9"
+     },
+     {
+      "series": 1,
+      "reps": null,
+      "alMenos": false,
+      "rpe": null,
+      "carga": null,
+      "extra": null,
+      "texto": "amrap"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 5–8 @8–9",
+   "1 × AMRAP"
+  ],
+  "roles": [
+   "top",
+   "series"
+  ]
+ },
+ {
+  "linea": "6-10@8-9, 6-10@9 +myo 2x4",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 6,
+       "max": 10
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8,
+       "max": 9
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "6-10@8-9"
+     },
+     {
+      "series": 1,
+      "reps": {
+       "min": 6,
+       "max": 10
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 9,
+       "max": 9
+      },
+      "carga": null,
+      "extra": {
+       "tipo": "myo",
+       "series": 2,
+       "reps": 4
+      },
+      "texto": "6-10@9 +myo 2x4"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 6–10 @8–9",
+   "1 × 6–10 @9 + myo 2 × 4"
+  ],
+  "roles": [
+   "top",
+   "series"
+  ]
+ },
+ {
+  "linea": "7min amrap",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": null,
+      "alMenos": false,
+      "rpe": null,
+      "carga": null,
+      "extra": null,
+      "texto": "7min amrap",
+      "tiempo": 420
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × AMRAP 7 min"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "amrap",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": null,
+      "alMenos": false,
+      "rpe": null,
+      "carga": null,
+      "extra": null,
+      "texto": "amrap"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × AMRAP"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "8@7 # sin cinto",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 8,
+       "max": 8
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 7,
+       "max": 7
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "8@7"
+     }
+    ],
+    "nota": "sin cinto"
+   }
+  },
+  "describir": [
+   "1 × 8 @7"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "3x5@70%",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 3,
+      "reps": {
+       "min": 5,
+       "max": 5
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "pct",
+       "valor": 70,
+       "base": "dia"
+      },
+      "extra": null,
+      "texto": "3x5@70%"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "3 × 5 70 %"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "3x5@70%ref",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 3,
+      "reps": {
+       "min": 5,
+       "max": 5
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "pct",
+       "valor": 70,
+       "base": "ref"
+      },
+      "extra": null,
+      "texto": "3x5@70%ref"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "3 × 5 70 % ref"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "3x5 -10%",
+  "resultado": {
+   "ok": false,
+   "error": "una carga relativa necesita un top antes"
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "4x8 20kg",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 4,
+      "reps": {
+       "min": 8,
+       "max": 8
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "kg",
+       "valor": 20
+      },
+      "extra": null,
+      "texto": "4x8 20kg"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "4 × 8 20 kg"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "3x5 62,5%",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 3,
+      "reps": {
+       "min": 5,
+       "max": 5
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "pct",
+       "valor": 62.5,
+       "base": "dia"
+      },
+      "extra": null,
+      "texto": "3x5 62,5%"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "3 × 5 62,5 %"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "8+@9",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 8,
+       "max": 8
+      },
+      "alMenos": true,
+      "rpe": {
+       "min": 9,
+       "max": 9
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "8+@9"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 8+ @9"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "1@8; 3x3 -12%",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 1,
+       "max": 1
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8,
+       "max": 8
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "1@8"
+     },
+     {
+      "series": 3,
+      "reps": {
+       "min": 3,
+       "max": 3
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "rel",
+       "valor": -12
+      },
+      "extra": null,
+      "texto": "3x3 -12%"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 1 @8",
+   "3 × 3 −12 % del top"
+  ],
+  "roles": [
+   "top",
+   "back-off"
+  ]
+ },
+ {
+  "linea": "x5",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 5,
+       "max": 5
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": null,
+      "extra": null,
+      "texto": "x5"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 5"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "3X5 @ 8",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 3,
+      "reps": {
+       "min": 5,
+       "max": 5
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8,
+       "max": 8
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "3X5 @ 8"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "3 × 5 @8"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "1@8, 2x3 +5%",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 1,
+       "max": 1
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8,
+       "max": 8
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "1@8"
+     },
+     {
+      "series": 2,
+      "reps": {
+       "min": 3,
+       "max": 3
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "rel",
+       "valor": 5
+      },
+      "extra": null,
+      "texto": "2x3 +5%"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 1 @8",
+   "2 × 3 +5 % del top"
+  ],
+  "roles": [
+   "top",
+   "back-off"
+  ]
+ },
+ {
+  "linea": "3x12-20@8",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 3,
+      "reps": {
+       "min": 12,
+       "max": 20
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8,
+       "max": 8
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "3x12-20@8"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "3 × 12–20 @8"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "2x5@8 # nota # con almohadilla",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 2,
+      "reps": {
+       "min": 5,
+       "max": 5
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8,
+       "max": 8
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "2x5@8"
+     }
+    ],
+    "nota": "nota # con almohadilla"
+   }
+  },
+  "describir": [
+   "2 × 5 @8"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "5@8,62,5%x5",
+  "resultado": {
+   "ok": false,
+   "error": "no entiendo \",5%x5\""
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "1@9.5",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 1,
+       "max": 1
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 9.5,
+       "max": 9.5
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "1@9.5"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 1 @9,5"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "3x5@8.5-9.5",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 3,
+      "reps": {
+       "min": 5,
+       "max": 5
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8.5,
+       "max": 9.5
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "3x5@8.5-9.5"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "3 × 5 @8,5–9,5"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "4x6 2,5kg",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 4,
+      "reps": {
+       "min": 6,
+       "max": 6
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "kg",
+       "valor": 2.5
+      },
+      "extra": null,
+      "texto": "4x6 2,5kg"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "4 × 6 2,5 kg"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "1x1@10, 3x3@80%ref",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 1,
+       "max": 1
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 10,
+       "max": 10
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "1x1@10"
+     },
+     {
+      "series": 3,
+      "reps": {
+       "min": 3,
+       "max": 3
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "pct",
+       "valor": 80,
+       "base": "ref"
+      },
+      "extra": null,
+      "texto": "3x3@80%ref"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 1 @10",
+   "3 × 3 80 % ref"
+  ],
+  "roles": [
+   "top",
+   "back-off"
+  ]
+ },
+ {
+  "linea": "",
+  "resultado": {
+   "ok": false,
+   "error": "prescripción vacía"
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "3x",
+  "resultado": {
+   "ok": false,
+   "error": "no entiendo \"x\""
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "@",
+  "resultado": {
+   "ok": false,
+   "error": "falta el objetivo después de \"@\" en \"@\""
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "hola",
+  "resultado": {
+   "ok": false,
+   "error": "no entiendo \"hola\""
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "3x5 -10%, 1@8",
+  "resultado": {
+   "ok": false,
+   "error": "una carga relativa necesita un top antes"
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "1@8, -12% 3x3",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 1,
+       "max": 1
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8,
+       "max": 8
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "1@8"
+     },
+     {
+      "series": 3,
+      "reps": {
+       "min": 3,
+       "max": 3
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "rel",
+       "valor": -12
+      },
+      "extra": null,
+      "texto": "-12% 3x3"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 1 @8",
+   "3 × 3 −12 % del top"
+  ],
+  "roles": [
+   "top",
+   "back-off"
+  ]
+ },
+ {
+  "linea": "1@8, 3x3 @+5%",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 1,
+      "reps": {
+       "min": 1,
+       "max": 1
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 8,
+       "max": 8
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "1@8"
+     },
+     {
+      "series": 3,
+      "reps": {
+       "min": 3,
+       "max": 3
+      },
+      "alMenos": false,
+      "rpe": null,
+      "carga": {
+       "tipo": "rel",
+       "valor": 5
+      },
+      "extra": null,
+      "texto": "3x3 @+5%"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "1 × 1 @8",
+   "3 × 3 +5 % del top"
+  ],
+  "roles": [
+   "top",
+   "back-off"
+  ]
+ },
+ {
+  "linea": "3x5@11",
+  "resultado": {
+   "ok": false,
+   "error": "RPE fuera de escala en \"3x5@11\""
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "3x8-5@8",
+  "resultado": {
+   "ok": false,
+   "error": "rango de reps al revés en \"3x8-5@8\""
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "0x5@8",
+  "resultado": {
+   "ok": false,
+   "error": "cero series en \"0x5@8\""
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "3x5@8@9",
+  "resultado": {
+   "ok": true,
+   "valor": {
+    "grupos": [
+     {
+      "series": 3,
+      "reps": {
+       "min": 5,
+       "max": 5
+      },
+      "alMenos": false,
+      "rpe": {
+       "min": 9,
+       "max": 9
+      },
+      "carga": null,
+      "extra": null,
+      "texto": "3x5@8@9"
+     }
+    ],
+    "nota": null
+   }
+  },
+  "describir": [
+   "3 × 5 @9"
+  ],
+  "roles": [
+   "series"
+  ]
+ },
+ {
+  "linea": "3x5 20kg 30kg",
+  "resultado": {
+   "ok": false,
+   "error": "dos cargas en \"3x5 20kg 30kg\""
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "-10%",
+  "resultado": {
+   "ok": false,
+   "error": "faltan las repeticiones en \"-10%\""
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "3x5 x5",
+  "resultado": {
+   "ok": false,
+   "error": "repeticiones duplicadas en \"3x5 x5\""
+  },
+  "describir": null,
+  "roles": null
+ },
+ {
+  "linea": "5 6",
+  "resultado": {
+   "ok": false,
+   "error": "no sé qué es \"6\" en \"5 6\""
+  },
+  "describir": null,
+  "roles": null
+ }
+]

@@ -1,0 +1,619 @@
+{
+ "sesiones": [
+  {
+   "id": "s",
+   "programaId": "p",
+   "plantillaId": "d",
+   "nombre": "Día 1",
+   "inicio": 1794189600000,
+   "fin": 1794189600001,
+   "pesoCorporal": null,
+   "nota": "",
+   "items": []
+  }
+ ],
+ "carreras": [
+  {
+   "id": "2026-11-05facil",
+   "fecha": "2026-11-05",
+   "tipo": "facil",
+   "distancia": 5000,
+   "tiempo": 1800,
+   "intervalos": "",
+   "nota": ""
+  },
+  {
+   "id": "2026-11-06larga",
+   "fecha": "2026-11-06",
+   "tipo": "larga",
+   "distancia": 5000,
+   "tiempo": 1800,
+   "intervalos": "",
+   "nota": ""
+  },
+  {
+   "id": "2026-11-07especifica",
+   "fecha": "2026-11-07",
+   "tipo": "especifica",
+   "distancia": 5000,
+   "tiempo": 1800,
+   "intervalos": "",
+   "nota": ""
+  },
+  {
+   "id": "2026-11-08test",
+   "fecha": "2026-11-08",
+   "tipo": "test",
+   "distancia": 5000,
+   "tiempo": 1800,
+   "intervalos": "",
+   "nota": ""
+  }
+ ],
+ "casos": [
+  {
+   "chequeos": [],
+   "hoy": 1793934000000,
+   "ayer": [
+    "carrera fácil"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [],
+   "hoy": 1794150000000,
+   "ayer": [
+    "carrera especifica"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [],
+   "hoy": 1794196800000,
+   "ayer": [
+    "Día 1",
+    "carrera test"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [],
+   "hoy": 1794481200000,
+   "ayer": [],
+   "toca": false,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 7,
+     "agujetas": 0,
+     "zonas": [],
+     "nota": ""
+    }
+   ],
+   "hoy": 1793934000000,
+   "ayer": [
+    "carrera fácil"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 7,
+     "agujetas": 0,
+     "zonas": [],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794150000000,
+   "ayer": [
+    "carrera especifica"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 7,
+     "agujetas": 0,
+     "zonas": [],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794196800000,
+   "ayer": [
+    "Día 1",
+    "carrera test"
+   ],
+   "toca": false,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 7,
+     "agujetas": 0,
+     "zonas": [],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794481200000,
+   "ayer": [],
+   "toca": false,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 7,
+     "agujetas": 9,
+     "zonas": [],
+     "nota": "",
+     "descartado": true
+    }
+   ],
+   "hoy": 1793934000000,
+   "ayer": [
+    "carrera fácil"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 7,
+     "agujetas": 9,
+     "zonas": [],
+     "nota": "",
+     "descartado": true
+    }
+   ],
+   "hoy": 1794150000000,
+   "ayer": [
+    "carrera especifica"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 7,
+     "agujetas": 9,
+     "zonas": [],
+     "nota": "",
+     "descartado": true
+    }
+   ],
+   "hoy": 1794196800000,
+   "ayer": [
+    "Día 1",
+    "carrera test"
+   ],
+   "toca": false,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 7,
+     "agujetas": 9,
+     "zonas": [],
+     "nota": "",
+     "descartado": true
+    }
+   ],
+   "hoy": 1794481200000,
+   "ayer": [],
+   "toca": false,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 7,
+     "agujetas": 6,
+     "zonas": [
+      "aductores"
+     ],
+     "nota": ""
+    }
+   ],
+   "hoy": 1793934000000,
+   "ayer": [
+    "carrera fácil"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 7,
+     "agujetas": 6,
+     "zonas": [
+      "aductores"
+     ],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794150000000,
+   "ayer": [
+    "carrera especifica"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 7,
+     "agujetas": 6,
+     "zonas": [
+      "aductores"
+     ],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794196800000,
+   "ayer": [
+    "Día 1",
+    "carrera test"
+   ],
+   "toca": false,
+   "dia": {
+    "avisos": [
+     {
+      "nivel": "medio",
+      "texto": "Agujetas de 6/10: la sesión exigente de running se posterga. Hoy va la suave que sigue, o descanso."
+     },
+     {
+      "nivel": "alto",
+      "texto": "Agujetas en los aductores: es la única condición en la que apareció el pinchazo. Sentadilla con cuidado."
+     }
+    ],
+    "sinCalidad": true
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 7,
+     "agujetas": 6,
+     "zonas": [
+      "aductores"
+     ],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794481200000,
+   "ayer": [],
+   "toca": false,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 3,
+     "agujetas": 5.5,
+     "zonas": [],
+     "nota": ""
+    }
+   ],
+   "hoy": 1793934000000,
+   "ayer": [
+    "carrera fácil"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 3,
+     "agujetas": 5.5,
+     "zonas": [],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794150000000,
+   "ayer": [
+    "carrera especifica"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 3,
+     "agujetas": 5.5,
+     "zonas": [],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794196800000,
+   "ayer": [
+    "Día 1",
+    "carrera test"
+   ],
+   "toca": false,
+   "dia": {
+    "avisos": [
+     {
+      "nivel": "medio",
+      "texto": "Recuperación de 3/10. El RPE baja las cargas solo; el volumen no se ajusta solo."
+     }
+    ],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 3,
+     "agujetas": 5.5,
+     "zonas": [],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794481200000,
+   "ayer": [],
+   "toca": false,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": null,
+     "agujetas": null,
+     "zonas": [],
+     "nota": ""
+    }
+   ],
+   "hoy": 1793934000000,
+   "ayer": [
+    "carrera fácil"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": null,
+     "agujetas": null,
+     "zonas": [],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794150000000,
+   "ayer": [
+    "carrera especifica"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": null,
+     "agujetas": null,
+     "zonas": [],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794196800000,
+   "ayer": [
+    "Día 1",
+    "carrera test"
+   ],
+   "toca": false,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": null,
+     "agujetas": null,
+     "zonas": [],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794481200000,
+   "ayer": [],
+   "toca": false,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 3.5,
+     "agujetas": 2,
+     "zonas": [
+      "pecho",
+      "aductores"
+     ],
+     "nota": ""
+    }
+   ],
+   "hoy": 1793934000000,
+   "ayer": [
+    "carrera fácil"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 3.5,
+     "agujetas": 2,
+     "zonas": [
+      "pecho",
+      "aductores"
+     ],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794150000000,
+   "ayer": [
+    "carrera especifica"
+   ],
+   "toca": true,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 3.5,
+     "agujetas": 2,
+     "zonas": [
+      "pecho",
+      "aductores"
+     ],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794196800000,
+   "ayer": [
+    "Día 1",
+    "carrera test"
+   ],
+   "toca": false,
+   "dia": {
+    "avisos": [
+     {
+      "nivel": "alto",
+      "texto": "Agujetas en los aductores: es la única condición en la que apareció el pinchazo. Sentadilla con cuidado."
+     }
+    ],
+    "sinCalidad": false
+   }
+  },
+  {
+   "chequeos": [
+    {
+     "fecha": "2026-11-09",
+     "recuperacion": 3.5,
+     "agujetas": 2,
+     "zonas": [
+      "pecho",
+      "aductores"
+     ],
+     "nota": ""
+    }
+   ],
+   "hoy": 1794481200000,
+   "ayer": [],
+   "toca": false,
+   "dia": {
+    "avisos": [],
+    "sinCalidad": false
+   }
+  }
+ ]
+}

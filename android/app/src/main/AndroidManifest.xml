@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Se concede sola al instalar y no se puede revocar; sus límites son una política de Google Play, y Entreno se instala por fuera. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- Live Updates (Android 16): la notificación de la sesión en la pantalla de bloqueo y como chip. -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- La guía de voz de Cardio: un servicio en primer plano que sigue con la pantalla apagada. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".EntrenoApp"
+        android:label="Entreno"
+        android:icon="@mipmap/lanzador"
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:allowBackup="false">
+
+        <activity
+            android:name=".Principal"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- El FIT que comparte Zepp (no tiene un tipo propio: llega como binario genérico). -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/vnd.ant.fit" />
+                <data android:mimeType="application/fit" />
+            </intent-filter>
+        </activity>
+
+        <service android:name=".GuiaVoz" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+
+        <receiver android:name=".FinDescanso" android:exported="false" />
+        <receiver android:name=".DesdeNotificacion" android:exported="false" />
+        <receiver android:name=".DesdeCardio" android:exported="false" />
+        <receiver android:name=".AlArrancar" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

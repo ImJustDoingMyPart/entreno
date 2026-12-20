@@ -1,0 +1,391 @@
+[
+ {
+  "linea": "3 x 5 @ 8",
+  "tramos": [
+   {
+    "tipo": "series",
+    "texto": "3"
+   },
+   {
+    "tipo": "signo",
+    "texto": " x "
+   },
+   {
+    "tipo": "reps",
+    "texto": "5"
+   },
+   {
+    "tipo": "signo",
+    "texto": " "
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "@ 8"
+   }
+  ]
+ },
+ {
+  "linea": "2x1-3@7-9, 2x3-5@7-9",
+  "tramos": [
+   {
+    "tipo": "series",
+    "texto": "2"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "1-3"
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "@7-9"
+   },
+   {
+    "tipo": "signo",
+    "texto": ", "
+   },
+   {
+    "tipo": "series",
+    "texto": "2"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "3-5"
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "@7-9"
+   }
+  ]
+ },
+ {
+  "linea": "62.5% x8",
+  "tramos": [
+   {
+    "tipo": "intensidad",
+    "texto": "62.5%"
+   },
+   {
+    "tipo": "signo",
+    "texto": " x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "8"
+   }
+  ]
+ },
+ {
+  "linea": "-10% 2x8",
+  "tramos": [
+   {
+    "tipo": "intensidad",
+    "texto": "-10%"
+   },
+   {
+    "tipo": "signo",
+    "texto": " "
+   },
+   {
+    "tipo": "series",
+    "texto": "2"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "8"
+   }
+  ]
+ },
+ {
+  "linea": "+ 5% x3",
+  "tramos": [
+   {
+    "tipo": "intensidad",
+    "texto": "+ 5%"
+   },
+   {
+    "tipo": "signo",
+    "texto": " x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "3"
+   }
+  ]
+ },
+ {
+  "linea": "15@9 +myo 4x5",
+  "tramos": [
+   {
+    "tipo": "reps",
+    "texto": "15"
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "@9"
+   },
+   {
+    "tipo": "signo",
+    "texto": " +myo "
+   },
+   {
+    "tipo": "series",
+    "texto": "4"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "5"
+   }
+  ]
+ },
+ {
+  "linea": "7min amrap",
+  "tramos": [
+   {
+    "tipo": "reps",
+    "texto": "7min amrap"
+   }
+  ]
+ },
+ {
+  "linea": "7 MIN AMRAP",
+  "tramos": [
+   {
+    "tipo": "reps",
+    "texto": "7 MIN AMRAP"
+   }
+  ]
+ },
+ {
+  "linea": "1xAMRAP@9 # sin cinto",
+  "tramos": [
+   {
+    "tipo": "series",
+    "texto": "1"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "AMRAP"
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "@9"
+   },
+   {
+    "tipo": "signo",
+    "texto": " "
+   },
+   {
+    "tipo": "nota",
+    "texto": "# sin cinto"
+   }
+  ]
+ },
+ {
+  "linea": "3x8 @100kg # a # b",
+  "tramos": [
+   {
+    "tipo": "series",
+    "texto": "3"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "8"
+   },
+   {
+    "tipo": "signo",
+    "texto": " "
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "@100kg"
+   },
+   {
+    "tipo": "signo",
+    "texto": " "
+   },
+   {
+    "tipo": "nota",
+    "texto": "# a # b"
+   }
+  ]
+ },
+ {
+  "linea": "3x5@80%ref",
+  "tramos": [
+   {
+    "tipo": "series",
+    "texto": "3"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "5"
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "@80%ref"
+   }
+  ]
+ },
+ {
+  "linea": "3x5+ @ 7,5",
+  "tramos": [
+   {
+    "tipo": "series",
+    "texto": "3"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "5+"
+   },
+   {
+    "tipo": "signo",
+    "texto": " "
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "@ 7,5"
+   }
+  ]
+ },
+ {
+  "linea": "3X5 @",
+  "tramos": [
+   {
+    "tipo": "series",
+    "texto": "3"
+   },
+   {
+    "tipo": "signo",
+    "texto": "X"
+   },
+   {
+    "tipo": "reps",
+    "texto": "5"
+   },
+   {
+    "tipo": "signo",
+    "texto": " "
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "@"
+   }
+  ]
+ },
+ {
+  "linea": "3x",
+  "tramos": [
+   {
+    "tipo": "series",
+    "texto": "3"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   }
+  ]
+ },
+ {
+  "linea": "cualquier cosa <b> & más",
+  "tramos": [
+   {
+    "tipo": "signo",
+    "texto": "cualquier cosa <b> & más"
+   }
+  ]
+ },
+ {
+  "linea": "",
+  "tramos": []
+ },
+ {
+  "linea": "8@7, 62,5% x8",
+  "tramos": [
+   {
+    "tipo": "reps",
+    "texto": "8"
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "@7"
+   },
+   {
+    "tipo": "signo",
+    "texto": ", "
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "62,5%"
+   },
+   {
+    "tipo": "signo",
+    "texto": " x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "8"
+   }
+  ]
+ },
+ {
+  "linea": "8@9 +drop 2x20%",
+  "tramos": [
+   {
+    "tipo": "reps",
+    "texto": "8"
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "@9"
+   },
+   {
+    "tipo": "signo",
+    "texto": " +drop "
+   },
+   {
+    "tipo": "series",
+    "texto": "2"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "20%"
+   }
+  ]
+ }
+]

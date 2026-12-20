@@ -1,0 +1,187 @@
+package entreno.nucleo
+
+/** La rotación, el armado de la sesión y el orden de las series (port de la parte pura de `src/lib/sesion.ts`). */
+object Sesiones {
+    data class Ultimo(val plantillaId: String, val salto: Salto?)
+
+    /** Lo último que corrió la rotación del programa: una sesión cerrada o un salto, el más reciente. */
+    fun ultimoPaso(programa: Programa, sesiones: List<Sesion>, saltos: List<Salto> = emptyList()): Ultimo? {
+        val ses = sesiones.filter { it.programaId == programa.id && it.fin != null }.maxByOrNull { it.inicio }
+        val sal = saltos.filter { it.programaId == programa.id }.maxByOrNull { it.ts }
+        if (sal != null && (ses == null || sal.ts > ses.inicio)) return Ultimo(sal.plantillaId, sal)
+        return ses?.let { Ultimo(it.plantillaId, null) }
+    }
+
+    /** La próxima plantilla de la rotación: la que sigue a la última sesión cerrada (o salteada) del programa. */
+    fun siguientePlantilla(programa: Programa, sesiones: List<Sesion>, saltos: List<Salto> = emptyList()): Plantilla? {
+        val ps = programa.plantillas
+        if (ps.isEmpty()) return null
+        val ultimo = ultimoPaso(programa, sesiones, saltos) ?: return ps[0]
+        val i = ps.indexOfFirst { it.id == ultimo.plantillaId }
+        return ps[(i + 1) % ps.size]
+    }
+
+    /**
+     * La plantilla sin sus slots opcionales. Un slot que queda conserva la superserie solo si sigue
+     * teniendo con quién alternar: sacar el primero de un bloque deja al segundo como cabeza.
+     */
+    fun sinOpcionales(plantilla: Plantilla): Plantilla {
+        val slots = mutableListOf<Slot>()
+        var bloqueConAlguien = false
+        for (s in plantilla.slots) {
+            if (!s.superserie) bloqueConAlguien = false
+            if (s.opcional == true) continue
+            slots += s.copy(superserie = s.superserie && bloqueConAlguien)
+            bloqueConAlguien = true
+        }
+        return plantilla.copy(slots = slots)
+    }
+
+    private fun contexto(ej: Ejercicio, sesiones: List<Sesion>, bw: Double, ajustes: Ajustes, excepto: String?): ContextoBase {
+        val (ref, ultimo) = Calculos.e1rmsBase(ej, sesiones, bw, excepto)
+        return ContextoBase(ref, ultimo, ej.corporal, bw, ajustes.incremento)
+    }
+
+    /** Las combinaciones que pide una plantilla y todavía no existen. Hay que guardarlas al empezar. */
+    fun combinacionesNuevas(plantilla: Plantilla, ejercicios: Map<String, Ejercicio>): List<Ejercicio> {
+        val nuevas = linkedMapOf<String, Ejercicio>()
+        for (slot in plantilla.slots) {
+            val ej = ejercicios[slot.ejercicioId] ?: continue
+            val p = (Notacion.interpretar(slot.prescripcion) as? Resultado.Ok)?.valor ?: continue
+            for (g in p.grupos) {
+                val c = Variantes.combinacion(ej, g, ejercicios)
+                if (c.id !in ejercicios) nuevas[c.id] = c
+            }
+        }
+        return nuevas.values.toList()
+    }
+
+    /** La combinación de una serie: la suya, o la del ítem. */
+    fun suya(s: SerieRegistro, ej: Ejercicio, ejercicios: Map<String, Ejercicio>): Ejercicio = s.ejercicioId?.let { ejercicios[it] } ?: ej
+
+    private fun cargar(p: Prescripcion, series: List<SerieRegistro>, ej: Ejercicio, ejercicios: Map<String, Ejercicio>, d: DatosSugerencia, ctx: ContextoBase): List<SerieRegistro> {
+        val propios = { s: SerieRegistro ->
+            val c = suya(s, ej, ejercicios)
+            Calculos.e1rmsBase(c, d.sesiones, d.pesoCorporal, d.sesionId, Variantes.referencia(c, ejercicios))
+        }
+        val conCargas = Cargas.asignarCargas(p, series, ctx, propios) { Calculos.e1rmDeSerie(it, ej, d.pesoCorporal) }
+        return Sugerencias.aplicarSugerencia(conCargas, p.grupos, d) { s ->
+            val c = suya(s, ej, ejercicios)
+            d.copy(ej = c, referencia = Variantes.referencia(c, ejercicios))
+        }
+    }
+
+    /** Arma la sesión a registrar a partir de una plantilla. */
+    fun armarSesion(
+        programa: Programa,
+        plantilla: Plantilla,
+        ejercicios: Map<String, Ejercicio>,
+        sesiones: List<Sesion>,
+        ajustes: Ajustes,
+        recortarBackoff: Boolean,
+        id: String,
+        inicio: Long,
+    ): Sesion {
+        val todos = ejercicios + combinacionesNuevas(plantilla, ejercicios).associateBy { it.id }
+        val items = plantilla.slots.mapNotNull { slot ->
+            val ej = ejercicios[slot.ejercicioId] ?: return@mapNotNull null
+            var p = (Notacion.interpretar(slot.prescripcion) as? Resultado.Ok)?.valor ?: return@mapNotNull null
+            // Protocolo de guardia: una back-off menos (la última serie del último grupo de back-off).
+            if (recortarBackoff && p.grupos.size > 1) {
+                val ult = p.grupos.last()
+                p = p.copy(grupos = if (ult.series > 1) p.grupos.dropLast(1) + ult.copy(series = ult.series - 1) else p.grupos.dropLast(1))
+            }
+            val series = Cargas.desplegar(p).map { s ->
+                val c = Variantes.combinacion(ej, p.grupos[s.grupo], todos)
+                if (c.id != ej.id) s.copy(ejercicioId = c.id) else s
+            }
+            val ctx = contexto(ej, sesiones, ajustes.pesoCorporal, ajustes, null)
+            val d = DatosSugerencia(ej, slot.id, slot.prescripcion, null, sesiones, ajustes.pesoCorporal, ajustes.incremento)
+            ItemSesion(slot.id, ej.id, slot.prescripcion, slot.superserie, cargar(p, series, ej, todos, d, ctx))
+        }
+        return Sesion(id, programa.id, plantilla.id, plantilla.nombre, inicio, null, ajustes.pesoCorporal, "", items)
+    }
+
+    /** Recalcula los objetivos pendientes de un ítem con lo registrado hasta ahora (top → e1RM del día). */
+    fun recalcular(
+        sesion: Sesion,
+        i: Int,
+        ej: Ejercicio,
+        sesiones: List<Sesion>,
+        ajustes: Ajustes,
+        ejercicios: Map<String, Ejercicio> = mapOf(ej.id to ej),
+    ): Sesion {
+        val item = sesion.items[i]
+        val p = (Notacion.interpretar(item.prescripcion) as? Resultado.Ok)?.valor ?: return sesion
+        val bw = sesion.pesoCorporal ?: ajustes.pesoCorporal
+        // Si la sesión recortó back-offs, el registro tiene menos series que la prescripción. No importa:
+        // cada serie busca su grupo por índice.
+        val ctx = contexto(ej, sesiones, bw, ajustes, sesion.id)
+        val d = DatosSugerencia(ej, item.slotId, item.prescripcion, sesion.id, sesiones, bw, ajustes.incremento)
+        val nuevo = item.copy(series = cargar(p, item.series, ej, ejercicios, d, ctx))
+        return sesion.copy(items = sesion.items.toMutableList().also { it[i] = nuevo })
+    }
+
+    data class Paso(val item: Int, val serie: Int)
+
+    /**
+     * El orden en que se hacen las series. Los ítems en superserie con el anterior forman un bloque, y
+     * dentro del bloque se alterna. Las miniseries de myo-reps y las bajadas de un drop van pegadas a su serie.
+     */
+    fun orden(sesion: Sesion): List<Paso> {
+        val bloques = mutableListOf<MutableList<Int>>()
+        sesion.items.forEachIndexed { i, it ->
+            if (it.superserie && bloques.isNotEmpty()) bloques.last() += i else bloques += mutableListOf(i)
+        }
+        val pasos = mutableListOf<Paso>()
+        for (b in bloques) {
+            val rondas = b.map { i ->
+                val out = mutableListOf<MutableList<Int>>()
+                sesion.items[i].series.forEachIndexed { j, s ->
+                    if (s.tipo != null && out.isNotEmpty()) out.last() += j else out += mutableListOf(j)
+                }
+                out
+            }
+            val max = rondas.maxOf { it.size }
+            for (r in 0 until max)
+                b.forEachIndexed { k, i -> for (serie in rondas[k].getOrNull(r) ?: emptyList()) pasos += Paso(i, serie) }
+        }
+        return pasos
+    }
+
+    fun serie(s: Sesion, p: Paso) = s.items[p.item].series[p.serie]
+
+    /** La primera serie sin registrar ni saltear, en el orden del play. */
+    fun pendiente(s: Sesion): Paso? = orden(s).find { serie(s, it).hecho == null && serie(s, it).saltada != true }
+
+    /** ¿El ítem está en un bloque de superserie (como primero o como siguiente)? */
+    fun enSuperserie(sesion: Sesion, i: Int) = sesion.items[i].superserie || sesion.items.getOrNull(i + 1)?.superserie == true
+
+    /** Los ítems del bloque de superserie de `i` (él solo, si no está en uno). */
+    fun bloque(s: Sesion, i: Int): List<Int> {
+        var a = i
+        while (a > 0 && s.items[a].superserie) a--
+        var b = i
+        while (s.items.getOrNull(b + 1)?.superserie == true) b++
+        return (a..b).toList()
+    }
+
+    data class Pausa(val seg: Int, val motivo: String)
+
+    /**
+     * Cuánto descansar entre la serie `de` y la siguiente `a` (antes en `Play.svelte`). Una miniserie o una
+     * bajada sigue casi sin pausa; dentro de una superserie, la pausa corta; al fin de una ronda, el
+     * descanso del ejercicio más exigente del bloque; al cambiar de ejercicio, nunca menos que `cambio`.
+     */
+    fun segundosDescanso(s: Sesion, de: Paso, a: Paso?, ejercicios: Map<String, Ejercicio>, d: Descansos): Pausa {
+        if (a != null) {
+            val tipo = serie(s, a).tipo
+            if (tipo != null) return Pausa(20, if (tipo == TipoSerie.MYO) "pausa de myo-reps" else "bajada: sacá peso y seguí")
+        }
+        val b = bloque(s, de.item)
+        if (a != null && a.item != de.item && a.item in b && a.item > de.item) return Pausa(d.superserie, "al otro ejercicio de la superserie")
+        val seg = b.maxOf { d.de(ejercicios[s.items[it].ejercicioId]?.nivel ?: Nivel.ACCESORIO) }
+        if (a != null && a.item !in b) return Pausa(maxOf(seg, d.cambio), "cambio de ejercicio")
+        return Pausa(seg, "descanso")
+    }
+}

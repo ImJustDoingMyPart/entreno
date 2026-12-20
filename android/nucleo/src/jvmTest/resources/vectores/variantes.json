@@ -1,0 +1,1546 @@
+{
+ "todos": [
+  {
+   "id": "sq",
+   "nombre": "Sentadilla",
+   "nivel": "basico",
+   "padreId": null,
+   "variantes": [
+    "barra baja",
+    "cinto"
+   ],
+   "corporal": false,
+   "musculos": {
+    "cuádriceps": 1
+   },
+   "e1rmRef": null,
+   "calentarDesde": 40
+  },
+  {
+   "id": "pines",
+   "nombre": "Sentadilla con pines",
+   "nivel": "secundario",
+   "padreId": "sq",
+   "variantes": [
+    "barra baja",
+    "pines"
+   ],
+   "corporal": false,
+   "musculos": {
+    "cuádriceps": 1
+   },
+   "e1rmRef": null
+  },
+  {
+   "id": "alta",
+   "nombre": "Alta",
+   "nivel": "secundario",
+   "padreId": "sq",
+   "variantes": [
+    "barra alta",
+    "pausa",
+    "piernas juntas"
+   ],
+   "corporal": false,
+   "musculos": {
+    "cuádriceps": 1
+   },
+   "e1rmRef": null
+  },
+  {
+   "id": "vieja",
+   "nombre": "Vieja",
+   "nivel": "secundario",
+   "padreId": "sq",
+   "variantes": [
+    "pausa"
+   ],
+   "corporal": false,
+   "musculos": {
+    "cuádriceps": 1
+   },
+   "e1rmRef": null,
+   "archivado": true
+  }
+ ],
+ "combos": [
+  {
+   "vs": [],
+   "resuelve": null,
+   "nombre": "Sentadilla sin barra baja y cinturón",
+   "derivada": {
+    "id": "nueva",
+    "nombre": "Sentadilla sin barra baja y cinturón",
+    "nivel": "secundario",
+    "padreId": "sq",
+    "variantes": [],
+    "corporal": false,
+    "musculos": {
+     "cuádriceps": 1
+    },
+    "e1rmRef": null,
+    "calentarDesde": 40
+   },
+   "mismas": false
+  },
+  {
+   "vs": [
+    "barra baja"
+   ],
+   "resuelve": null,
+   "nombre": "Sentadilla sin cinturón",
+   "derivada": {
+    "id": "nueva",
+    "nombre": "Sentadilla sin cinturón",
+    "nivel": "secundario",
+    "padreId": "sq",
+    "variantes": [
+     "barra baja"
+    ],
+    "corporal": false,
+    "musculos": {
+     "cuádriceps": 1
+    },
+    "e1rmRef": null,
+    "calentarDesde": 40
+   },
+   "mismas": false
+  },
+  {
+   "vs": [
+    "Barra  Baja",
+    "cinturón"
+   ],
+   "resuelve": "sq",
+   "nombre": "Sentadilla",
+   "derivada": {
+    "id": "nueva",
+    "nombre": "Sentadilla",
+    "nivel": "secundario",
+    "padreId": "sq",
+    "variantes": [
+     "Barra  Baja",
+     "cinturón"
+    ],
+    "corporal": false,
+    "musculos": {
+     "cuádriceps": 1
+    },
+    "e1rmRef": null,
+    "calentarDesde": 40
+   },
+   "mismas": true
+  },
+  {
+   "vs": [
+    "pausa"
+   ],
+   "resuelve": null,
+   "nombre": "Sentadilla con pausa, sin barra baja y cinturón",
+   "derivada": {
+    "id": "nueva",
+    "nombre": "Sentadilla con pausa, sin barra baja y cinturón",
+    "nivel": "secundario",
+    "padreId": "sq",
+    "variantes": [
+     "pausa"
+    ],
+    "corporal": false,
+    "musculos": {
+     "cuádriceps": 1
+    },
+    "e1rmRef": null,
+    "calentarDesde": 40
+   },
+   "mismas": false
+  },
+  {
+   "vs": [
+    "barra baja",
+    "cinto",
+    "pausa"
+   ],
+   "resuelve": null,
+   "nombre": "Sentadilla con pausa",
+   "derivada": {
+    "id": "nueva",
+    "nombre": "Sentadilla con pausa",
+    "nivel": "secundario",
+    "padreId": "sq",
+    "variantes": [
+     "barra baja",
+     "cinto",
+     "pausa"
+    ],
+    "corporal": false,
+    "musculos": {
+     "cuádriceps": 1
+    },
+    "e1rmRef": null,
+    "calentarDesde": 40
+   },
+   "mismas": false
+  },
+  {
+   "vs": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ],
+   "resuelve": null,
+   "nombre": "Sentadilla con pausa, tempo 0-0-2 y pines, sin cinturón",
+   "derivada": {
+    "id": "nueva",
+    "nombre": "Sentadilla con pausa, tempo 0-0-2 y pines, sin cinturón",
+    "nivel": "secundario",
+    "padreId": "sq",
+    "variantes": [
+     "barra baja",
+     "pausa",
+     "tempo 0-0-2",
+     "pines"
+    ],
+    "corporal": false,
+    "musculos": {
+     "cuádriceps": 1
+    },
+    "e1rmRef": null,
+    "calentarDesde": 40
+   },
+   "mismas": false
+  },
+  {
+   "vs": [
+    "barra alta",
+    "cinto"
+   ],
+   "resuelve": null,
+   "nombre": "Sentadilla con barra alta",
+   "derivada": {
+    "id": "nueva",
+    "nombre": "Sentadilla con barra alta",
+    "nivel": "secundario",
+    "padreId": "sq",
+    "variantes": [
+     "barra alta",
+     "cinto"
+    ],
+    "corporal": false,
+    "musculos": {
+     "cuádriceps": 1
+    },
+    "e1rmRef": null,
+    "calentarDesde": 40
+   },
+   "mismas": false
+  },
+  {
+   "vs": [
+    "pines",
+    "barra baja"
+   ],
+   "resuelve": "pines",
+   "nombre": "Sentadilla con pines, sin cinturón",
+   "derivada": {
+    "id": "nueva",
+    "nombre": "Sentadilla con pines, sin cinturón",
+    "nivel": "secundario",
+    "padreId": "sq",
+    "variantes": [
+     "pines",
+     "barra baja"
+    ],
+    "corporal": false,
+    "musculos": {
+     "cuádriceps": 1
+    },
+    "e1rmRef": null,
+    "calentarDesde": 40
+   },
+   "mismas": false
+  },
+  {
+   "vs": [
+    "barra alta",
+    "pausa",
+    "piernas juntas"
+   ],
+   "resuelve": "alta",
+   "nombre": "Sentadilla con barra alta, pausa y piernas juntas, sin cinturón",
+   "derivada": {
+    "id": "nueva",
+    "nombre": "Sentadilla con barra alta, pausa y piernas juntas, sin cinturón",
+    "nivel": "secundario",
+    "padreId": "sq",
+    "variantes": [
+     "barra alta",
+     "pausa",
+     "piernas juntas"
+    ],
+    "corporal": false,
+    "musculos": {
+     "cuádriceps": 1
+    },
+    "e1rmRef": null,
+    "calentarDesde": 40
+   },
+   "mismas": false
+  },
+  {
+   "vs": [
+    "tempo 3-1-0",
+    "agarre cerrado"
+   ],
+   "resuelve": null,
+   "nombre": "Sentadilla con tempo 3-1-0 y agarre cerrado, sin barra baja y cinturón",
+   "derivada": {
+    "id": "nueva",
+    "nombre": "Sentadilla con tempo 3-1-0 y agarre cerrado, sin barra baja y cinturón",
+    "nivel": "secundario",
+    "padreId": "sq",
+    "variantes": [
+     "tempo 3-1-0",
+     "agarre cerrado"
+    ],
+    "corporal": false,
+    "musculos": {
+     "cuádriceps": 1
+    },
+    "e1rmRef": null,
+    "calentarDesde": 40
+   },
+   "mismas": false
+  }
+ ],
+ "alternadas": [
+  {
+   "vs": [],
+   "c": "cinturón",
+   "valor": "",
+   "r": [
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [],
+   "c": "cinturón",
+   "valor": " 0-0-2 ",
+   "r": [
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [],
+   "c": "pines",
+   "valor": "",
+   "r": [
+    "pines"
+   ]
+  },
+  {
+   "vs": [],
+   "c": "pines",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pines"
+   ]
+  },
+  {
+   "vs": [],
+   "c": "tempo",
+   "valor": "",
+   "r": [
+    "tempo"
+   ]
+  },
+  {
+   "vs": [],
+   "c": "tempo",
+   "valor": " 0-0-2 ",
+   "r": [
+    "tempo 0-0-2"
+   ]
+  },
+  {
+   "vs": [],
+   "c": "barra alta",
+   "valor": "",
+   "r": [
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [],
+   "c": "barra alta",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [],
+   "c": "barra baja",
+   "valor": "",
+   "r": [
+    "barra baja"
+   ]
+  },
+  {
+   "vs": [],
+   "c": "barra baja",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra baja"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja"
+   ],
+   "c": "cinturón",
+   "valor": "",
+   "r": [
+    "barra baja",
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja"
+   ],
+   "c": "cinturón",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra baja",
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja"
+   ],
+   "c": "pines",
+   "valor": "",
+   "r": [
+    "barra baja",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja"
+   ],
+   "c": "pines",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra baja",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja"
+   ],
+   "c": "tempo",
+   "valor": "",
+   "r": [
+    "barra baja",
+    "tempo"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja"
+   ],
+   "c": "tempo",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra baja",
+    "tempo 0-0-2"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja"
+   ],
+   "c": "barra alta",
+   "valor": "",
+   "r": [
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja"
+   ],
+   "c": "barra alta",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja"
+   ],
+   "c": "barra baja",
+   "valor": "",
+   "r": []
+  },
+  {
+   "vs": [
+    "barra baja"
+   ],
+   "c": "barra baja",
+   "valor": " 0-0-2 ",
+   "r": []
+  },
+  {
+   "vs": [
+    "Barra  Baja",
+    "cinturón"
+   ],
+   "c": "cinturón",
+   "valor": "",
+   "r": [
+    "Barra  Baja"
+   ]
+  },
+  {
+   "vs": [
+    "Barra  Baja",
+    "cinturón"
+   ],
+   "c": "cinturón",
+   "valor": " 0-0-2 ",
+   "r": [
+    "Barra  Baja"
+   ]
+  },
+  {
+   "vs": [
+    "Barra  Baja",
+    "cinturón"
+   ],
+   "c": "pines",
+   "valor": "",
+   "r": [
+    "Barra  Baja",
+    "cinturón",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "Barra  Baja",
+    "cinturón"
+   ],
+   "c": "pines",
+   "valor": " 0-0-2 ",
+   "r": [
+    "Barra  Baja",
+    "cinturón",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "Barra  Baja",
+    "cinturón"
+   ],
+   "c": "tempo",
+   "valor": "",
+   "r": [
+    "Barra  Baja",
+    "cinturón",
+    "tempo"
+   ]
+  },
+  {
+   "vs": [
+    "Barra  Baja",
+    "cinturón"
+   ],
+   "c": "tempo",
+   "valor": " 0-0-2 ",
+   "r": [
+    "Barra  Baja",
+    "cinturón",
+    "tempo 0-0-2"
+   ]
+  },
+  {
+   "vs": [
+    "Barra  Baja",
+    "cinturón"
+   ],
+   "c": "barra alta",
+   "valor": "",
+   "r": [
+    "cinturón",
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "Barra  Baja",
+    "cinturón"
+   ],
+   "c": "barra alta",
+   "valor": " 0-0-2 ",
+   "r": [
+    "cinturón",
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "Barra  Baja",
+    "cinturón"
+   ],
+   "c": "barra baja",
+   "valor": "",
+   "r": [
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "Barra  Baja",
+    "cinturón"
+   ],
+   "c": "barra baja",
+   "valor": " 0-0-2 ",
+   "r": [
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "pausa"
+   ],
+   "c": "cinturón",
+   "valor": "",
+   "r": [
+    "pausa",
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "pausa"
+   ],
+   "c": "cinturón",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pausa",
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "pausa"
+   ],
+   "c": "pines",
+   "valor": "",
+   "r": [
+    "pausa",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "pausa"
+   ],
+   "c": "pines",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pausa",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "pausa"
+   ],
+   "c": "tempo",
+   "valor": "",
+   "r": [
+    "pausa",
+    "tempo"
+   ]
+  },
+  {
+   "vs": [
+    "pausa"
+   ],
+   "c": "tempo",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pausa",
+    "tempo 0-0-2"
+   ]
+  },
+  {
+   "vs": [
+    "pausa"
+   ],
+   "c": "barra alta",
+   "valor": "",
+   "r": [
+    "pausa",
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "pausa"
+   ],
+   "c": "barra alta",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pausa",
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "pausa"
+   ],
+   "c": "barra baja",
+   "valor": "",
+   "r": [
+    "pausa",
+    "barra baja"
+   ]
+  },
+  {
+   "vs": [
+    "pausa"
+   ],
+   "c": "barra baja",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pausa",
+    "barra baja"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "cinto",
+    "pausa"
+   ],
+   "c": "cinturón",
+   "valor": "",
+   "r": [
+    "barra baja",
+    "pausa"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "cinto",
+    "pausa"
+   ],
+   "c": "cinturón",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra baja",
+    "pausa"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "cinto",
+    "pausa"
+   ],
+   "c": "pines",
+   "valor": "",
+   "r": [
+    "barra baja",
+    "cinto",
+    "pausa",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "cinto",
+    "pausa"
+   ],
+   "c": "pines",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra baja",
+    "cinto",
+    "pausa",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "cinto",
+    "pausa"
+   ],
+   "c": "tempo",
+   "valor": "",
+   "r": [
+    "barra baja",
+    "cinto",
+    "pausa",
+    "tempo"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "cinto",
+    "pausa"
+   ],
+   "c": "tempo",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra baja",
+    "cinto",
+    "pausa",
+    "tempo 0-0-2"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "cinto",
+    "pausa"
+   ],
+   "c": "barra alta",
+   "valor": "",
+   "r": [
+    "cinto",
+    "pausa",
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "cinto",
+    "pausa"
+   ],
+   "c": "barra alta",
+   "valor": " 0-0-2 ",
+   "r": [
+    "cinto",
+    "pausa",
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "cinto",
+    "pausa"
+   ],
+   "c": "barra baja",
+   "valor": "",
+   "r": [
+    "cinto",
+    "pausa"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "cinto",
+    "pausa"
+   ],
+   "c": "barra baja",
+   "valor": " 0-0-2 ",
+   "r": [
+    "cinto",
+    "pausa"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ],
+   "c": "cinturón",
+   "valor": "",
+   "r": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines",
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ],
+   "c": "cinturón",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines",
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ],
+   "c": "pines",
+   "valor": "",
+   "r": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ],
+   "c": "pines",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ],
+   "c": "tempo",
+   "valor": "",
+   "r": [
+    "barra baja",
+    "pausa",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ],
+   "c": "tempo",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra baja",
+    "pausa",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ],
+   "c": "barra alta",
+   "valor": "",
+   "r": [
+    "pausa",
+    "tempo 0-0-2",
+    "pines",
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ],
+   "c": "barra alta",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pausa",
+    "tempo 0-0-2",
+    "pines",
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ],
+   "c": "barra baja",
+   "valor": "",
+   "r": [
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra baja",
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ],
+   "c": "barra baja",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pausa",
+    "tempo 0-0-2",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "cinto"
+   ],
+   "c": "cinturón",
+   "valor": "",
+   "r": [
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "cinto"
+   ],
+   "c": "cinturón",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "cinto"
+   ],
+   "c": "pines",
+   "valor": "",
+   "r": [
+    "barra alta",
+    "cinto",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "cinto"
+   ],
+   "c": "pines",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra alta",
+    "cinto",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "cinto"
+   ],
+   "c": "tempo",
+   "valor": "",
+   "r": [
+    "barra alta",
+    "cinto",
+    "tempo"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "cinto"
+   ],
+   "c": "tempo",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra alta",
+    "cinto",
+    "tempo 0-0-2"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "cinto"
+   ],
+   "c": "barra alta",
+   "valor": "",
+   "r": [
+    "cinto"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "cinto"
+   ],
+   "c": "barra alta",
+   "valor": " 0-0-2 ",
+   "r": [
+    "cinto"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "cinto"
+   ],
+   "c": "barra baja",
+   "valor": "",
+   "r": [
+    "cinto",
+    "barra baja"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "cinto"
+   ],
+   "c": "barra baja",
+   "valor": " 0-0-2 ",
+   "r": [
+    "cinto",
+    "barra baja"
+   ]
+  },
+  {
+   "vs": [
+    "pines",
+    "barra baja"
+   ],
+   "c": "cinturón",
+   "valor": "",
+   "r": [
+    "pines",
+    "barra baja",
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "pines",
+    "barra baja"
+   ],
+   "c": "cinturón",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pines",
+    "barra baja",
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "pines",
+    "barra baja"
+   ],
+   "c": "pines",
+   "valor": "",
+   "r": [
+    "barra baja"
+   ]
+  },
+  {
+   "vs": [
+    "pines",
+    "barra baja"
+   ],
+   "c": "pines",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra baja"
+   ]
+  },
+  {
+   "vs": [
+    "pines",
+    "barra baja"
+   ],
+   "c": "tempo",
+   "valor": "",
+   "r": [
+    "pines",
+    "barra baja",
+    "tempo"
+   ]
+  },
+  {
+   "vs": [
+    "pines",
+    "barra baja"
+   ],
+   "c": "tempo",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pines",
+    "barra baja",
+    "tempo 0-0-2"
+   ]
+  },
+  {
+   "vs": [
+    "pines",
+    "barra baja"
+   ],
+   "c": "barra alta",
+   "valor": "",
+   "r": [
+    "pines",
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "pines",
+    "barra baja"
+   ],
+   "c": "barra alta",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pines",
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "pines",
+    "barra baja"
+   ],
+   "c": "barra baja",
+   "valor": "",
+   "r": [
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "pines",
+    "barra baja"
+   ],
+   "c": "barra baja",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "pausa",
+    "piernas juntas"
+   ],
+   "c": "cinturón",
+   "valor": "",
+   "r": [
+    "barra alta",
+    "pausa",
+    "piernas juntas",
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "pausa",
+    "piernas juntas"
+   ],
+   "c": "cinturón",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra alta",
+    "pausa",
+    "piernas juntas",
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "pausa",
+    "piernas juntas"
+   ],
+   "c": "pines",
+   "valor": "",
+   "r": [
+    "barra alta",
+    "pausa",
+    "piernas juntas",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "pausa",
+    "piernas juntas"
+   ],
+   "c": "pines",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra alta",
+    "pausa",
+    "piernas juntas",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "pausa",
+    "piernas juntas"
+   ],
+   "c": "tempo",
+   "valor": "",
+   "r": [
+    "barra alta",
+    "pausa",
+    "piernas juntas",
+    "tempo"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "pausa",
+    "piernas juntas"
+   ],
+   "c": "tempo",
+   "valor": " 0-0-2 ",
+   "r": [
+    "barra alta",
+    "pausa",
+    "piernas juntas",
+    "tempo 0-0-2"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "pausa",
+    "piernas juntas"
+   ],
+   "c": "barra alta",
+   "valor": "",
+   "r": [
+    "pausa",
+    "piernas juntas"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "pausa",
+    "piernas juntas"
+   ],
+   "c": "barra alta",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pausa",
+    "piernas juntas"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "pausa",
+    "piernas juntas"
+   ],
+   "c": "barra baja",
+   "valor": "",
+   "r": [
+    "pausa",
+    "piernas juntas",
+    "barra baja"
+   ]
+  },
+  {
+   "vs": [
+    "barra alta",
+    "pausa",
+    "piernas juntas"
+   ],
+   "c": "barra baja",
+   "valor": " 0-0-2 ",
+   "r": [
+    "pausa",
+    "piernas juntas",
+    "barra baja"
+   ]
+  },
+  {
+   "vs": [
+    "tempo 3-1-0",
+    "agarre cerrado"
+   ],
+   "c": "cinturón",
+   "valor": "",
+   "r": [
+    "tempo 3-1-0",
+    "agarre cerrado",
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "tempo 3-1-0",
+    "agarre cerrado"
+   ],
+   "c": "cinturón",
+   "valor": " 0-0-2 ",
+   "r": [
+    "tempo 3-1-0",
+    "agarre cerrado",
+    "cinturón"
+   ]
+  },
+  {
+   "vs": [
+    "tempo 3-1-0",
+    "agarre cerrado"
+   ],
+   "c": "pines",
+   "valor": "",
+   "r": [
+    "tempo 3-1-0",
+    "agarre cerrado",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "tempo 3-1-0",
+    "agarre cerrado"
+   ],
+   "c": "pines",
+   "valor": " 0-0-2 ",
+   "r": [
+    "tempo 3-1-0",
+    "agarre cerrado",
+    "pines"
+   ]
+  },
+  {
+   "vs": [
+    "tempo 3-1-0",
+    "agarre cerrado"
+   ],
+   "c": "tempo",
+   "valor": "",
+   "r": [
+    "agarre cerrado"
+   ]
+  },
+  {
+   "vs": [
+    "tempo 3-1-0",
+    "agarre cerrado"
+   ],
+   "c": "tempo",
+   "valor": " 0-0-2 ",
+   "r": [
+    "agarre cerrado"
+   ]
+  },
+  {
+   "vs": [
+    "tempo 3-1-0",
+    "agarre cerrado"
+   ],
+   "c": "barra alta",
+   "valor": "",
+   "r": [
+    "tempo 3-1-0",
+    "agarre cerrado",
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "tempo 3-1-0",
+    "agarre cerrado"
+   ],
+   "c": "barra alta",
+   "valor": " 0-0-2 ",
+   "r": [
+    "tempo 3-1-0",
+    "agarre cerrado",
+    "barra alta"
+   ]
+  },
+  {
+   "vs": [
+    "tempo 3-1-0",
+    "agarre cerrado"
+   ],
+   "c": "barra baja",
+   "valor": "",
+   "r": [
+    "tempo 3-1-0",
+    "agarre cerrado",
+    "barra baja"
+   ]
+  },
+  {
+   "vs": [
+    "tempo 3-1-0",
+    "agarre cerrado"
+   ],
+   "c": "barra baja",
+   "valor": " 0-0-2 ",
+   "r": [
+    "tempo 3-1-0",
+    "agarre cerrado",
+    "barra baja"
+   ]
+  }
+ ],
+ "casillas": [
+  "cinturón",
+  "pines",
+  "pausa",
+  "tempo",
+  "barra alta",
+  "barra baja",
+  "agarre cerrado",
+  "piernas juntas"
+ ]
+}

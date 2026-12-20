@@ -1,0 +1,2041 @@
+{
+ "sesiones": [
+  {
+   "id": "00000000-0000-4000-8000-000000000054",
+   "programaId": "00000000-0000-4000-8000-000000000053",
+   "plantillaId": "00000000-0000-4000-8000-000000000032",
+   "nombre": "Día 1",
+   "inicio": 1793624400000,
+   "fin": 1793628000000,
+   "pesoCorporal": 79,
+   "nota": "",
+   "items": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000033",
+     "ejercicioId": "00000000-0000-4000-8000-000000000001",
+     "prescripcion": "3x1-3@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 160
+       },
+       "hecho": {
+        "peso": 160,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1793624460000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 157.5
+       },
+       "hecho": {
+        "peso": 157.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793624520000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 157.5
+       },
+       "hecho": {
+        "peso": 157.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793624580000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000034",
+     "ejercicioId": "00000000-0000-4000-8000-000000000002",
+     "prescripcion": "3x1-3@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 105
+       },
+       "hecho": {
+        "peso": 105,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1793624640000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 102.5
+       },
+       "hecho": {
+        "peso": 102.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793624700000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 102.5
+       },
+       "hecho": {
+        "peso": 102.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793624760000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000035",
+     "ejercicioId": "00000000-0000-4000-8000-000000000009",
+     "prescripcion": "2x5-8@8-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 12.5
+       },
+       "hecho": {
+        "peso": 12.5,
+        "reps": 8,
+        "rpe": 9.5,
+        "ts": 1793624820000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 10
+       },
+       "hecho": {
+        "peso": 10,
+        "reps": 8,
+        "rpe": 9,
+        "ts": 1793624880000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000055",
+   "programaId": "00000000-0000-4000-8000-000000000053",
+   "plantillaId": "00000000-0000-4000-8000-000000000037",
+   "nombre": "Día 2",
+   "inicio": 1793797200000,
+   "fin": 1793800800000,
+   "pesoCorporal": 79,
+   "nota": "",
+   "items": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000038",
+     "ejercicioId": "00000000-0000-4000-8000-000000000003",
+     "prescripcion": "2x1-3@7-9, 2x3-5@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 215
+       },
+       "hecho": {
+        "peso": 215,
+        "reps": 1,
+        "rpe": 9.5,
+        "ts": 1793797260000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 210
+       },
+       "hecho": {
+        "peso": 210,
+        "reps": 1,
+        "rpe": 9,
+        "ts": 1793797320000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 172.5
+       },
+       "hecho": {
+        "peso": 172.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793797380000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 172.5
+       },
+       "hecho": {
+        "peso": 172.5,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1793797440000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000039",
+     "ejercicioId": "00000000-0000-4000-8000-000000000004",
+     "prescripcion": "2x3-6@7-9, 2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793797500000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793797560000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 80
+       },
+       "hecho": {
+        "peso": 80,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1793797620000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 77.5
+       },
+       "hecho": {
+        "peso": 77.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793797680000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000040",
+     "ejercicioId": "00000000-0000-4000-8000-000000000006",
+     "prescripcion": "2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1793797740000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1793797800000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000041",
+     "ejercicioId": "00000000-0000-4000-8000-000000000012",
+     "prescripcion": "amrap",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 12,
+        "rpe": 8,
+        "ts": 1793797860000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000056",
+   "programaId": "00000000-0000-4000-8000-000000000053",
+   "plantillaId": "00000000-0000-4000-8000-000000000042",
+   "nombre": "Día 3",
+   "inicio": 1793970000000,
+   "fin": 1793973600000,
+   "pesoCorporal": 79,
+   "nota": "",
+   "items": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000043",
+     "ejercicioId": "00000000-0000-4000-8000-000000000001",
+     "prescripcion": "2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 135
+       },
+       "hecho": {
+        "peso": 135,
+        "reps": 6,
+        "rpe": 9.5,
+        "ts": 1793970060000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 132.5
+       },
+       "hecho": {
+        "peso": 132.5,
+        "reps": 6,
+        "rpe": 9,
+        "ts": 1793970120000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000044",
+     "ejercicioId": "00000000-0000-4000-8000-000000000028",
+     "prescripcion": "2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 135
+       },
+       "hecho": {
+        "peso": 135,
+        "reps": 6,
+        "rpe": 9,
+        "ts": 1793970180000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 135
+       },
+       "hecho": {
+        "peso": 135,
+        "reps": 6,
+        "rpe": 9.5,
+        "ts": 1793970240000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000045",
+     "ejercicioId": "00000000-0000-4000-8000-000000000002",
+     "prescripcion": "2x6@7-9 +cluster 20s # de a 2",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 87.5
+       },
+       "hecho": {
+        "peso": 87.5,
+        "reps": 6,
+        "rpe": 9,
+        "ts": 1793970300000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 87.5
+       },
+       "hecho": {
+        "peso": 87.5,
+        "reps": 6,
+        "rpe": 9,
+        "ts": 1793970360000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000046",
+     "ejercicioId": "00000000-0000-4000-8000-000000000029",
+     "prescripcion": "2x3-5@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": null
+       },
+       "hecho": {
+        "peso": 40,
+        "reps": 5,
+        "rpe": 9.5,
+        "ts": 1793970420000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 37.5
+       },
+       "hecho": {
+        "peso": 37.5,
+        "reps": 5,
+        "rpe": 9,
+        "ts": 1793970480000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000057",
+   "programaId": "00000000-0000-4000-8000-000000000053",
+   "plantillaId": "00000000-0000-4000-8000-000000000047",
+   "nombre": "Día 4",
+   "inicio": 1794142800000,
+   "fin": 1794146400000,
+   "pesoCorporal": 79,
+   "nota": "",
+   "items": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000048",
+     "ejercicioId": "00000000-0000-4000-8000-000000000009",
+     "prescripcion": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 7.5
+       },
+       "hecho": {
+        "peso": 7.5,
+        "reps": 5,
+        "rpe": 9.5,
+        "ts": 1794142860000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 9,
+         "max": 10
+        },
+        "peso": 0
+       },
+       "hecho": null,
+       "saltada": true
+      },
+      {
+       "grupo": 1,
+       "tipo": "drop",
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 12,
+        "rpe": null,
+        "ts": 1794143160000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000049",
+     "ejercicioId": "00000000-0000-4000-8000-000000000031",
+     "prescripcion": "2x6-10@8",
+     "superserie": true,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 10
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 8
+        },
+        "peso": 18
+       },
+       "hecho": {
+        "peso": 18,
+        "reps": 6,
+        "rpe": 8,
+        "ts": 1794142920000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 10
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 8
+        },
+        "peso": 18
+       },
+       "hecho": {
+        "peso": 18,
+        "reps": 6,
+        "rpe": 8.5,
+        "ts": 1794143220000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000050",
+     "ejercicioId": "00000000-0000-4000-8000-000000000011",
+     "prescripcion": "5-8@8-9, amrap",
+     "superserie": true,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": null
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 5,
+        "rpe": 9,
+        "ts": 1794142980000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 12,
+        "rpe": 8,
+        "ts": 1794143280000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000051",
+     "ejercicioId": "00000000-0000-4000-8000-000000000010",
+     "prescripcion": "6-10@8-9, 6-10@9 +myo 2x4",
+     "superserie": true,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 10
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 17.5
+       },
+       "hecho": {
+        "peso": 17.5,
+        "reps": 6,
+        "rpe": 9.5,
+        "ts": 1794143040000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 6,
+         "max": 10
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 9,
+         "max": 9
+        },
+        "peso": 15
+       },
+       "hecho": {
+        "peso": 15,
+        "reps": 6,
+        "rpe": 9,
+        "ts": 1794143340000
+       }
+      },
+      {
+       "grupo": 1,
+       "tipo": "myo",
+       "objetivo": {
+        "reps": {
+         "min": 4,
+         "max": 4
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 15
+       },
+       "hecho": null,
+       "saltada": true
+      },
+      {
+       "grupo": 1,
+       "tipo": "myo",
+       "objetivo": {
+        "reps": {
+         "min": 4,
+         "max": 4
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 15
+       },
+       "hecho": {
+        "peso": 15,
+        "reps": 4,
+        "rpe": null,
+        "ts": 1794143460000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000052",
+     "ejercicioId": "00000000-0000-4000-8000-000000000012",
+     "prescripcion": "7min amrap",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "tiempo": 420,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 50,
+        "rpe": 8,
+        "ts": 1794143520000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000058",
+   "programaId": "00000000-0000-4000-8000-000000000053",
+   "plantillaId": "00000000-0000-4000-8000-000000000032",
+   "nombre": "Día 1",
+   "inicio": 1794315600000,
+   "fin": 1794319200000,
+   "pesoCorporal": 79,
+   "nota": "",
+   "items": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000033",
+     "ejercicioId": "00000000-0000-4000-8000-000000000001",
+     "prescripcion": "3x1-3@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 160
+       },
+       "hecho": {
+        "peso": 160,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1794315660000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 157.5
+       },
+       "hecho": {
+        "peso": 157.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794315720000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 157.5
+       },
+       "hecho": {
+        "peso": 157.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794315780000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000034",
+     "ejercicioId": "00000000-0000-4000-8000-000000000002",
+     "prescripcion": "3x1-3@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 105
+       },
+       "hecho": {
+        "peso": 105,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1794315840000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 102.5
+       },
+       "hecho": {
+        "peso": 102.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794315900000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 102.5
+       },
+       "hecho": {
+        "peso": 102.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794315960000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000035",
+     "ejercicioId": "00000000-0000-4000-8000-000000000009",
+     "prescripcion": "2x5-8@8-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 12.5
+       },
+       "hecho": {
+        "peso": 12.5,
+        "reps": 8,
+        "rpe": 9.5,
+        "ts": 1794316020000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 9
+        },
+        "peso": 10
+       },
+       "hecho": {
+        "peso": 10,
+        "reps": 8,
+        "rpe": 9,
+        "ts": 1794316080000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000059",
+   "programaId": "00000000-0000-4000-8000-000000000053",
+   "plantillaId": "00000000-0000-4000-8000-000000000037",
+   "nombre": "Día 2",
+   "inicio": 1794488400000,
+   "fin": 1794492000000,
+   "pesoCorporal": 79,
+   "nota": "",
+   "items": [
+    {
+     "slotId": "00000000-0000-4000-8000-000000000038",
+     "ejercicioId": "00000000-0000-4000-8000-000000000003",
+     "prescripcion": "2x1-3@7-9, 2x3-5@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 215
+       },
+       "hecho": {
+        "peso": 215,
+        "reps": 1,
+        "rpe": 9.5,
+        "ts": 1794488460000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 210
+       },
+       "hecho": {
+        "peso": 210,
+        "reps": 1,
+        "rpe": 9,
+        "ts": 1794488520000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 172.5
+       },
+       "hecho": {
+        "peso": 172.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794488580000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 172.5
+       },
+       "hecho": {
+        "peso": 172.5,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1794488640000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000039",
+     "ejercicioId": "00000000-0000-4000-8000-000000000004",
+     "prescripcion": "2x3-6@7-9, 2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794488700000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794488760000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 80
+       },
+       "hecho": {
+        "peso": 80,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1794488820000
+       }
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 77.5
+       },
+       "hecho": {
+        "peso": 77.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794488880000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000040",
+     "ejercicioId": "00000000-0000-4000-8000-000000000006",
+     "prescripcion": "2x3-6@7-9",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9,
+        "ts": 1794488940000
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 6
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 9
+        },
+        "peso": 92.5
+       },
+       "hecho": {
+        "peso": 92.5,
+        "reps": 3,
+        "rpe": 9.5,
+        "ts": 1794489000000
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "00000000-0000-4000-8000-000000000041",
+     "ejercicioId": "00000000-0000-4000-8000-000000000012",
+     "prescripcion": "amrap",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 12,
+        "rpe": 8,
+        "ts": 1794489060000
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "extra",
+   "programaId": "00000000-0000-4000-8000-000000000053",
+   "plantillaId": "x",
+   "nombre": "Suelta",
+   "inicio": 1795222800000,
+   "fin": 1795226400000,
+   "pesoCorporal": null,
+   "nota": "terminé tarde",
+   "items": [
+    {
+     "slotId": "a",
+     "ejercicioId": "00000000-0000-4000-8000-000000000009",
+     "prescripcion": "no se entiende",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "tiempo": 420,
+        "rpe": null,
+        "peso": null
+       },
+       "hecho": {
+        "peso": -10,
+        "reps": 40,
+        "rpe": null,
+        "ts": 1
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 8,
+         "max": 10
+        },
+        "alMenos": true,
+        "rpe": null,
+        "peso": 0
+       },
+       "hecho": {
+        "peso": 0,
+        "reps": 20,
+        "rpe": 9,
+        "ts": 2
+       }
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "tiempo": 420,
+        "rpe": null,
+        "peso": null
+       },
+       "hecho": null,
+       "saltada": true
+      },
+      {
+       "grupo": 0,
+       "tipo": "drop",
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "rpe": null,
+        "peso": null
+       },
+       "hecho": {
+        "peso": null,
+        "reps": 5,
+        "rpe": null,
+        "ts": 3
+       }
+      }
+     ]
+    },
+    {
+     "slotId": "b",
+     "ejercicioId": "borrado",
+     "prescripcion": "5@8",
+     "superserie": true,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": null,
+        "alMenos": false,
+        "tiempo": 420,
+        "rpe": null,
+        "peso": null
+       },
+       "hecho": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "carreras": [
+  {
+   "id": "c1",
+   "fecha": "2026-11-03",
+   "tipo": "facil",
+   "distancia": 6000,
+   "tiempo": 2160,
+   "intervalos": "",
+   "nota": "",
+   "rpe": 4,
+   "fc": {
+    "media": 142,
+    "max": 158
+   },
+   "vueltas": [
+    {
+     "distancia": 1000,
+     "tiempo": 362,
+     "fc": 138
+    }
+   ]
+  },
+  {
+   "id": "2026-11-04especifica",
+   "fecha": "2026-11-04",
+   "tipo": "especifica",
+   "distancia": 4805,
+   "tiempo": 1860,
+   "intervalos": "400 m",
+   "nota": "cinta",
+   "tramos": {
+    "metros": 400,
+    "reps": 6,
+    "pausa": 120
+   },
+   "fc": {
+    "media": 150,
+    "max": 171
+   },
+   "vueltas": [
+    {
+     "distancia": 999.6,
+     "tiempo": 359.5,
+     "fc": null
+    }
+   ]
+  }
+ ],
+ "estres": [
+  {
+   "fecha": "2026-11-05",
+   "horas": 24,
+   "sueno": 5,
+   "nota": "guardia"
+  },
+  {
+   "fecha": "2026-11-04",
+   "horas": 12.5,
+   "sueno": null,
+   "nota": ""
+  }
+ ],
+ "chequeos": [
+  {
+   "fecha": "2026-11-03",
+   "recuperacion": 7,
+   "agujetas": 3,
+   "zonas": [
+    "aductores"
+   ],
+   "nota": ""
+  },
+  {
+   "fecha": "2026-11-04",
+   "recuperacion": null,
+   "agujetas": null,
+   "zonas": [],
+   "nota": "solo nota"
+  },
+  {
+   "fecha": "2026-11-05",
+   "recuperacion": 5,
+   "agujetas": 4,
+   "zonas": [],
+   "nota": "",
+   "descartado": true
+  },
+  {
+   "fecha": "2026-11-06",
+   "recuperacion": null,
+   "agujetas": null,
+   "zonas": [],
+   "nota": ""
+  }
+ ],
+ "pesoCorporal": 79,
+ "ejercicios": [
+  {
+   "nombre": "Sentadilla",
+   "nivel": "basico",
+   "variantes": [
+    "barra baja",
+    "cinto"
+   ],
+   "corporal": false,
+   "e1rmRef": 190,
+   "musculos": {
+    "cuádriceps": 1,
+    "glúteos": 1,
+    "aductores": 1,
+    "espalda baja": 0.5
+   },
+   "id": "00000000-0000-4000-8000-000000000001",
+   "padreId": null
+  },
+  {
+   "nombre": "Press banca",
+   "nivel": "basico",
+   "variantes": [
+    "pausa"
+   ],
+   "corporal": false,
+   "e1rmRef": 125,
+   "musculos": {
+    "pecho": 1,
+    "tríceps": 0.5,
+    "deltoides anterior": 0.5
+   },
+   "id": "00000000-0000-4000-8000-000000000002",
+   "padreId": null
+  },
+  {
+   "nombre": "Peso muerto",
+   "nivel": "basico",
+   "variantes": [],
+   "corporal": false,
+   "e1rmRef": 257.5,
+   "musculos": {
+    "glúteos": 1,
+    "espalda baja": 1,
+    "isquiotibiales": 0.5,
+    "aductores": 0.5,
+    "cuádriceps": 0.5
+   },
+   "id": "00000000-0000-4000-8000-000000000003",
+   "padreId": null
+  },
+  {
+   "nombre": "Sentadilla barra alta con pausa",
+   "nivel": "secundario",
+   "variantes": [
+    "barra alta",
+    "pausa"
+   ],
+   "corporal": false,
+   "e1rmRef": 122.5,
+   "musculos": {
+    "cuádriceps": 1,
+    "glúteos": 1,
+    "aductores": 1,
+    "espalda baja": 0.5
+   },
+   "id": "00000000-0000-4000-8000-000000000004",
+   "padreId": "00000000-0000-4000-8000-000000000001"
+  },
+  {
+   "nombre": "Sentadilla con pines",
+   "nivel": "secundario",
+   "variantes": [
+    "barra baja",
+    "pines"
+   ],
+   "corporal": false,
+   "e1rmRef": 127.5,
+   "musculos": {
+    "cuádriceps": 1,
+    "glúteos": 1,
+    "aductores": 1,
+    "espalda baja": 0.5
+   },
+   "id": "00000000-0000-4000-8000-000000000005",
+   "padreId": "00000000-0000-4000-8000-000000000001"
+  },
+  {
+   "nombre": "Press banca agarre cerrado con pausa",
+   "nivel": "secundario",
+   "variantes": [
+    "agarre cerrado",
+    "pausa"
+   ],
+   "corporal": false,
+   "e1rmRef": 122.5,
+   "musculos": {
+    "pecho": 1,
+    "tríceps": 1,
+    "deltoides anterior": 0.5
+   },
+   "id": "00000000-0000-4000-8000-000000000006",
+   "padreId": "00000000-0000-4000-8000-000000000002"
+  },
+  {
+   "nombre": "Peso muerto piernas rígidas",
+   "nivel": "secundario",
+   "variantes": [
+    "piernas rígidas"
+   ],
+   "corporal": false,
+   "e1rmRef": 202.5,
+   "musculos": {
+    "isquiotibiales": 1,
+    "glúteos": 0.5,
+    "espalda baja": 0.5
+   },
+   "id": "00000000-0000-4000-8000-000000000007",
+   "padreId": "00000000-0000-4000-8000-000000000003"
+  },
+  {
+   "nombre": "Press militar",
+   "nivel": "secundario",
+   "variantes": [],
+   "corporal": false,
+   "e1rmRef": null,
+   "musculos": {
+    "deltoides": 1,
+    "tríceps": 0.5
+   },
+   "id": "00000000-0000-4000-8000-000000000008",
+   "padreId": null
+  },
+  {
+   "nombre": "Dominadas supinas",
+   "nivel": "accesorio",
+   "variantes": [
+    "supinas"
+   ],
+   "corporal": true,
+   "e1rmRef": 125,
+   "musculos": {
+    "dorsales": 1,
+    "bíceps": 0.5
+   },
+   "id": "00000000-0000-4000-8000-000000000009",
+   "padreId": null
+  },
+  {
+   "nombre": "Curl de bíceps",
+   "nivel": "accesorio",
+   "variantes": [],
+   "corporal": false,
+   "e1rmRef": 25,
+   "musculos": {
+    "bíceps": 1
+   },
+   "id": "00000000-0000-4000-8000-000000000010",
+   "padreId": null
+  },
+  {
+   "nombre": "Fondos en paralelas",
+   "nivel": "accesorio",
+   "variantes": [],
+   "corporal": true,
+   "e1rmRef": null,
+   "musculos": {
+    "pecho": 1,
+    "tríceps": 1,
+    "deltoides anterior": 0.5
+   },
+   "id": "00000000-0000-4000-8000-000000000011",
+   "padreId": null
+  },
+  {
+   "nombre": "Flexiones",
+   "nivel": "accesorio",
+   "variantes": [],
+   "corporal": true,
+   "e1rmRef": null,
+   "musculos": {
+    "pecho": 1,
+    "tríceps": 0.5
+   },
+   "id": "00000000-0000-4000-8000-000000000012",
+   "padreId": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000028",
+   "nombre": "Sentadilla con pausa",
+   "nivel": "secundario",
+   "padreId": "00000000-0000-4000-8000-000000000001",
+   "variantes": [
+    "barra baja",
+    "cinto",
+    "pausa"
+   ],
+   "corporal": false,
+   "musculos": {
+    "cuádriceps": 1,
+    "glúteos": 1,
+    "aductores": 1,
+    "espalda baja": 0.5
+   },
+   "e1rmRef": null,
+   "calentarDesde": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000029",
+   "nombre": "Remo Pendlay",
+   "nivel": "secundario",
+   "padreId": null,
+   "variantes": [],
+   "corporal": false,
+   "e1rmRef": null,
+   "musculos": {
+    "espalda alta": 1,
+    "dorsales": 1,
+    "bíceps": 0.5,
+    "espalda baja": 0.5
+   }
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000030",
+   "nombre": "Press estricto con kettlebell (por brazo)",
+   "nivel": "accesorio",
+   "padreId": null,
+   "variantes": [],
+   "corporal": false,
+   "e1rmRef": 22.5,
+   "cargaFija": 18,
+   "musculos": {
+    "deltoides": 1,
+    "tríceps": 0.5
+   }
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000031",
+   "nombre": "Sentadilla búlgara goblet con kettlebell (por pierna)",
+   "nivel": "accesorio",
+   "padreId": null,
+   "variantes": [],
+   "corporal": false,
+   "e1rmRef": null,
+   "cargaFija": 18,
+   "musculos": {
+    "cuádriceps": 1,
+    "glúteos": 1,
+    "aductores": 0.5
+   }
+  }
+ ],
+ "programa": {
+  "id": "00000000-0000-4000-8000-000000000053",
+  "nombre": "Dosis mínima (Dr. Pak, nov. 2026)",
+  "activo": true,
+  "plantillas": [
+   {
+    "id": "00000000-0000-4000-8000-000000000032",
+    "nombre": "Día 1",
+    "slots": [
+     {
+      "id": "00000000-0000-4000-8000-000000000033",
+      "ejercicioId": "00000000-0000-4000-8000-000000000001",
+      "prescripcion": "3x1-3@7-9",
+      "superserie": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000034",
+      "ejercicioId": "00000000-0000-4000-8000-000000000002",
+      "prescripcion": "3x1-3@7-9",
+      "superserie": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000035",
+      "ejercicioId": "00000000-0000-4000-8000-000000000009",
+      "prescripcion": "2x5-8@8-9",
+      "superserie": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000036",
+      "ejercicioId": "00000000-0000-4000-8000-000000000011",
+      "prescripcion": "2x5-8@8-9",
+      "superserie": true,
+      "opcional": true
+     }
+    ]
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000037",
+    "nombre": "Día 2",
+    "slots": [
+     {
+      "id": "00000000-0000-4000-8000-000000000038",
+      "ejercicioId": "00000000-0000-4000-8000-000000000003",
+      "prescripcion": "2x1-3@7-9, 2x3-5@7-9",
+      "superserie": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000039",
+      "ejercicioId": "00000000-0000-4000-8000-000000000004",
+      "prescripcion": "2x3-6@7-9, 2x3-6@7-9",
+      "superserie": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000040",
+      "ejercicioId": "00000000-0000-4000-8000-000000000006",
+      "prescripcion": "2x3-6@7-9",
+      "superserie": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000041",
+      "ejercicioId": "00000000-0000-4000-8000-000000000012",
+      "prescripcion": "amrap",
+      "superserie": false
+     }
+    ]
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000042",
+    "nombre": "Día 3",
+    "slots": [
+     {
+      "id": "00000000-0000-4000-8000-000000000043",
+      "ejercicioId": "00000000-0000-4000-8000-000000000001",
+      "prescripcion": "2x3-6@7-9",
+      "superserie": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000044",
+      "ejercicioId": "00000000-0000-4000-8000-000000000028",
+      "prescripcion": "2x3-6@7-9",
+      "superserie": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000045",
+      "ejercicioId": "00000000-0000-4000-8000-000000000002",
+      "prescripcion": "2x6@7-9 +cluster 20s # de a 2",
+      "superserie": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000046",
+      "ejercicioId": "00000000-0000-4000-8000-000000000029",
+      "prescripcion": "2x3-5@7-9",
+      "superserie": false
+     }
+    ]
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000047",
+    "nombre": "Día 4",
+    "slots": [
+     {
+      "id": "00000000-0000-4000-8000-000000000048",
+      "ejercicioId": "00000000-0000-4000-8000-000000000009",
+      "prescripcion": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+      "superserie": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000049",
+      "ejercicioId": "00000000-0000-4000-8000-000000000031",
+      "prescripcion": "2x6-10@8",
+      "superserie": true
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000050",
+      "ejercicioId": "00000000-0000-4000-8000-000000000011",
+      "prescripcion": "5-8@8-9, amrap",
+      "superserie": true
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000051",
+      "ejercicioId": "00000000-0000-4000-8000-000000000010",
+      "prescripcion": "6-10@8-9, 6-10@9 +myo 2x4",
+      "superserie": true
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000052",
+      "ejercicioId": "00000000-0000-4000-8000-000000000012",
+      "prescripcion": "7min amrap",
+      "superserie": false,
+      "opcional": true
+     }
+    ]
+   }
+  ]
+ },
+ "hoy": "2026-11-21",
+ "markdown": [
+  {
+   "desde": null,
+   "conPrograma": true,
+   "r": "# Registro de entrenamiento completo, exportado el 2026-11-21\n\n## Convenciones\n- Pesos en kg. Las fechas van en formato año-mes-día.\n- RPE (esfuerzo percibido, escala 1–10): 10 = máximo esfuerzo manteniendo la técnica, no fallo absoluto. 9 = quedaba 1 repetición, 8 = quedaban 2, etc.\n- Cada ejercicio tiene un nivel. Básico: levantamiento principal con barra, se registra peso, reps y RPE de cada serie. Secundario: variante o ejercicio con barra menos pesado, el RPE es opcional. Accesorio: a veces solo se registran las reps.\n- \"Top\" es la serie principal del ejercicio en esa sesión; las \"back-off\" son las series que vienen después, más livianas, con la carga calculada a partir del top.\n- \"Pedido\" es lo que prescribía el programa para esa serie y \"hecho\" lo que efectivamente se levantó. La diferencia entre ambos es información, no un error de registro.\n- Ejercicios con peso corporal (dominadas, fondos): el peso registrado es el lastre agregado (negativo si es asistido). El e1RM de esos ejercicios se calcula sobre peso corporal + lastre.\n- e1RM = 1RM estimado. Lo calcula la app con la tabla RPE de RTS (Tuchscherer) a partir de peso, reps y RPE; no es un dato medido. Más allá de 12 reps la tabla se extrapola y el valor se marca como estimado.\n- Las series de calentamiento no se registran.\n- \"No registrada\" = la serie estaba prescrita pero no se cargó (puede haberse hecho o no). \"Saltada\" = se decidió no hacerla.\n\n## 2026-11-02 (lunes) · fuerza · Día 1 · peso corporal 79 kg\nDuración: 1:00:00.\n\n### Sentadilla (básico · modificadores: barra baja, cinto)\nPrescripción: `3x1-3@7-9` (3 series de 1 a 3 reps a RPE 7 a 9)\n- Serie 1 · pedido: 1 a 3 reps, RPE 7 a 9, 160 kg · hecho: 160 kg, 3 reps, RPE 9,5 · e1RM calculado 176 kg\n- Serie 2 · pedido: 1 a 3 reps, RPE 7 a 9, 157,5 kg · hecho: 157,5 kg, 3 reps, RPE 9 · e1RM calculado 177 kg\n- Serie 3 · pedido: 1 a 3 reps, RPE 7 a 9, 157,5 kg · hecho: 157,5 kg, 3 reps, RPE 9 · e1RM calculado 177 kg\n\n### Press banca (básico · modificadores: pausa)\nPrescripción: `3x1-3@7-9` (3 series de 1 a 3 reps a RPE 7 a 9)\n- Serie 1 · pedido: 1 a 3 reps, RPE 7 a 9, 105 kg · hecho: 105 kg, 3 reps, RPE 9,5 · e1RM calculado 116 kg\n- Serie 2 · pedido: 1 a 3 reps, RPE 7 a 9, 102,5 kg · hecho: 102,5 kg, 3 reps, RPE 9 · e1RM calculado 115 kg\n- Serie 3 · pedido: 1 a 3 reps, RPE 7 a 9, 102,5 kg · hecho: 102,5 kg, 3 reps, RPE 9 · e1RM calculado 115 kg\n\n### Dominadas supinas (accesorio · modificadores: supinas · con peso corporal)\nPrescripción: `2x5-8@8-9` (2 series de 5 a 8 reps a RPE 8 a 9)\n- Serie 1 · pedido: 5 a 8 reps, RPE 8 a 9, lastre +12,5 kg (total 91,5 kg con el peso corporal) · hecho: lastre +12,5 kg (total 91,5 kg con el peso corporal), 8 reps, RPE 9,5 · e1RM calculado 118 kg\n- Serie 2 · pedido: 5 a 8 reps, RPE 8 a 9, lastre +10 kg (total 89 kg con el peso corporal) · hecho: lastre +10 kg (total 89 kg con el peso corporal), 8 reps, RPE 9 · e1RM calculado 117 kg\n\n## 2026-11-03 (martes) · cómo amaneció al día siguiente de entrenar\n- recuperación 7/10 (0 destruido, 10 como nuevo) · agujetas 3/10 · zonas con agujetas: aductores\n\n## 2026-11-03 (martes) · carrera · fácil\n- distancia 6 km · tiempo 36:00 · ritmo medio 6:00/km · pulso medio 142 lpm · pulso máximo 158 lpm · RPE de la sesión 4\n- Vuelta 1: 1000 m en 6:02 (6:02/km), pulso medio 138 lpm\n\n## 2026-11-04 (miércoles) · día estresante\n- 12,5 h de estrés sostenido (guardia o jornada larga)\n\n## 2026-11-04 (miércoles) · cómo amaneció al día siguiente de entrenar\n- \n- Nota: solo nota\n\n## 2026-11-04 (miércoles) · carrera · específica de 2.400 m\n- distancia 4,81 km · tiempo 31:00 · ritmo medio 6:27/km · pulso medio 150 lpm · pulso máximo 171 lpm\n- Tramos a ritmo objetivo: 6 × 400 m con 120 s de pausa\n- Intervalos: 400 m\n- Vuelta 1: 1000 m en 6:00 (6:00/km)\n- Nota: cinta\n\n## 2026-11-04 (miércoles) · fuerza · Día 2 · peso corporal 79 kg\nDuración: 1:00:00.\n\n### Peso muerto (básico)\nPrescripción: `2x1-3@7-9, 2x3-5@7-9` (top: 2 series de 1 a 3 reps a RPE 7 a 9; back-off: 2 series de 3 a 5 reps a RPE 7 a 9)\n- Serie 1 · top · pedido: 1 a 3 reps, RPE 7 a 9, 215 kg · hecho: 215 kg, 1 reps, RPE 9,5 · e1RM calculado 220 kg\n- Serie 2 · top · pedido: 1 a 3 reps, RPE 7 a 9, 210 kg · hecho: 210 kg, 1 reps, RPE 9 · e1RM calculado 220 kg\n- Serie 3 · back-off · pedido: 3 a 5 reps, RPE 7 a 9, 172,5 kg · hecho: 172,5 kg, 3 reps, RPE 9 · e1RM calculado 193 kg · RPE que predice la tabla para esta carga: 5\n- Serie 4 · back-off · pedido: 3 a 5 reps, RPE 7 a 9, 172,5 kg · hecho: 172,5 kg, 3 reps, RPE 9,5 · e1RM calculado 190 kg · RPE que predice la tabla para esta carga: 5\n\n### Sentadilla barra alta con pausa (secundario · variante de Sentadilla · modificadores: barra alta, pausa)\nPrescripción: `2x3-6@7-9, 2x3-6@7-9` (top: 2 series de 3 a 6 reps a RPE 7 a 9; back-off: 2 series de 3 a 6 reps a RPE 7 a 9)\n- Serie 1 · top · pedido: 3 a 6 reps, RPE 7 a 9, 92,5 kg · hecho: 92,5 kg, 3 reps, RPE 9 · e1RM calculado 104 kg\n- Serie 2 · top · pedido: 3 a 6 reps, RPE 7 a 9, 92,5 kg · hecho: 92,5 kg, 3 reps, RPE 9 · e1RM calculado 104 kg\n- Serie 3 · back-off · pedido: 3 a 6 reps, RPE 7 a 9, 80 kg · hecho: 80 kg, 3 reps, RPE 9,5 · e1RM calculado 88 kg · RPE que predice la tabla para esta carga: 4,5\n- Serie 4 · back-off · pedido: 3 a 6 reps, RPE 7 a 9, 77,5 kg · hecho: 77,5 kg, 3 reps, RPE 9 · e1RM calculado 87 kg · RPE que predice la tabla para esta carga: 3,5\n\n### Press banca agarre cerrado con pausa (secundario · variante de Press banca · modificadores: agarre cerrado, pausa)\nPrescripción: `2x3-6@7-9` (2 series de 3 a 6 reps a RPE 7 a 9)\n- Serie 1 · pedido: 3 a 6 reps, RPE 7 a 9, 92,5 kg · hecho: 92,5 kg, 3 reps, RPE 9 · e1RM calculado 104 kg\n- Serie 2 · pedido: 3 a 6 reps, RPE 7 a 9, 92,5 kg · hecho: 92,5 kg, 3 reps, RPE 9,5 · e1RM calculado 102 kg\n\n### Flexiones (accesorio · con peso corporal)\nPrescripción: `amrap` (1 serie de tantas reps como se pueda (AMRAP))\n- Serie 1 · pedido: AMRAP, sin lastre (peso corporal 79 kg) · hecho: sin lastre (peso corporal 79 kg), 12 reps, RPE 8 · e1RM calculado 126 kg\n\n## 2026-11-05 (jueves) · día estresante\n- 24 h de estrés sostenido (guardia o jornada larga) · 5 h de sueño\n- Nota: guardia\n\n## 2026-11-06 (viernes) · fuerza · Día 3 · peso corporal 79 kg\nDuración: 1:00:00.\n\n### Sentadilla (básico · modificadores: barra baja, cinto)\nPrescripción: `2x3-6@7-9` (2 series de 3 a 6 reps a RPE 7 a 9)\n- Serie 1 · pedido: 3 a 6 reps, RPE 7 a 9, 135 kg · hecho: 135 kg, 6 reps, RPE 9,5 · e1RM calculado 164 kg\n- Serie 2 · pedido: 3 a 6 reps, RPE 7 a 9, 132,5 kg · hecho: 132,5 kg, 6 reps, RPE 9 · e1RM calculado 163 kg\n\n### Sentadilla con pausa (secundario · variante de Sentadilla · modificadores: barra baja, cinto, pausa)\nPrescripción: `2x3-6@7-9` (2 series de 3 a 6 reps a RPE 7 a 9)\n- Serie 1 · pedido: 3 a 6 reps, RPE 7 a 9, 135 kg · hecho: 135 kg, 6 reps, RPE 9 · e1RM calculado 166 kg\n- Serie 2 · pedido: 3 a 6 reps, RPE 7 a 9, 135 kg · hecho: 135 kg, 6 reps, RPE 9,5 · e1RM calculado 164 kg\n\n### Press banca (básico · modificadores: pausa)\nPrescripción: `2x6@7-9 +cluster 20s # de a 2` (2 series de 6 reps a RPE 7 a 9 con pausas de 20 s dentro de la serie (cluster); nota: de a 2)\n- Serie 1 · pedido: 6 reps, RPE 7 a 9, 87,5 kg · hecho: 87,5 kg, 6 reps, RPE 9 · e1RM calculado 108 kg\n- Serie 2 · pedido: 6 reps, RPE 7 a 9, 87,5 kg · hecho: 87,5 kg, 6 reps, RPE 9 · e1RM calculado 108 kg\n\n### Remo Pendlay (secundario)\nPrescripción: `2x3-5@7-9` (2 series de 3 a 5 reps a RPE 7 a 9)\n- Serie 1 · pedido: 3 a 5 reps, RPE 7 a 9 · hecho: 40 kg, 5 reps, RPE 9,5 · e1RM calculado 47 kg\n- Serie 2 · pedido: 3 a 5 reps, RPE 7 a 9, 37,5 kg · hecho: 37,5 kg, 5 reps, RPE 9 · e1RM calculado 45 kg\n\n## 2026-11-08 (domingo) · fuerza · Día 4 · peso corporal 79 kg\nDuración: 1:00:00.\n\n### Dominadas supinas (accesorio · modificadores: supinas · con peso corporal)\nPrescripción: `5-8@8-9, 5-8@9-10 +drop 1x100%` (top: 1 serie de 5 a 8 reps a RPE 8 a 9; 1 serie de 5 a 8 reps a RPE 9 a 10 seguida de 1 bajadas de 100 % del peso cada una, al fallo técnico (dropset))\n- Serie 1 · top · pedido: 5 a 8 reps, RPE 8 a 9, lastre +7,5 kg (total 86,5 kg con el peso corporal) · hecho: lastre +7,5 kg (total 86,5 kg con el peso corporal), 5 reps, RPE 9,5 · e1RM calculado 102 kg\n- Serie 2 · pedido: 5 a 8 reps, RPE 9 a 10, sin lastre (peso corporal 79 kg) · hecho: saltada\n- Serie 3 · bajada de dropset · pedido: AMRAP, sin lastre (peso corporal 79 kg) · hecho: sin lastre (peso corporal 79 kg), 12 reps, sin RPE\n\n### Sentadilla búlgara goblet con kettlebell (por pierna) (accesorio · en superserie con Dominadas supinas)\nPrescripción: `2x6-10@8` (2 series de 6 a 10 reps a RPE 8)\n- Serie 1 · pedido: 6 a 10 reps, RPE 8, 18 kg · hecho: 18 kg, 6 reps, RPE 8 · e1RM calculado 23 kg\n- Serie 2 · pedido: 6 a 10 reps, RPE 8, 18 kg · hecho: 18 kg, 6 reps, RPE 8,5 · e1RM calculado 23 kg\n\n### Fondos en paralelas (accesorio · con peso corporal · en superserie con Sentadilla búlgara goblet con kettlebell (por pierna))\nPrescripción: `5-8@8-9, amrap` (top: 1 serie de 5 a 8 reps a RPE 8 a 9; 1 serie de tantas reps como se pueda (AMRAP))\n- Serie 1 · top · pedido: 5 a 8 reps, RPE 8 a 9 · hecho: sin lastre (peso corporal 79 kg), 5 reps, RPE 9 · e1RM calculado 94 kg\n- Serie 2 · pedido: AMRAP, sin lastre (peso corporal 79 kg) · hecho: sin lastre (peso corporal 79 kg), 12 reps, RPE 8 · e1RM calculado 126 kg · RPE que predice la tabla para esta carga: 10\n\n### Curl de bíceps (accesorio · en superserie con Fondos en paralelas)\nPrescripción: `6-10@8-9, 6-10@9 +myo 2x4` (top: 1 serie de 6 a 10 reps a RPE 8 a 9; 1 serie de 6 a 10 reps a RPE 9 seguida de 2 miniseries de 4 reps con el mismo peso (myo-reps))\n- Serie 1 · top · pedido: 6 a 10 reps, RPE 8 a 9, 17,5 kg · hecho: 17,5 kg, 6 reps, RPE 9,5 · e1RM calculado 21 kg\n- Serie 2 · pedido: 6 a 10 reps, RPE 9, 15 kg · hecho: 15 kg, 6 reps, RPE 9 · e1RM calculado 18 kg · RPE que predice la tabla para esta carga: 5\n- Serie 3 · miniserie de myo-reps · pedido: 4 reps, 15 kg · hecho: saltada\n- Serie 4 · miniserie de myo-reps · pedido: 4 reps, 15 kg · hecho: 15 kg, 4 reps, sin RPE\n\n### Flexiones (accesorio · con peso corporal)\nPrescripción: `7min amrap` (1 serie de tantas reps como se pueda en 7 min, con las pausas que hagan falta (AMRAP; el total va como una sola serie))\n- Serie 1 · pedido: AMRAP de 7 min, sin lastre (peso corporal 79 kg) · hecho: sin lastre (peso corporal 79 kg), 50 reps, RPE 8\n\n## 2026-11-10 (martes) · fuerza · Día 1 · peso corporal 79 kg\nDuración: 1:00:00.\n\n### Sentadilla (básico · modificadores: barra baja, cinto)\nPrescripción: `3x1-3@7-9` (3 series de 1 a 3 reps a RPE 7 a 9)\n- Serie 1 · pedido: 1 a 3 reps, RPE 7 a 9, 160 kg · hecho: 160 kg, 3 reps, RPE 9,5 · e1RM calculado 176 kg\n- Serie 2 · pedido: 1 a 3 reps, RPE 7 a 9, 157,5 kg · hecho: 157,5 kg, 3 reps, RPE 9 · e1RM calculado 177 kg\n- Serie 3 · pedido: 1 a 3 reps, RPE 7 a 9, 157,5 kg · hecho: 157,5 kg, 3 reps, RPE 9 · e1RM calculado 177 kg\n\n### Press banca (básico · modificadores: pausa)\nPrescripción: `3x1-3@7-9` (3 series de 1 a 3 reps a RPE 7 a 9)\n- Serie 1 · pedido: 1 a 3 reps, RPE 7 a 9, 105 kg · hecho: 105 kg, 3 reps, RPE 9,5 · e1RM calculado 116 kg\n- Serie 2 · pedido: 1 a 3 reps, RPE 7 a 9, 102,5 kg · hecho: 102,5 kg, 3 reps, RPE 9 · e1RM calculado 115 kg\n- Serie 3 · pedido: 1 a 3 reps, RPE 7 a 9, 102,5 kg · hecho: 102,5 kg, 3 reps, RPE 9 · e1RM calculado 115 kg\n\n### Dominadas supinas (accesorio · modificadores: supinas · con peso corporal)\nPrescripción: `2x5-8@8-9` (2 series de 5 a 8 reps a RPE 8 a 9)\n- Serie 1 · pedido: 5 a 8 reps, RPE 8 a 9, lastre +12,5 kg (total 91,5 kg con el peso corporal) · hecho: lastre +12,5 kg (total 91,5 kg con el peso corporal), 8 reps, RPE 9,5 · e1RM calculado 118 kg\n- Serie 2 · pedido: 5 a 8 reps, RPE 8 a 9, lastre +10 kg (total 89 kg con el peso corporal) · hecho: lastre +10 kg (total 89 kg con el peso corporal), 8 reps, RPE 9 · e1RM calculado 117 kg\n\n## 2026-11-12 (jueves) · fuerza · Día 2 · peso corporal 79 kg\nDuración: 1:00:00.\n\n### Peso muerto (básico)\nPrescripción: `2x1-3@7-9, 2x3-5@7-9` (top: 2 series de 1 a 3 reps a RPE 7 a 9; back-off: 2 series de 3 a 5 reps a RPE 7 a 9)\n- Serie 1 · top · pedido: 1 a 3 reps, RPE 7 a 9, 215 kg · hecho: 215 kg, 1 reps, RPE 9,5 · e1RM calculado 220 kg\n- Serie 2 · top · pedido: 1 a 3 reps, RPE 7 a 9, 210 kg · hecho: 210 kg, 1 reps, RPE 9 · e1RM calculado 220 kg\n- Serie 3 · back-off · pedido: 3 a 5 reps, RPE 7 a 9, 172,5 kg · hecho: 172,5 kg, 3 reps, RPE 9 · e1RM calculado 193 kg · RPE que predice la tabla para esta carga: 5\n- Serie 4 · back-off · pedido: 3 a 5 reps, RPE 7 a 9, 172,5 kg · hecho: 172,5 kg, 3 reps, RPE 9,5 · e1RM calculado 190 kg · RPE que predice la tabla para esta carga: 5\n\n### Sentadilla barra alta con pausa (secundario · variante de Sentadilla · modificadores: barra alta, pausa)\nPrescripción: `2x3-6@7-9, 2x3-6@7-9` (top: 2 series de 3 a 6 reps a RPE 7 a 9; back-off: 2 series de 3 a 6 reps a RPE 7 a 9)\n- Serie 1 · top · pedido: 3 a 6 reps, RPE 7 a 9, 92,5 kg · hecho: 92,5 kg, 3 reps, RPE 9 · e1RM calculado 104 kg\n- Serie 2 · top · pedido: 3 a 6 reps, RPE 7 a 9, 92,5 kg · hecho: 92,5 kg, 3 reps, RPE 9 · e1RM calculado 104 kg\n- Serie 3 · back-off · pedido: 3 a 6 reps, RPE 7 a 9, 80 kg · hecho: 80 kg, 3 reps, RPE 9,5 · e1RM calculado 88 kg · RPE que predice la tabla para esta carga: 4,5\n- Serie 4 · back-off · pedido: 3 a 6 reps, RPE 7 a 9, 77,5 kg · hecho: 77,5 kg, 3 reps, RPE 9 · e1RM calculado 87 kg · RPE que predice la tabla para esta carga: 3,5\n\n### Press banca agarre cerrado con pausa (secundario · variante de Press banca · modificadores: agarre cerrado, pausa)\nPrescripción: `2x3-6@7-9` (2 series de 3 a 6 reps a RPE 7 a 9)\n- Serie 1 · pedido: 3 a 6 reps, RPE 7 a 9, 92,5 kg · hecho: 92,5 kg, 3 reps, RPE 9 · e1RM calculado 104 kg\n- Serie 2 · pedido: 3 a 6 reps, RPE 7 a 9, 92,5 kg · hecho: 92,5 kg, 3 reps, RPE 9,5 · e1RM calculado 102 kg\n\n### Flexiones (accesorio · con peso corporal)\nPrescripción: `amrap` (1 serie de tantas reps como se pueda (AMRAP))\n- Serie 1 · pedido: AMRAP, sin lastre (peso corporal 79 kg) · hecho: sin lastre (peso corporal 79 kg), 12 reps, RPE 8 · e1RM calculado 126 kg\n\n## 2026-11-20 (viernes) · fuerza · Suelta · peso corporal 79 kg\nDuración: 1:00:00.\n\n### Dominadas supinas (accesorio · modificadores: supinas · con peso corporal)\nPrescripción: `no se entiende`\n- Serie 1 · pedido: AMRAP de 7 min · hecho: lastre −10 kg (total 69 kg con el peso corporal), 40 reps, sin RPE\n- Serie 2 · pedido: 8 a 10 o más reps, sin lastre (peso corporal 79 kg) · hecho: sin lastre (peso corporal 79 kg), 20 reps, RPE 9 · e1RM calculado 181 kg (estimado, fuera de tabla)\n- Serie 3 · pedido: AMRAP de 7 min · hecho: saltada\n- Serie 4 · bajada de dropset · pedido: AMRAP · hecho: sin lastre (peso corporal 79 kg), 5 reps, sin RPE\n\n### Ejercicio desconocido (borrado)\n\nNota de la sesión: terminé tarde\n\n# Programa vigente: Dosis mínima (Dr. Pak, nov. 2026)\nRotación por secuencia, no por calendario: se hace el día que sigue (Día 1 → 2 → 3 → 1…) cuando se puede entrenar.\n\n## Día 1\n- Sentadilla (básico): `3x1-3@7-9` (3 series de 1 a 3 reps a RPE 7 a 9)\n- Press banca (básico): `3x1-3@7-9` (3 series de 1 a 3 reps a RPE 7 a 9)\n- Dominadas supinas (accesorio): `2x5-8@8-9` (2 series de 5 a 8 reps a RPE 8 a 9)\n- Fondos en paralelas (accesorio) (en superserie con Dominadas supinas): `2x5-8@8-9` (2 series de 5 a 8 reps a RPE 8 a 9)\n\n## Día 2\n- Peso muerto (básico): `2x1-3@7-9, 2x3-5@7-9` (top: 2 series de 1 a 3 reps a RPE 7 a 9; back-off: 2 series de 3 a 5 reps a RPE 7 a 9)\n- Sentadilla barra alta con pausa (secundario): `2x3-6@7-9, 2x3-6@7-9` (top: 2 series de 3 a 6 reps a RPE 7 a 9; back-off: 2 series de 3 a 6 reps a RPE 7 a 9)\n- Press banca agarre cerrado con pausa (secundario): `2x3-6@7-9` (2 series de 3 a 6 reps a RPE 7 a 9)\n- Flexiones (accesorio): `amrap` (1 serie de tantas reps como se pueda (AMRAP))\n\n## Día 3\n- Sentadilla (básico): `2x3-6@7-9` (2 series de 3 a 6 reps a RPE 7 a 9)\n- Sentadilla con pausa (secundario): `2x3-6@7-9` (2 series de 3 a 6 reps a RPE 7 a 9)\n- Press banca (básico): `2x6@7-9 +cluster 20s # de a 2` (2 series de 6 reps a RPE 7 a 9 con pausas de 20 s dentro de la serie (cluster); nota: de a 2)\n- Remo Pendlay (secundario): `2x3-5@7-9` (2 series de 3 a 5 reps a RPE 7 a 9)\n\n## Día 4\n- Dominadas supinas (accesorio): `5-8@8-9, 5-8@9-10 +drop 1x100%` (top: 1 serie de 5 a 8 reps a RPE 8 a 9; 1 serie de 5 a 8 reps a RPE 9 a 10 seguida de 1 bajadas de 100 % del peso cada una, al fallo técnico (dropset))\n- Sentadilla búlgara goblet con kettlebell (por pierna) (accesorio) (en superserie con Dominadas supinas): `2x6-10@8` (2 series de 6 a 10 reps a RPE 8)\n- Fondos en paralelas (accesorio) (en superserie con Sentadilla búlgara goblet con kettlebell (por pierna)): `5-8@8-9, amrap` (top: 1 serie de 5 a 8 reps a RPE 8 a 9; 1 serie de tantas reps como se pueda (AMRAP))\n- Curl de bíceps (accesorio) (en superserie con Fondos en paralelas): `6-10@8-9, 6-10@9 +myo 2x4` (top: 1 serie de 6 a 10 reps a RPE 8 a 9; 1 serie de 6 a 10 reps a RPE 9 seguida de 2 miniseries de 4 reps con el mismo peso (myo-reps))\n- Flexiones (accesorio): `7min amrap` (1 serie de tantas reps como se pueda en 7 min, con las pausas que hagan falta (AMRAP; el total va como una sola serie))\n\n## e1RM de referencia fijados a mano\n- Sentadilla: 190 kg\n- Press banca: 125 kg\n- Peso muerto: 257,5 kg\n- Sentadilla barra alta con pausa: 122,5 kg\n- Sentadilla con pines: 127,5 kg\n- Press banca agarre cerrado con pausa: 122,5 kg\n- Peso muerto piernas rígidas: 202,5 kg\n- Dominadas supinas: 125 kg (peso corporal + lastre)\n- Curl de bíceps: 25 kg\n- Press estricto con kettlebell (por brazo): 22,5 kg\n"
+  },
+  {
+   "desde": "2026-11-05",
+   "conPrograma": false,
+   "r": "# Registro de entrenamiento del 2026-11-05 al 2026-11-21\n\n## Convenciones\n- Pesos en kg. Las fechas van en formato año-mes-día.\n- RPE (esfuerzo percibido, escala 1–10): 10 = máximo esfuerzo manteniendo la técnica, no fallo absoluto. 9 = quedaba 1 repetición, 8 = quedaban 2, etc.\n- Cada ejercicio tiene un nivel. Básico: levantamiento principal con barra, se registra peso, reps y RPE de cada serie. Secundario: variante o ejercicio con barra menos pesado, el RPE es opcional. Accesorio: a veces solo se registran las reps.\n- \"Top\" es la serie principal del ejercicio en esa sesión; las \"back-off\" son las series que vienen después, más livianas, con la carga calculada a partir del top.\n- \"Pedido\" es lo que prescribía el programa para esa serie y \"hecho\" lo que efectivamente se levantó. La diferencia entre ambos es información, no un error de registro.\n- Ejercicios con peso corporal (dominadas, fondos): el peso registrado es el lastre agregado (negativo si es asistido). El e1RM de esos ejercicios se calcula sobre peso corporal + lastre.\n- e1RM = 1RM estimado. Lo calcula la app con la tabla RPE de RTS (Tuchscherer) a partir de peso, reps y RPE; no es un dato medido. Más allá de 12 reps la tabla se extrapola y el valor se marca como estimado.\n- Las series de calentamiento no se registran.\n- \"No registrada\" = la serie estaba prescrita pero no se cargó (puede haberse hecho o no). \"Saltada\" = se decidió no hacerla.\n\n## 2026-11-05 (jueves) · día estresante\n- 24 h de estrés sostenido (guardia o jornada larga) · 5 h de sueño\n- Nota: guardia\n\n## 2026-11-06 (viernes) · fuerza · Día 3 · peso corporal 79 kg\nDuración: 1:00:00.\n\n### Sentadilla (básico · modificadores: barra baja, cinto)\nPrescripción: `2x3-6@7-9` (2 series de 3 a 6 reps a RPE 7 a 9)\n- Serie 1 · pedido: 3 a 6 reps, RPE 7 a 9, 135 kg · hecho: 135 kg, 6 reps, RPE 9,5 · e1RM calculado 164 kg\n- Serie 2 · pedido: 3 a 6 reps, RPE 7 a 9, 132,5 kg · hecho: 132,5 kg, 6 reps, RPE 9 · e1RM calculado 163 kg\n\n### Sentadilla con pausa (secundario · variante de Sentadilla · modificadores: barra baja, cinto, pausa)\nPrescripción: `2x3-6@7-9` (2 series de 3 a 6 reps a RPE 7 a 9)\n- Serie 1 · pedido: 3 a 6 reps, RPE 7 a 9, 135 kg · hecho: 135 kg, 6 reps, RPE 9 · e1RM calculado 166 kg\n- Serie 2 · pedido: 3 a 6 reps, RPE 7 a 9, 135 kg · hecho: 135 kg, 6 reps, RPE 9,5 · e1RM calculado 164 kg\n\n### Press banca (básico · modificadores: pausa)\nPrescripción: `2x6@7-9 +cluster 20s # de a 2` (2 series de 6 reps a RPE 7 a 9 con pausas de 20 s dentro de la serie (cluster); nota: de a 2)\n- Serie 1 · pedido: 6 reps, RPE 7 a 9, 87,5 kg · hecho: 87,5 kg, 6 reps, RPE 9 · e1RM calculado 108 kg\n- Serie 2 · pedido: 6 reps, RPE 7 a 9, 87,5 kg · hecho: 87,5 kg, 6 reps, RPE 9 · e1RM calculado 108 kg\n\n### Remo Pendlay (secundario)\nPrescripción: `2x3-5@7-9` (2 series de 3 a 5 reps a RPE 7 a 9)\n- Serie 1 · pedido: 3 a 5 reps, RPE 7 a 9 · hecho: 40 kg, 5 reps, RPE 9,5 · e1RM calculado 47 kg\n- Serie 2 · pedido: 3 a 5 reps, RPE 7 a 9, 37,5 kg · hecho: 37,5 kg, 5 reps, RPE 9 · e1RM calculado 45 kg\n\n## 2026-11-08 (domingo) · fuerza · Día 4 · peso corporal 79 kg\nDuración: 1:00:00.\n\n### Dominadas supinas (accesorio · modificadores: supinas · con peso corporal)\nPrescripción: `5-8@8-9, 5-8@9-10 +drop 1x100%` (top: 1 serie de 5 a 8 reps a RPE 8 a 9; 1 serie de 5 a 8 reps a RPE 9 a 10 seguida de 1 bajadas de 100 % del peso cada una, al fallo técnico (dropset))\n- Serie 1 · top · pedido: 5 a 8 reps, RPE 8 a 9, lastre +7,5 kg (total 86,5 kg con el peso corporal) · hecho: lastre +7,5 kg (total 86,5 kg con el peso corporal), 5 reps, RPE 9,5 · e1RM calculado 102 kg\n- Serie 2 · pedido: 5 a 8 reps, RPE 9 a 10, sin lastre (peso corporal 79 kg) · hecho: saltada\n- Serie 3 · bajada de dropset · pedido: AMRAP, sin lastre (peso corporal 79 kg) · hecho: sin lastre (peso corporal 79 kg), 12 reps, sin RPE\n\n### Sentadilla búlgara goblet con kettlebell (por pierna) (accesorio · en superserie con Dominadas supinas)\nPrescripción: `2x6-10@8` (2 series de 6 a 10 reps a RPE 8)\n- Serie 1 · pedido: 6 a 10 reps, RPE 8, 18 kg · hecho: 18 kg, 6 reps, RPE 8 · e1RM calculado 23 kg\n- Serie 2 · pedido: 6 a 10 reps, RPE 8, 18 kg · hecho: 18 kg, 6 reps, RPE 8,5 · e1RM calculado 23 kg\n\n### Fondos en paralelas (accesorio · con peso corporal · en superserie con Sentadilla búlgara goblet con kettlebell (por pierna))\nPrescripción: `5-8@8-9, amrap` (top: 1 serie de 5 a 8 reps a RPE 8 a 9; 1 serie de tantas reps como se pueda (AMRAP))\n- Serie 1 · top · pedido: 5 a 8 reps, RPE 8 a 9 · hecho: sin lastre (peso corporal 79 kg), 5 reps, RPE 9 · e1RM calculado 94 kg\n- Serie 2 · pedido: AMRAP, sin lastre (peso corporal 79 kg) · hecho: sin lastre (peso corporal 79 kg), 12 reps, RPE 8 · e1RM calculado 126 kg · RPE que predice la tabla para esta carga: 10\n\n### Curl de bíceps (accesorio · en superserie con Fondos en paralelas)\nPrescripción: `6-10@8-9, 6-10@9 +myo 2x4` (top: 1 serie de 6 a 10 reps a RPE 8 a 9; 1 serie de 6 a 10 reps a RPE 9 seguida de 2 miniseries de 4 reps con el mismo peso (myo-reps))\n- Serie 1 · top · pedido: 6 a 10 reps, RPE 8 a 9, 17,5 kg · hecho: 17,5 kg, 6 reps, RPE 9,5 · e1RM calculado 21 kg\n- Serie 2 · pedido: 6 a 10 reps, RPE 9, 15 kg · hecho: 15 kg, 6 reps, RPE 9 · e1RM calculado 18 kg · RPE que predice la tabla para esta carga: 5\n- Serie 3 · miniserie de myo-reps · pedido: 4 reps, 15 kg · hecho: saltada\n- Serie 4 · miniserie de myo-reps · pedido: 4 reps, 15 kg · hecho: 15 kg, 4 reps, sin RPE\n\n### Flexiones (accesorio · con peso corporal)\nPrescripción: `7min amrap` (1 serie de tantas reps como se pueda en 7 min, con las pausas que hagan falta (AMRAP; el total va como una sola serie))\n- Serie 1 · pedido: AMRAP de 7 min, sin lastre (peso corporal 79 kg) · hecho: sin lastre (peso corporal 79 kg), 50 reps, RPE 8\n\n## 2026-11-10 (martes) · fuerza · Día 1 · peso corporal 79 kg\nDuración: 1:00:00.\n\n### Sentadilla (básico · modificadores: barra baja, cinto)\nPrescripción: `3x1-3@7-9` (3 series de 1 a 3 reps a RPE 7 a 9)\n- Serie 1 · pedido: 1 a 3 reps, RPE 7 a 9, 160 kg · hecho: 160 kg, 3 reps, RPE 9,5 · e1RM calculado 176 kg\n- Serie 2 · pedido: 1 a 3 reps, RPE 7 a 9, 157,5 kg · hecho: 157,5 kg, 3 reps, RPE 9 · e1RM calculado 177 kg\n- Serie 3 · pedido: 1 a 3 reps, RPE 7 a 9, 157,5 kg · hecho: 157,5 kg, 3 reps, RPE 9 · e1RM calculado 177 kg\n\n### Press banca (básico · modificadores: pausa)\nPrescripción: `3x1-3@7-9` (3 series de 1 a 3 reps a RPE 7 a 9)\n- Serie 1 · pedido: 1 a 3 reps, RPE 7 a 9, 105 kg · hecho: 105 kg, 3 reps, RPE 9,5 · e1RM calculado 116 kg\n- Serie 2 · pedido: 1 a 3 reps, RPE 7 a 9, 102,5 kg · hecho: 102,5 kg, 3 reps, RPE 9 · e1RM calculado 115 kg\n- Serie 3 · pedido: 1 a 3 reps, RPE 7 a 9, 102,5 kg · hecho: 102,5 kg, 3 reps, RPE 9 · e1RM calculado 115 kg\n\n### Dominadas supinas (accesorio · modificadores: supinas · con peso corporal)\nPrescripción: `2x5-8@8-9` (2 series de 5 a 8 reps a RPE 8 a 9)\n- Serie 1 · pedido: 5 a 8 reps, RPE 8 a 9, lastre +12,5 kg (total 91,5 kg con el peso corporal) · hecho: lastre +12,5 kg (total 91,5 kg con el peso corporal), 8 reps, RPE 9,5 · e1RM calculado 118 kg\n- Serie 2 · pedido: 5 a 8 reps, RPE 8 a 9, lastre +10 kg (total 89 kg con el peso corporal) · hecho: lastre +10 kg (total 89 kg con el peso corporal), 8 reps, RPE 9 · e1RM calculado 117 kg\n\n## 2026-11-12 (jueves) · fuerza · Día 2 · peso corporal 79 kg\nDuración: 1:00:00.\n\n### Peso muerto (básico)\nPrescripción: `2x1-3@7-9, 2x3-5@7-9` (top: 2 series de 1 a 3 reps a RPE 7 a 9; back-off: 2 series de 3 a 5 reps a RPE 7 a 9)\n- Serie 1 · top · pedido: 1 a 3 reps, RPE 7 a 9, 215 kg · hecho: 215 kg, 1 reps, RPE 9,5 · e1RM calculado 220 kg\n- Serie 2 · top · pedido: 1 a 3 reps, RPE 7 a 9, 210 kg · hecho: 210 kg, 1 reps, RPE 9 · e1RM calculado 220 kg\n- Serie 3 · back-off · pedido: 3 a 5 reps, RPE 7 a 9, 172,5 kg · hecho: 172,5 kg, 3 reps, RPE 9 · e1RM calculado 193 kg · RPE que predice la tabla para esta carga: 5\n- Serie 4 · back-off · pedido: 3 a 5 reps, RPE 7 a 9, 172,5 kg · hecho: 172,5 kg, 3 reps, RPE 9,5 · e1RM calculado 190 kg · RPE que predice la tabla para esta carga: 5\n\n### Sentadilla barra alta con pausa (secundario · variante de Sentadilla · modificadores: barra alta, pausa)\nPrescripción: `2x3-6@7-9, 2x3-6@7-9` (top: 2 series de 3 a 6 reps a RPE 7 a 9; back-off: 2 series de 3 a 6 reps a RPE 7 a 9)\n- Serie 1 · top · pedido: 3 a 6 reps, RPE 7 a 9, 92,5 kg · hecho: 92,5 kg, 3 reps, RPE 9 · e1RM calculado 104 kg\n- Serie 2 · top · pedido: 3 a 6 reps, RPE 7 a 9, 92,5 kg · hecho: 92,5 kg, 3 reps, RPE 9 · e1RM calculado 104 kg\n- Serie 3 · back-off · pedido: 3 a 6 reps, RPE 7 a 9, 80 kg · hecho: 80 kg, 3 reps, RPE 9,5 · e1RM calculado 88 kg · RPE que predice la tabla para esta carga: 4,5\n- Serie 4 · back-off · pedido: 3 a 6 reps, RPE 7 a 9, 77,5 kg · hecho: 77,5 kg, 3 reps, RPE 9 · e1RM calculado 87 kg · RPE que predice la tabla para esta carga: 3,5\n\n### Press banca agarre cerrado con pausa (secundario · variante de Press banca · modificadores: agarre cerrado, pausa)\nPrescripción: `2x3-6@7-9` (2 series de 3 a 6 reps a RPE 7 a 9)\n- Serie 1 · pedido: 3 a 6 reps, RPE 7 a 9, 92,5 kg · hecho: 92,5 kg, 3 reps, RPE 9 · e1RM calculado 104 kg\n- Serie 2 · pedido: 3 a 6 reps, RPE 7 a 9, 92,5 kg · hecho: 92,5 kg, 3 reps, RPE 9,5 · e1RM calculado 102 kg\n\n### Flexiones (accesorio · con peso corporal)\nPrescripción: `amrap` (1 serie de tantas reps como se pueda (AMRAP))\n- Serie 1 · pedido: AMRAP, sin lastre (peso corporal 79 kg) · hecho: sin lastre (peso corporal 79 kg), 12 reps, RPE 8 · e1RM calculado 126 kg\n\n## 2026-11-20 (viernes) · fuerza · Suelta · peso corporal 79 kg\nDuración: 1:00:00.\n\n### Dominadas supinas (accesorio · modificadores: supinas · con peso corporal)\nPrescripción: `no se entiende`\n- Serie 1 · pedido: AMRAP de 7 min · hecho: lastre −10 kg (total 69 kg con el peso corporal), 40 reps, sin RPE\n- Serie 2 · pedido: 8 a 10 o más reps, sin lastre (peso corporal 79 kg) · hecho: sin lastre (peso corporal 79 kg), 20 reps, RPE 9 · e1RM calculado 181 kg (estimado, fuera de tabla)\n- Serie 3 · pedido: AMRAP de 7 min · hecho: saltada\n- Serie 4 · bajada de dropset · pedido: AMRAP · hecho: sin lastre (peso corporal 79 kg), 5 reps, sin RPE\n\n### Ejercicio desconocido (borrado)\n\nNota de la sesión: terminé tarde\n"
+  },
+  {
+   "desde": "2027-01-01",
+   "conPrograma": false,
+   "r": "# Registro de entrenamiento del 2027-01-01 al 2026-11-21\n\n## Convenciones\n- Pesos en kg. Las fechas van en formato año-mes-día.\n- RPE (esfuerzo percibido, escala 1–10): 10 = máximo esfuerzo manteniendo la técnica, no fallo absoluto. 9 = quedaba 1 repetición, 8 = quedaban 2, etc.\n- Cada ejercicio tiene un nivel. Básico: levantamiento principal con barra, se registra peso, reps y RPE de cada serie. Secundario: variante o ejercicio con barra menos pesado, el RPE es opcional. Accesorio: a veces solo se registran las reps.\n- \"Top\" es la serie principal del ejercicio en esa sesión; las \"back-off\" son las series que vienen después, más livianas, con la carga calculada a partir del top.\n- \"Pedido\" es lo que prescribía el programa para esa serie y \"hecho\" lo que efectivamente se levantó. La diferencia entre ambos es información, no un error de registro.\n- Ejercicios con peso corporal (dominadas, fondos): el peso registrado es el lastre agregado (negativo si es asistido). El e1RM de esos ejercicios se calcula sobre peso corporal + lastre.\n- e1RM = 1RM estimado. Lo calcula la app con la tabla RPE de RTS (Tuchscherer) a partir de peso, reps y RPE; no es un dato medido. Más allá de 12 reps la tabla se extrapola y el valor se marca como estimado.\n- Las series de calentamiento no se registran.\n- \"No registrada\" = la serie estaba prescrita pero no se cargó (puede haberse hecho o no). \"Saltada\" = se decidió no hacerla.\n\n_No hay nada registrado en este período._\n"
+  }
+ ],
+ "plano": "2026-11-02 Día 1 · PC 79  ; lun 2/11\n  Sentadilla [3x1-3@7-9]\n    160 kg × 3 @9,5\n    157,5 kg × 3 @9\n    157,5 kg × 3 @9\n  Press banca [3x1-3@7-9]\n    105 kg × 3 @9,5\n    102,5 kg × 3 @9\n    102,5 kg × 3 @9\n  Dominadas supinas [2x5-8@8-9]\n    PC +12,5 × 8 @9,5\n    PC +10 × 8 @9\n\n2026-11-04 Día 2 · PC 79  ; mié 4/11\n  Peso muerto [2x1-3@7-9, 2x3-5@7-9]\n    215 kg × 1 @9,5\n    210 kg × 1 @9\n    172,5 kg × 3 @9\n    172,5 kg × 3 @9,5\n  Sentadilla barra alta con pausa [2x3-6@7-9, 2x3-6@7-9]\n    92,5 kg × 3 @9\n    92,5 kg × 3 @9\n    80 kg × 3 @9,5\n    77,5 kg × 3 @9\n  Press banca agarre cerrado con pausa [2x3-6@7-9]\n    92,5 kg × 3 @9\n    92,5 kg × 3 @9,5\n  Flexiones [amrap]\n    PC × 12 @8\n\n2026-11-06 Día 3 · PC 79  ; vie 6/11\n  Sentadilla [2x3-6@7-9]\n    135 kg × 6 @9,5\n    132,5 kg × 6 @9\n  Sentadilla con pausa [2x3-6@7-9]\n    135 kg × 6 @9\n    135 kg × 6 @9,5\n  Press banca [2x6@7-9 +cluster 20s # de a 2]\n    87,5 kg × 6 @9\n    87,5 kg × 6 @9\n  Remo Pendlay [2x3-5@7-9]\n    40 kg × 5 @9,5\n    37,5 kg × 5 @9\n\n2026-11-08 Día 4 · PC 79  ; dom 8/11\n  Dominadas supinas [5-8@8-9, 5-8@9-10 +drop 1x100%]\n    PC +7,5 × 5 @9,5\n    (saltada)\n    PC × 12  ; drop\n  Sentadilla búlgara goblet con kettlebell (por pierna) [2x6-10@8]\n    18 kg × 6 @8\n    18 kg × 6 @8,5\n  Fondos en paralelas [5-8@8-9, amrap]\n    PC × 5 @9\n    PC × 12 @8\n  Curl de bíceps [6-10@8-9, 6-10@9 +myo 2x4]\n    17,5 kg × 6 @9,5\n    15 kg × 6 @9\n    (saltada)  ; myo\n    15 kg × 4  ; myo\n  Flexiones [7min amrap]\n    PC × 50 @8\n\n2026-11-10 Día 1 · PC 79  ; mar 10/11\n  Sentadilla [3x1-3@7-9]\n    160 kg × 3 @9,5\n    157,5 kg × 3 @9\n    157,5 kg × 3 @9\n  Press banca [3x1-3@7-9]\n    105 kg × 3 @9,5\n    102,5 kg × 3 @9\n    102,5 kg × 3 @9\n  Dominadas supinas [2x5-8@8-9]\n    PC +12,5 × 8 @9,5\n    PC +10 × 8 @9\n\n2026-11-12 Día 2 · PC 79  ; jue 12/11\n  Peso muerto [2x1-3@7-9, 2x3-5@7-9]\n    215 kg × 1 @9,5\n    210 kg × 1 @9\n    172,5 kg × 3 @9\n    172,5 kg × 3 @9,5\n  Sentadilla barra alta con pausa [2x3-6@7-9, 2x3-6@7-9]\n    92,5 kg × 3 @9\n    92,5 kg × 3 @9\n    80 kg × 3 @9,5\n    77,5 kg × 3 @9\n  Press banca agarre cerrado con pausa [2x3-6@7-9]\n    92,5 kg × 3 @9\n    92,5 kg × 3 @9,5\n  Flexiones [amrap]\n    PC × 12 @8\n\n2026-11-21 Suelta  ; vie 20/11\n  Dominadas supinas [no se entiende]\n    PC −10 × 40\n    PC × 20 @9\n    (saltada)\n    PC × 5  ; drop\n  ? [5@8]\n    (sin registrar)\n  ; terminé tarde"
+}

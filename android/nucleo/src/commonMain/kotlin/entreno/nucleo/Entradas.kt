@@ -1,0 +1,93 @@
+package entreno.nucleo
+
+import kotlin.math.max
+
+/**
+ * Lo que aparece cargado para registrar una serie (antes en `Play.svelte`, `cargarEntradas` y
+ * `rpeSugerido`). Lo usan el play y la acción "Anotar" de la notificación, así los dos proponen lo mismo.
+ */
+object Entradas {
+    data class Valores(val peso: Double?, val reps: Int?, val rpe: Double?, val sugerencia: Sugerencia?)
+
+    /** `ej` es el del ítem; con `ejercicios`, cada serie se calcula con su combinación. */
+    fun iniciales(s: Sesion, p: Sesiones.Paso, ej: Ejercicio, sesiones: List<Sesion>, ajustes: Ajustes, ejercicios: Map<String, Ejercicio> = emptyMap()): Valores {
+        val item = s.items[p.item]
+        val serie = item.series[p.serie]
+        val suya = Sesiones.suya(serie, ej, ejercicios)
+        serie.hecho?.let { return Valores(it.peso, it.reps, it.rpe, null) }
+
+        val o = serie.objetivo
+        val bw = s.pesoCorporal ?: ajustes.pesoCorporal
+        // Posición entre las comunes del grupo, por índice: dos series pendientes son iguales como datos.
+        val idx = item.series.take(p.serie).count { it.grupo == serie.grupo && it.tipo == null }
+        val previaHoy = item.series.take(p.serie).lastOrNull { it.hecho != null }?.hecho
+        val anterior = Calculos.vezAnterior(suya.id, sesiones, s.plantillaId, item.slotId, s.id)
+        val anteriorGrupo = anterior?.item?.series?.filter { it.grupo == serie.grupo && it.hecho != null && it.tipo == null } ?: emptyList()
+
+        val sugerencia = if (serie.tipo == null) {
+            (Notacion.interpretar(item.prescripcion) as? Resultado.Ok)?.valor?.grupos?.getOrNull(serie.grupo)?.let { g ->
+                val d = DatosSugerencia(suya, item.slotId, item.prescripcion, s.id, sesiones, bw, ajustes.incremento, Variantes.referencia(suya, ejercicios + (suya.id to suya)))
+                Sugerencias.sugerir(d, serie.grupo, g, item.series.filter { it.ejercicioId == serie.ejercicioId })
+            }
+        } else null
+
+        val peso = o.peso
+            ?: (if (serie.tipo != null) previaHoy?.peso else null)
+            ?: anteriorGrupo.getOrNull(idx)?.hecho?.peso
+            ?: previaHoy?.peso
+            ?: if (ej.corporal) 0.0 else null
+        val reps = sugerencia?.reps
+            ?: o.reps?.let { (if (o.alMenos) it.min else it.max).toInt() }
+            ?: if (o.tiempo != null) null else (anteriorGrupo.getOrNull(idx)?.hecho?.reps ?: 10)
+        val rpe = o.rpe?.min ?: rpeSugerido(s, p, ej, anteriorGrupo.getOrNull(idx)?.hecho?.rpe, peso, reps, bw)
+        return Valores(peso, reps, rpe, sugerencia)
+    }
+
+    /**
+     * Sin RPE pedido (back-off por %), en básicos y secundarios el RPE igual se registra: arranca en el de
+     * la vez anterior en esa serie o, si no hay, en el que predice la tabla con el e1RM del día. Las dos
+     * con piso en 7: con descansos cortos una back-off nunca se siente tan liviana como dice la tabla.
+     */
+    private fun rpeSugerido(s: Sesion, p: Sesiones.Paso, ej: Ejercicio, previo: Double?, peso: Double?, reps: Int?, bw: Double): Double? {
+        val item = s.items[p.item]
+        if (ej.nivel == Nivel.ACCESORIO || item.series[p.serie].tipo != null) return null
+        if (previo != null) return max(7.0, previo)
+        // El e1RM del top solo predice algo en su misma combinación.
+        val e1Dia = item.series.filter { it.grupo == 0 && it.ejercicioId == item.series[p.serie].ejercicioId }.maxOfOrNull { Calculos.e1rmDeSerie(it, ej, bw) ?: 0.0 } ?: 0.0
+        if (e1Dia == 0.0 || peso == null || reps == null) return null
+        return max(7.0, Rpe.rpeEsperado(if (ej.corporal) bw + peso else peso, reps, e1Dia))
+    }
+
+    /**
+     * Los RPE que ofrece la notificación para confirmar una serie con la carga y las reps sugeridas: el
+     * sugerido y uno de cada lado, corridos hacia abajo si se pasan de 10 (9 → 8, 9, 10). Vacío si la serie
+     * no lleva RPE (myo, drop, accesorios sin pedido): ahí se confirma sin RPE.
+     */
+    fun opcionesRpe(rpe: Double?): List<Double> {
+        if (rpe == null) return emptyList()
+        val centro = minOf(rpe, 9.0)
+        return listOf(centro - 1, centro, centro + 1).map { maxOf(6.0, it) }.distinct()
+    }
+
+    /**
+     * Los siete medios puntos de la tira de RPE del play: de 7 a 10, corridos hacia abajo si el sugerido
+     * es menor que 7 (6 → 6 a 9) para que siempre se vea.
+     */
+    fun escalaRpe(actual: Double?): List<Double> {
+        val desde = minOf(7.0, kotlin.math.floor(actual ?: 7.0)).coerceAtLeast(1.0)
+        return (0..6).map { desde + it * 0.5 }
+    }
+
+    /** "top", "back-off 2/3", "serie", "myo-rep" o "drop". */
+    fun etiqueta(s: Sesion, p: Sesiones.Paso): String {
+        val item = s.items[p.item]
+        val serie = item.series[p.serie]
+        serie.tipo?.let { return if (it == TipoSerie.MYO) "myo-rep" else "drop" }
+        val presc = (Notacion.interpretar(item.prescripcion) as? Resultado.Ok)?.valor ?: return ""
+        val r = Notacion.rol(presc, serie.grupo)
+        val delGrupo = item.series.count { it.grupo == serie.grupo && it.tipo == null }
+        val n = item.series.take(p.serie).count { it.grupo == serie.grupo && it.tipo == null } + 1
+        val nombre = if (r == Rol.SERIES) "serie" else r.texto
+        return if (delGrupo > 1) "$nombre $n/$delGrupo" else nombre
+    }
+}

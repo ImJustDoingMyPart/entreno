@@ -1,0 +1,1164 @@
+{
+ "ejercicio": {
+  "id": "sq",
+  "nombre": "Sentadilla",
+  "nivel": "basico",
+  "padreId": null,
+  "variantes": [
+   "barra baja",
+   "cinto"
+  ],
+  "corporal": false,
+  "musculos": {
+   "cuádriceps": 1
+  },
+  "e1rmRef": 190
+ },
+ "casos": [
+  {
+   "linea": "1x3 @8 cinto, 3x5 -10% pausa",
+   "resultado": {
+    "ok": true,
+    "valor": {
+     "grupos": [
+      {
+       "series": 1,
+       "reps": {
+        "min": 3,
+        "max": 3
+       },
+       "alMenos": false,
+       "rpe": {
+        "min": 8,
+        "max": 8
+       },
+       "carga": null,
+       "extra": null,
+       "texto": "1x3 @8 cinto",
+       "variantes": [
+        "cinturón"
+       ]
+      },
+      {
+       "series": 3,
+       "reps": {
+        "min": 5,
+        "max": 5
+       },
+       "alMenos": false,
+       "rpe": null,
+       "carga": {
+        "tipo": "rel",
+        "valor": -10
+       },
+       "extra": null,
+       "texto": "3x5 -10% pausa",
+       "variantes": [
+        "pausa"
+       ]
+      }
+     ],
+     "nota": null
+    }
+   },
+   "describir": [
+    "1 × 3 @8 cinturón",
+    "3 × 5 −10 % del top pausa"
+   ],
+   "resaltado": [
+    {
+     "tipo": "series",
+     "texto": "1"
+    },
+    {
+     "tipo": "signo",
+     "texto": "x"
+    },
+    {
+     "tipo": "reps",
+     "texto": "3"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "intensidad",
+     "texto": "@8"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "cinto"
+    },
+    {
+     "tipo": "signo",
+     "texto": ", "
+    },
+    {
+     "tipo": "series",
+     "texto": "3"
+    },
+    {
+     "tipo": "signo",
+     "texto": "x"
+    },
+    {
+     "tipo": "reps",
+     "texto": "5"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "intensidad",
+     "texto": "-10%"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "pausa"
+    }
+   ],
+   "nuevas": [
+    {
+     "id": "sq+barra baja+cinturón+pausa",
+     "nombre": "Sentadilla con pausa",
+     "nivel": "secundario",
+     "padreId": "sq",
+     "variantes": [
+      "barra baja",
+      "cinto",
+      "pausa"
+     ],
+     "corporal": false,
+     "musculos": {
+      "cuádriceps": 1
+     },
+     "e1rmRef": null,
+     "calentarDesde": null
+    }
+   ],
+   "items": [
+    {
+     "slotId": "s1",
+     "ejercicioId": "sq",
+     "prescripcion": "1x3 @8 cinto, 3x5 -10% pausa",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 8
+        },
+        "peso": 165
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 147.5
+       },
+       "ejercicioId": "sq+barra baja+cinturón+pausa",
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 147.5
+       },
+       "ejercicioId": "sq+barra baja+cinturón+pausa",
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 147.5
+       },
+       "ejercicioId": "sq+barra baja+cinturón+pausa",
+       "hecho": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linea": "1x1 @9 cinto, 2x3 @8 sin cinto",
+   "resultado": {
+    "ok": true,
+    "valor": {
+     "grupos": [
+      {
+       "series": 1,
+       "reps": {
+        "min": 1,
+        "max": 1
+       },
+       "alMenos": false,
+       "rpe": {
+        "min": 9,
+        "max": 9
+       },
+       "carga": null,
+       "extra": null,
+       "texto": "1x1 @9 cinto",
+       "variantes": [
+        "cinturón"
+       ]
+      },
+      {
+       "series": 2,
+       "reps": {
+        "min": 3,
+        "max": 3
+       },
+       "alMenos": false,
+       "rpe": {
+        "min": 8,
+        "max": 8
+       },
+       "carga": null,
+       "extra": null,
+       "texto": "2x3 @8 sin cinto",
+       "sin": [
+        "cinturón"
+       ]
+      }
+     ],
+     "nota": null
+    }
+   },
+   "describir": [
+    "1 × 1 @9 cinturón",
+    "2 × 3 @8 sin cinturón"
+   ],
+   "resaltado": [
+    {
+     "tipo": "series",
+     "texto": "1"
+    },
+    {
+     "tipo": "signo",
+     "texto": "x"
+    },
+    {
+     "tipo": "reps",
+     "texto": "1"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "intensidad",
+     "texto": "@9"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "cinto"
+    },
+    {
+     "tipo": "signo",
+     "texto": ", "
+    },
+    {
+     "tipo": "series",
+     "texto": "2"
+    },
+    {
+     "tipo": "signo",
+     "texto": "x"
+    },
+    {
+     "tipo": "reps",
+     "texto": "3"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "intensidad",
+     "texto": "@8"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "sin cinto"
+    }
+   ],
+   "nuevas": [
+    {
+     "id": "sq+barra baja",
+     "nombre": "Sentadilla sin cinturón",
+     "nivel": "secundario",
+     "padreId": "sq",
+     "variantes": [
+      "barra baja"
+     ],
+     "corporal": false,
+     "musculos": {
+      "cuádriceps": 1
+     },
+     "e1rmRef": null,
+     "calentarDesde": null
+    }
+   ],
+   "items": [
+    {
+     "slotId": "s1",
+     "ejercicioId": "sq",
+     "prescripcion": "1x1 @9 cinto, 2x3 @8 sin cinto",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 1,
+         "max": 1
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 9,
+         "max": 9
+        },
+        "peso": 182.5
+       },
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 8
+        },
+        "peso": 165
+       },
+       "ejercicioId": "sq+barra baja",
+       "hecho": null
+      },
+      {
+       "grupo": 1,
+       "objetivo": {
+        "reps": {
+         "min": 3,
+         "max": 3
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 8
+        },
+        "peso": 165
+       },
+       "ejercicioId": "sq+barra baja",
+       "hecho": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linea": "3x5 @7 tempo 0-0-2",
+   "resultado": {
+    "ok": true,
+    "valor": {
+     "grupos": [
+      {
+       "series": 3,
+       "reps": {
+        "min": 5,
+        "max": 5
+       },
+       "alMenos": false,
+       "rpe": {
+        "min": 7,
+        "max": 7
+       },
+       "carga": null,
+       "extra": null,
+       "texto": "3x5 @7 tempo 0-0-2",
+       "variantes": [
+        "tempo 0-0-2"
+       ]
+      }
+     ],
+     "nota": null
+    }
+   },
+   "describir": [
+    "3 × 5 @7 tempo 0-0-2"
+   ],
+   "resaltado": [
+    {
+     "tipo": "series",
+     "texto": "3"
+    },
+    {
+     "tipo": "signo",
+     "texto": "x"
+    },
+    {
+     "tipo": "reps",
+     "texto": "5"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "intensidad",
+     "texto": "@7"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "tempo 0-0-2"
+    }
+   ],
+   "nuevas": [
+    {
+     "id": "sq+barra baja+cinturón+tempo 0-0-2",
+     "nombre": "Sentadilla con tempo 0-0-2",
+     "nivel": "secundario",
+     "padreId": "sq",
+     "variantes": [
+      "barra baja",
+      "cinto",
+      "tempo 0-0-2"
+     ],
+     "corporal": false,
+     "musculos": {
+      "cuádriceps": 1
+     },
+     "e1rmRef": null,
+     "calentarDesde": null
+    }
+   ],
+   "items": [
+    {
+     "slotId": "s1",
+     "ejercicioId": "sq",
+     "prescripcion": "3x5 @7 tempo 0-0-2",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 7
+        },
+        "peso": 150
+       },
+       "ejercicioId": "sq+barra baja+cinturón+tempo 0-0-2",
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 7
+        },
+        "peso": 150
+       },
+       "ejercicioId": "sq+barra baja+cinturón+tempo 0-0-2",
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 7,
+         "max": 7
+        },
+        "peso": 150
+       },
+       "ejercicioId": "sq+barra baja+cinturón+tempo 0-0-2",
+       "hecho": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linea": "3x5@70% pines barra alta",
+   "resultado": {
+    "ok": true,
+    "valor": {
+     "grupos": [
+      {
+       "series": 3,
+       "reps": {
+        "min": 5,
+        "max": 5
+       },
+       "alMenos": false,
+       "rpe": null,
+       "carga": {
+        "tipo": "pct",
+        "valor": 70,
+        "base": "dia"
+       },
+       "extra": null,
+       "texto": "3x5@70% pines barra alta",
+       "variantes": [
+        "pines",
+        "barra alta"
+       ]
+      }
+     ],
+     "nota": null
+    }
+   },
+   "describir": [
+    "3 × 5 70 % pines barra alta"
+   ],
+   "resaltado": [
+    {
+     "tipo": "series",
+     "texto": "3"
+    },
+    {
+     "tipo": "signo",
+     "texto": "x"
+    },
+    {
+     "tipo": "reps",
+     "texto": "5"
+    },
+    {
+     "tipo": "intensidad",
+     "texto": "@70%"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "pines"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "barra alta"
+    }
+   ],
+   "nuevas": [
+    {
+     "id": "sq+barra alta+cinturón+pines",
+     "nombre": "Sentadilla con pines y barra alta",
+     "nivel": "secundario",
+     "padreId": "sq",
+     "variantes": [
+      "cinto",
+      "pines",
+      "barra alta"
+     ],
+     "corporal": false,
+     "musculos": {
+      "cuádriceps": 1
+     },
+     "e1rmRef": null,
+     "calentarDesde": null
+    }
+   ],
+   "items": [
+    {
+     "slotId": "s1",
+     "ejercicioId": "sq",
+     "prescripcion": "3x5@70% pines barra alta",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 132.5
+       },
+       "ejercicioId": "sq+barra alta+cinturón+pines",
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 132.5
+       },
+       "ejercicioId": "sq+barra alta+cinturón+pines",
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 132.5
+       },
+       "ejercicioId": "sq+barra alta+cinturón+pines",
+       "hecho": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linea": "2x5@8 agarre cerrado sin barra baja",
+   "resultado": {
+    "ok": true,
+    "valor": {
+     "grupos": [
+      {
+       "series": 2,
+       "reps": {
+        "min": 5,
+        "max": 5
+       },
+       "alMenos": false,
+       "rpe": {
+        "min": 8,
+        "max": 8
+       },
+       "carga": null,
+       "extra": null,
+       "texto": "2x5@8 agarre cerrado sin barra baja",
+       "variantes": [
+        "agarre cerrado"
+       ],
+       "sin": [
+        "barra baja"
+       ]
+      }
+     ],
+     "nota": null
+    }
+   },
+   "describir": [
+    "2 × 5 @8 agarre cerrado sin barra baja"
+   ],
+   "resaltado": [
+    {
+     "tipo": "series",
+     "texto": "2"
+    },
+    {
+     "tipo": "signo",
+     "texto": "x"
+    },
+    {
+     "tipo": "reps",
+     "texto": "5"
+    },
+    {
+     "tipo": "intensidad",
+     "texto": "@8"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "agarre cerrado"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "sin barra baja"
+    }
+   ],
+   "nuevas": [
+    {
+     "id": "sq+agarre cerrado+cinturón",
+     "nombre": "Sentadilla con agarre cerrado, sin barra baja",
+     "nivel": "secundario",
+     "padreId": "sq",
+     "variantes": [
+      "cinto",
+      "agarre cerrado"
+     ],
+     "corporal": false,
+     "musculos": {
+      "cuádriceps": 1
+     },
+     "e1rmRef": null,
+     "calentarDesde": null
+    }
+   ],
+   "items": [
+    {
+     "slotId": "s1",
+     "ejercicioId": "sq",
+     "prescripcion": "2x5@8 agarre cerrado sin barra baja",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 8
+        },
+        "peso": 155
+       },
+       "ejercicioId": "sq+agarre cerrado+cinturón",
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 8
+        },
+        "peso": 155
+       },
+       "ejercicioId": "sq+agarre cerrado+cinturón",
+       "hecho": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linea": "8@8 Cinturon",
+   "resultado": {
+    "ok": true,
+    "valor": {
+     "grupos": [
+      {
+       "series": 1,
+       "reps": {
+        "min": 8,
+        "max": 8
+       },
+       "alMenos": false,
+       "rpe": {
+        "min": 8,
+        "max": 8
+       },
+       "carga": null,
+       "extra": null,
+       "texto": "8@8 Cinturon",
+       "variantes": [
+        "cinturón"
+       ]
+      }
+     ],
+     "nota": null
+    }
+   },
+   "describir": [
+    "1 × 8 @8 cinturón"
+   ],
+   "resaltado": [
+    {
+     "tipo": "reps",
+     "texto": "8"
+    },
+    {
+     "tipo": "intensidad",
+     "texto": "@8"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "Cinturon"
+    }
+   ],
+   "nuevas": [],
+   "items": [
+    {
+     "slotId": "s1",
+     "ejercicioId": "sq",
+     "prescripcion": "8@8 Cinturon",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 8,
+         "max": 8
+        },
+        "alMenos": false,
+        "rpe": {
+         "min": 8,
+         "max": 8
+        },
+        "peso": 140
+       },
+       "hecho": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linea": "3x5 sumo",
+   "resultado": {
+    "ok": false,
+    "error": "no entiendo \"sumo\""
+   },
+   "describir": null,
+   "resaltado": [
+    {
+     "tipo": "series",
+     "texto": "3"
+    },
+    {
+     "tipo": "signo",
+     "texto": "x"
+    },
+    {
+     "tipo": "reps",
+     "texto": "5"
+    },
+    {
+     "tipo": "signo",
+     "texto": " sumo"
+    }
+   ],
+   "nuevas": [],
+   "items": []
+  },
+  {
+   "linea": "3x5 pausa @8",
+   "resultado": {
+    "ok": false,
+    "error": "no entiendo \"@8\": las variantes van al final del grupo"
+   },
+   "describir": null,
+   "resaltado": [
+    {
+     "tipo": "series",
+     "texto": "3"
+    },
+    {
+     "tipo": "signo",
+     "texto": "x"
+    },
+    {
+     "tipo": "reps",
+     "texto": "5"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "pausa"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "intensidad",
+     "texto": "@8"
+    }
+   ],
+   "nuevas": [],
+   "items": []
+  },
+  {
+   "linea": "3x5 sin",
+   "resultado": {
+    "ok": false,
+    "error": "no entiendo \"sin\""
+   },
+   "describir": null,
+   "resaltado": [
+    {
+     "tipo": "series",
+     "texto": "3"
+    },
+    {
+     "tipo": "signo",
+     "texto": "x"
+    },
+    {
+     "tipo": "reps",
+     "texto": "5"
+    },
+    {
+     "tipo": "signo",
+     "texto": " sin"
+    }
+   ],
+   "nuevas": [],
+   "items": []
+  },
+  {
+   "linea": "3x5 tempo",
+   "resultado": {
+    "ok": false,
+    "error": "no entiendo \"tempo\""
+   },
+   "describir": null,
+   "resaltado": [
+    {
+     "tipo": "series",
+     "texto": "3"
+    },
+    {
+     "tipo": "signo",
+     "texto": "x"
+    },
+    {
+     "tipo": "reps",
+     "texto": "5"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "tempo"
+    }
+   ],
+   "nuevas": [],
+   "items": []
+  },
+  {
+   "linea": "3x5@80%ref pausa # nota",
+   "resultado": {
+    "ok": true,
+    "valor": {
+     "grupos": [
+      {
+       "series": 3,
+       "reps": {
+        "min": 5,
+        "max": 5
+       },
+       "alMenos": false,
+       "rpe": null,
+       "carga": {
+        "tipo": "pct",
+        "valor": 80,
+        "base": "ref"
+       },
+       "extra": null,
+       "texto": "3x5@80%ref pausa",
+       "variantes": [
+        "pausa"
+       ]
+      }
+     ],
+     "nota": "nota"
+    }
+   },
+   "describir": [
+    "3 × 5 80 % ref pausa"
+   ],
+   "resaltado": [
+    {
+     "tipo": "series",
+     "texto": "3"
+    },
+    {
+     "tipo": "signo",
+     "texto": "x"
+    },
+    {
+     "tipo": "reps",
+     "texto": "5"
+    },
+    {
+     "tipo": "intensidad",
+     "texto": "@80%ref"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "series",
+     "texto": "pausa"
+    },
+    {
+     "tipo": "signo",
+     "texto": " "
+    },
+    {
+     "tipo": "nota",
+     "texto": "# nota"
+    }
+   ],
+   "nuevas": [
+    {
+     "id": "sq+barra baja+cinturón+pausa",
+     "nombre": "Sentadilla con pausa",
+     "nivel": "secundario",
+     "padreId": "sq",
+     "variantes": [
+      "barra baja",
+      "cinto",
+      "pausa"
+     ],
+     "corporal": false,
+     "musculos": {
+      "cuádriceps": 1
+     },
+     "e1rmRef": null,
+     "calentarDesde": null
+    }
+   ],
+   "items": [
+    {
+     "slotId": "s1",
+     "ejercicioId": "sq",
+     "prescripcion": "3x5@80%ref pausa # nota",
+     "superserie": false,
+     "series": [
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 152.5
+       },
+       "ejercicioId": "sq+barra baja+cinturón+pausa",
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 152.5
+       },
+       "ejercicioId": "sq+barra baja+cinturón+pausa",
+       "hecho": null
+      },
+      {
+       "grupo": 0,
+       "objetivo": {
+        "reps": {
+         "min": 5,
+         "max": 5
+        },
+        "alMenos": false,
+        "rpe": null,
+        "peso": 152.5
+       },
+       "ejercicioId": "sq+barra baja+cinturón+pausa",
+       "hecho": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

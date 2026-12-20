@@ -1,0 +1,5567 @@
+{
+ "ejercicios": [
+  {
+   "id": "e1",
+   "nombre": "Barra",
+   "nivel": "basico",
+   "padreId": null,
+   "variantes": [],
+   "corporal": false,
+   "musculos": {},
+   "e1rmRef": 190
+  },
+  {
+   "id": "e2",
+   "nombre": "Sin ref",
+   "nivel": "secundario",
+   "padreId": null,
+   "variantes": [],
+   "corporal": false,
+   "musculos": {},
+   "e1rmRef": null
+  },
+  {
+   "id": "e3",
+   "nombre": "Corporal",
+   "nivel": "accesorio",
+   "padreId": null,
+   "variantes": [],
+   "corporal": true,
+   "musculos": {},
+   "e1rmRef": 125
+  },
+  {
+   "id": "e4",
+   "nombre": "Fija",
+   "nivel": "accesorio",
+   "padreId": null,
+   "variantes": [],
+   "corporal": false,
+   "musculos": {},
+   "e1rmRef": 22.5,
+   "cargaFija": 18
+  }
+ ],
+ "casos": [
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 160,
+    "reps": 3,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 107.5,
+    "reps": 3,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 102.5,
+    "reps": 3,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x1-3@7-9",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 130,
+    "reps": 10,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 92.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 95,
+    "reps": 10,
+    "motivo": "la vez anterior llegó a RPE 9,5"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 92.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 95,
+    "reps": 10,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 92.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 102.5,
+    "reps": 10,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 92.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 75,
+    "reps": 10,
+    "motivo": "la vez anterior llegó a RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x6-10@8",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 92.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 155,
+    "reps": 5,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 5,
+    "motivo": "misma carga, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 107.5,
+    "reps": 5,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 102.5,
+    "reps": 5,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "2x3-5@8-9",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "amrap",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "7min amrap",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5@70%",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 140,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 145,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 87.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 82.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 8,
+    "motivo": "misma carga, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 100,
+    "reps": 7,
+    "motivo": "misma carga, una repetición más"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 100,
+    "reps": 7,
+    "motivo": "misma carga, una repetición más"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 100,
+    "reps": 7,
+    "motivo": "misma carga, una repetición más"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 102.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 105,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 87.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 82.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 102.5,
+    "reps": 8,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 102.5,
+    "reps": 8,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 102.5,
+    "reps": 8,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 102.5,
+    "reps": 8,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 82.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 87.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 82.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 3,
+    "motivo": "primera vez: buscá la carga que dé esto"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 107.5,
+    "reps": 3,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 102.5,
+    "reps": 3,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x1-3@7-9",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 10,
+    "motivo": "primera vez: buscá la carga que dé esto"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 92.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 95,
+    "reps": 10,
+    "motivo": "la vez anterior llegó a RPE 9,5"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 92.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 95,
+    "reps": 10,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 92.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 102.5,
+    "reps": 10,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 92.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 75,
+    "reps": 10,
+    "motivo": "la vez anterior llegó a RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x6-10@8",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 92.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 5,
+    "motivo": "primera vez: buscá la carga que dé esto"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 5,
+    "motivo": "misma carga, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 107.5,
+    "reps": 5,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 102.5,
+    "reps": 5,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "2x3-5@8-9",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "amrap",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "7min amrap",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5@70%",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 8,
+    "motivo": "primera vez: buscá la carga que dé esto"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": null,
+    "reps": 8,
+    "motivo": "primera vez: buscá la carga que dé esto"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 87.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 82.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 8,
+    "motivo": "misma carga, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 100,
+    "reps": 7,
+    "motivo": "misma carga, una repetición más"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 100,
+    "reps": 7,
+    "motivo": "misma carga, una repetición más"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 100,
+    "reps": 7,
+    "motivo": "misma carga, una repetición más"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 102.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 105,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 87.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 82.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 102.5,
+    "reps": 8,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 102.5,
+    "reps": 8,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 102.5,
+    "reps": 8,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 102.5,
+    "reps": 8,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 82.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 87.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 97.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 82.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 25,
+    "reps": 3,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 17.5,
+    "reps": 3,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 12.5,
+    "reps": 3,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x1-3@7-9",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 5,
+    "reps": 10,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 5,
+    "reps": 10,
+    "motivo": "la vez anterior llegó a RPE 9,5"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 5,
+    "reps": 10,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 12.5,
+    "reps": 10,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": -12.5,
+    "reps": 10,
+    "motivo": "la vez anterior llegó a RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x6-10@8",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 22.5,
+    "reps": 5,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 5,
+    "motivo": "misma carga, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 17.5,
+    "reps": 5,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 12.5,
+    "reps": 5,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "2x3-5@8-9",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 0,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 0,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "amrap",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 0,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 0,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "7min amrap",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5@70%",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 12.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 17.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 0,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 0,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 8,
+    "motivo": "misma carga, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 10,
+    "reps": 7,
+    "motivo": "misma carga, una repetición más"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 10,
+    "reps": 7,
+    "motivo": "misma carga, una repetición más"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 10,
+    "reps": 7,
+    "motivo": "misma carga, una repetición más"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 12.5,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 15,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 0,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 0,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 12.5,
+    "reps": 8,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 12.5,
+    "reps": 8,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 12.5,
+    "reps": 8,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 12.5,
+    "reps": 8,
+    "motivo": "tope del rango la vez anterior: sube la carga"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 0,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "misma carga que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 0,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 7.5,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 0,
+    "reps": 8,
+    "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 2,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 10,
+    "motivo": "mismas repeticiones, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 2,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 2,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "tope del rango: esta carga ya está quedando chica"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 2,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "carga fija: una repetición más"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x1-3@7-9",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 2,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 6,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 6,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 10,
+    "motivo": "mismas repeticiones, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 6,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 8,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 6,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 10,
+    "motivo": "tope del rango: esta carga ya está quedando chica"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 6,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 2,
+    "motivo": "mismas repeticiones, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x6-10@8",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 6,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 10,
+    "motivo": "mismas repeticiones, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "tope del rango: esta carga ya está quedando chica"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "carga fija: una repetición más"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "2x3-5@8-9",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "amrap",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 11,
+    "motivo": "superar las 10 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": null,
+    "motivo": "primera vez: esta es la marca para superar"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 13,
+    "motivo": "superar las 12 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "7min amrap",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "superar las 2 de la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5@70%",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": null
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 6,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 7,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 7,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 7,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 10,
+    "motivo": "mismas repeticiones, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 7,
+    "motivo": "carga fija: una repetición más"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 7,
+    "motivo": "carga fija: una repetición más"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 7,
+    "motivo": "carga fija: una repetición más"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 8,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 8,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 8,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 8,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 8,
+    "motivo": "tope del rango: esta carga ya está quedando chica"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 8,
+    "motivo": "tope del rango: esta carga ya está quedando chica"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 8,
+    "motivo": "tope del rango: esta carga ya está quedando chica"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 8,
+    "motivo": "tope del rango: esta carga ya está quedando chica"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "carga fija: una repetición más"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "misma cantidad que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "la serie anterior pasó de RPE 9"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "5-8@8-9, 5-8@9-10 +drop 1x100%",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 1,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "carga fija: primera vez"
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- La marca de maestro: el dibujo en on-primary-container sobre primary-container (tema oscuro). -->
+  <rect width="512" height="512" rx="144" fill="#4f378a"/>
+  <g fill="#e9ddff">
+    <rect x="96" y="246" width="320" height="20" rx="10"/>
+    <rect x="128" y="166" width="36" height="180" rx="18"/>
+    <rect x="348" y="166" width="36" height="180" rx="18"/>
+    <rect x="172" y="196" width="24" height="120" rx="12"/>
+    <rect x="316" y="196" width="24" height="120" rx="12"/>
+  </g>
+</svg>

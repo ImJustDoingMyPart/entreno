@@ -1,0 +1,231 @@
+[
+ {
+  "estres": [
+   {
+    "fecha": "2026-11-11",
+    "horas": 24,
+    "sueno": null,
+    "nota": ""
+   }
+  ],
+  "fuerza": [],
+  "hoy": "2026-11-11",
+  "r": {
+   "avisos": [
+    {
+     "nivel": "alto",
+     "texto": "Día de guardia: hoy no se entrena."
+    },
+    {
+     "nivel": "medio",
+     "texto": "Running: hasta pasadas 48 h de la guardia, solo sesiones suaves y acortadas."
+    }
+   ],
+   "recortarBackoff": false,
+   "sinCalidad": true,
+   "semanaConGuardia": true,
+   "noSeEntrena": true
+  }
+ },
+ {
+  "estres": [
+   {
+    "fecha": "2026-11-10",
+    "horas": 24,
+    "sueno": 4,
+    "nota": ""
+   }
+  ],
+  "fuerza": [],
+  "hoy": "2026-11-11",
+  "r": {
+   "avisos": [
+    {
+     "nivel": "alto",
+     "texto": "Día después de la guardia: recuperación. Como mucho, trote muy suave 20–30 min."
+    },
+    {
+     "nivel": "medio",
+     "texto": "Primera sesión de fuerza después de la guardia: una back-off menos por ejercicio."
+    },
+    {
+     "nivel": "medio",
+     "texto": "Running: hasta pasadas 48 h de la guardia, solo sesiones suaves y acortadas."
+    }
+   ],
+   "recortarBackoff": true,
+   "sinCalidad": true,
+   "semanaConGuardia": true,
+   "noSeEntrena": true
+  }
+ },
+ {
+  "estres": [
+   {
+    "fecha": "2026-11-09",
+    "horas": 24,
+    "sueno": null,
+    "nota": ""
+   }
+  ],
+  "fuerza": [],
+  "hoy": "2026-11-11",
+  "r": {
+   "avisos": [
+    {
+     "nivel": "medio",
+     "texto": "Primera sesión de fuerza después de la guardia: una back-off menos por ejercicio."
+    },
+    {
+     "nivel": "medio",
+     "texto": "Running: hasta pasadas 48 h de la guardia, solo sesiones suaves y acortadas."
+    }
+   ],
+   "recortarBackoff": true,
+   "sinCalidad": true,
+   "semanaConGuardia": true,
+   "noSeEntrena": false
+  }
+ },
+ {
+  "estres": [
+   {
+    "fecha": "2026-11-08",
+    "horas": 24,
+    "sueno": null,
+    "nota": ""
+   }
+  ],
+  "fuerza": [
+   "2026-11-10"
+  ],
+  "hoy": "2026-11-11",
+  "r": {
+   "avisos": [],
+   "recortarBackoff": false,
+   "sinCalidad": false,
+   "semanaConGuardia": true,
+   "noSeEntrena": false
+  }
+ },
+ {
+  "estres": [
+   {
+    "fecha": "2026-11-11",
+    "horas": 12,
+    "sueno": null,
+    "nota": ""
+   }
+  ],
+  "fuerza": [],
+  "hoy": "2026-11-11",
+  "r": {
+   "avisos": [
+    {
+     "nivel": "alto",
+     "texto": "Jornada de 12 h: hoy no se entrena."
+    }
+   ],
+   "recortarBackoff": false,
+   "sinCalidad": false,
+   "semanaConGuardia": false,
+   "noSeEntrena": true
+  }
+ },
+ {
+  "estres": [
+   {
+    "fecha": "2026-11-10",
+    "horas": 12,
+    "sueno": 6,
+    "nota": ""
+   }
+  ],
+  "fuerza": [],
+  "hoy": "2026-11-11",
+  "r": {
+   "avisos": [
+    {
+     "nivel": "medio",
+     "texto": "Primera sesión de fuerza después de la guardia: una back-off menos por ejercicio."
+    }
+   ],
+   "recortarBackoff": true,
+   "sinCalidad": false,
+   "semanaConGuardia": false,
+   "noSeEntrena": false
+  }
+ },
+ {
+  "estres": [
+   {
+    "fecha": "2026-11-10",
+    "horas": 12,
+    "sueno": 8,
+    "nota": ""
+   }
+  ],
+  "fuerza": [],
+  "hoy": "2026-11-11",
+  "r": {
+   "avisos": [],
+   "recortarBackoff": false,
+   "sinCalidad": false,
+   "semanaConGuardia": false,
+   "noSeEntrena": false
+  }
+ },
+ {
+  "estres": [
+   {
+    "fecha": "2026-11-02",
+    "horas": 24,
+    "sueno": null,
+    "nota": ""
+   }
+  ],
+  "fuerza": [],
+  "hoy": "2026-11-11",
+  "r": {
+   "avisos": [],
+   "recortarBackoff": false,
+   "sinCalidad": false,
+   "semanaConGuardia": false,
+   "noSeEntrena": false
+  }
+ },
+ {
+  "estres": [
+   {
+    "fecha": "2026-11-06",
+    "horas": 22,
+    "sueno": null,
+    "nota": ""
+   },
+   {
+    "fecha": "2026-11-09",
+    "horas": 21,
+    "sueno": null,
+    "nota": ""
+   }
+  ],
+  "fuerza": [],
+  "hoy": "2026-11-11",
+  "r": {
+   "avisos": [
+    {
+     "nivel": "medio",
+     "texto": "Primera sesión de fuerza después de la guardia: una back-off menos por ejercicio."
+    },
+    {
+     "nivel": "medio",
+     "texto": "Running: hasta pasadas 48 h de la guardia, solo sesiones suaves y acortadas."
+    }
+   ],
+   "recortarBackoff": true,
+   "sinCalidad": true,
+   "semanaConGuardia": true,
+   "noSeEntrena": false
+  }
+ }
+]

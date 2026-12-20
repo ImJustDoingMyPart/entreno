@@ -1,0 +1,233 @@
+package entreno.app
+
+import android.Manifest
+import android.app.AlarmManager
+import android.app.NotificationManager
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.provider.Settings
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import android.media.AudioAttributes
+import android.media.SoundPool
+import android.os.VibrationEffect
+import android.os.VibratorManager
+import android.view.WindowManager
+import androidx.lifecycle.Lifecycle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontWeight
+import entreno.datos.LectorFit
+import entreno.nucleo.ResumenFit
+import entreno.ui.Plataforma
+import entreno.ui.Sonido
+import entreno.ui.Vista
+import entreno.ui.vistas.Raiz
+import kotlinx.coroutines.launch
+
+class Principal : ComponentActivity() {
+    private var porGuardar: String? = null
+
+    val abrir = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri ?: return@registerForActivityResult
+        val texto = contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() } ?: return@registerForActivityResult
+        entreno.estado.importar(texto)
+    }
+
+    val crear = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        val contenido = porGuardar
+        porGuardar = null
+        if (uri == null || contenido == null) return@registerForActivityResult
+        contentResolver.openOutputStream(uri)?.use { it.write(contenido.toByteArray()) }
+        entreno.estado.mensaje = "Respaldo guardado."
+    }
+
+    val carpeta = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        uri ?: return@registerForActivityResult
+        entreno.alcance.launch { entreno.respaldo.elegir(uri) }
+    }
+
+    val permiso = registerForActivityResult(ActivityResultContracts.RequestPermission()) { entreno.plataforma.alCambiar() }
+
+    val fit = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(::leerFit) }
+
+    /** Un FIT del reloj, elegido o compartido desde Zepp: se lee fuera del hilo principal. */
+    fun leerFit(uri: android.net.Uri) {
+        entreno.alcance.launch {
+            val r = runCatching {
+                val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: error("No se pudo abrir el archivo.")
+                ResumenFit.resumir(LectorFit.leer(bytes), kotlinx.datetime.TimeZone.currentSystemDefault())
+            }
+            entreno.registro.anotar("fit", "ok" to r.isSuccess, "error" to r.exceptionOrNull()?.message)
+            runOnUiThread { entreno.estado.alLeerFit(r) }
+        }
+    }
+
+    /** Zepp comparte el FIT con "Compartir": llega como ACTION_SEND o ACTION_VIEW. */
+    private fun recibir(intent: Intent?) {
+        val uri = when (intent?.action) {
+            Intent.ACTION_SEND -> intent.getParcelableExtra(Intent.EXTRA_STREAM, android.net.Uri::class.java)
+            Intent.ACTION_VIEW -> intent.data
+            else -> null
+        } ?: return
+        leerFit(uri)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        recibir(intent)
+    }
+
+    fun guardar(nombre: String, contenido: String) {
+        porGuardar = contenido
+        crear.launch(nombre)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        entreno.plataforma.actividad = this
+        // Sin este permiso no hay aviso del descanso: se pide al abrir, no a mitad de la primera sesión.
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            permiso.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        setContent { Raiz(entreno.estado) }
+        if (savedInstanceState == null) recibir(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        entreno.plataforma.alCambiar()
+    }
+
+    override fun onDestroy() {
+        if (entreno.plataforma.actividad === this) entreno.plataforma.actividad = null
+        super.onDestroy()
+    }
+}
+
+/** Lo que la interfaz común le pide a Android, resuelto con la actividad que esté abierta. */
+class PlataformaAndroid(private val app: EntrenoApp) : Plataforma {
+    var actividad: Principal? = null
+
+    // Los pitidos van por el canal de medios, como en la PWA: con auriculares suenan en los auriculares.
+    private val sonidos = SoundPool.Builder().setMaxStreams(2)
+        .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+        .build()
+    private val tic = sonidos.load(app, R.raw.tic, 1)
+    private val pitido = sonidos.load(app, R.raw.pitido, 1)
+
+    /** La app a la vista y en el play: el fin del descanso suena acá y no hace falta la notificación. */
+    val enElPlay: Boolean
+        get() = actividad?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) == true && app.estado.vista == Vista.PLAY
+
+    override fun sonar(s: Sonido) {
+        if (!app.estado.ajustes.value.sonido) return
+        sonidos.play(if (s == Sonido.TIC) tic else pitido, 1f, 1f, 1, 0, 1f)
+    }
+
+    override fun vibrar() {
+        if (!app.estado.ajustes.value.vibracion) return
+        app.getSystemService(VibratorManager::class.java).defaultVibrator
+            .vibrate(VibrationEffect.createWaveform(longArrayOf(0, 200, 100, 200), -1))
+    }
+
+    override fun pantallaEncendida(si: Boolean) {
+        val w = actividad?.window ?: return
+        if (si) w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else w.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    override fun alCambiar() {
+        app.alcance.launch {
+            app.avisos.actualizar()
+            GuiaVoz.siHaceFalta(app)
+            if (app.datos.leerMarcha() == null) AvisoCardio(app).retirarTerminada()
+        }
+    }
+
+    override fun elegirFit() {
+        // Zepp no le pone un tipo propio al FIT: se acepta cualquier archivo y lo valida el lector.
+        actividad?.fit?.launch(arrayOf("*/*"))
+    }
+
+    // La voz de «Escuchar» en el editor: la misma configuración que la guía, sin servicio.
+    private var tts: android.speech.tts.TextToSpeech? = null
+
+    override fun escuchar(frases: List<String>) {
+        val t = tts
+        if (t == null) {
+            tts = android.speech.tts.TextToSpeech(app) { estado ->
+                if (estado == android.speech.tts.TextToSpeech.SUCCESS) {
+                    tts?.let { v ->
+                        if (v.setLanguage(java.util.Locale.forLanguageTag("es-AR")) < android.speech.tts.TextToSpeech.LANG_AVAILABLE) v.setLanguage(java.util.Locale.forLanguageTag("es"))
+                        hablar(v, frases)
+                    }
+                }
+            }
+        } else hablar(t, frases)
+    }
+
+    private fun hablar(t: android.speech.tts.TextToSpeech, frases: List<String>) {
+        t.stop()
+        frases.forEachIndexed { i, f -> t.speak(f, android.speech.tts.TextToSpeech.QUEUE_ADD, null, "escuchar$i") }
+    }
+
+    override fun elegirRespaldo() {
+        actividad?.abrir?.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+    }
+
+    override fun guardarRespaldo(nombre: String, contenido: String) {
+        actividad?.runOnUiThread { actividad?.guardar(nombre, contenido) }
+    }
+
+    override val respaldoAuto get() = app.respaldo.estado
+
+    override fun elegirCarpeta() {
+        actividad?.carpeta?.launch(null)
+    }
+
+    override fun respaldarAhora() {
+        app.alcance.launch { app.respaldo.guardar() }
+    }
+
+    override fun pedirPermisos() {
+        val a = actividad ?: return
+        if (a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            a.permiso.launch(Manifest.permission.POST_NOTIFICATIONS)
+            return
+        }
+        val nm = a.getSystemService(NotificationManager::class.java)
+        if (!nm.canPostPromotedNotifications()) {
+            a.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName))
+        }
+    }
+
+    override fun faltantes(): List<String> {
+        val out = mutableListOf<String>()
+        if (app.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) out += "Falta el permiso de notificaciones."
+        if (!app.getSystemService(NotificationManager::class.java).canPostPromotedNotifications()) out += "Las Live Updates están apagadas para Entreno."
+        if (!app.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()) out += "Android no deja programar alarmas exactas."
+        return out
+    }
+
+    // Inter es variable: cada peso que usa la escala pide su instancia por el eje wght.
+    override val fuente = FontFamily(
+        listOf(FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold).map { w ->
+            Font(R.font.inter, w, variationSettings = FontVariation.Settings(FontVariation.weight(w.weight)))
+        },
+    )
+
+    override val voz get() = app.vozActual
+
+    override val version: String
+        // La fecha de instalación: la forma de saber qué versión corre en el teléfono (la trampa de la PWA).
+        get() = app.packageManager.getPackageInfo(app.packageName, 0).let {
+            "${it.versionName}, instalada el ${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.ROOT).format(java.util.Date(it.lastUpdateTime))}"
+        }
+
+    override val rutaRegistro: String get() = app.registro.archivo.absolutePath
+}

@@ -1,0 +1,321 @@
+{
+ "kg": [
+  {
+   "n": null,
+   "r": "—"
+  },
+  {
+   "n": 0,
+   "r": "0"
+  },
+  {
+   "n": 1,
+   "r": "1"
+  },
+  {
+   "n": 2.5,
+   "r": "2,5"
+  },
+  {
+   "n": 62.5,
+   "r": "62,5"
+  },
+  {
+   "n": 137.5,
+   "r": "137,5"
+  },
+  {
+   "n": 1234.5,
+   "r": "1.234,5"
+  },
+  {
+   "n": 0.125,
+   "r": "0,13"
+  },
+  {
+   "n": 10.005,
+   "r": "10,01"
+  },
+  {
+   "n": -7.5,
+   "r": "-7,5"
+  },
+  {
+   "n": 99.999,
+   "r": "100"
+  }
+ ],
+ "carga": [
+  {
+   "n": null,
+   "corporal": false,
+   "r": "—"
+  },
+  {
+   "n": null,
+   "corporal": true,
+   "r": "PC"
+  },
+  {
+   "n": 0,
+   "corporal": false,
+   "r": "0 kg"
+  },
+  {
+   "n": 0,
+   "corporal": true,
+   "r": "PC"
+  },
+  {
+   "n": 1,
+   "corporal": false,
+   "r": "1 kg"
+  },
+  {
+   "n": 1,
+   "corporal": true,
+   "r": "PC +1"
+  },
+  {
+   "n": 2.5,
+   "corporal": false,
+   "r": "2,5 kg"
+  },
+  {
+   "n": 2.5,
+   "corporal": true,
+   "r": "PC +2,5"
+  },
+  {
+   "n": 62.5,
+   "corporal": false,
+   "r": "62,5 kg"
+  },
+  {
+   "n": 62.5,
+   "corporal": true,
+   "r": "PC +62,5"
+  },
+  {
+   "n": 137.5,
+   "corporal": false,
+   "r": "137,5 kg"
+  },
+  {
+   "n": 137.5,
+   "corporal": true,
+   "r": "PC +137,5"
+  },
+  {
+   "n": 1234.5,
+   "corporal": false,
+   "r": "1.234,5 kg"
+  },
+  {
+   "n": 1234.5,
+   "corporal": true,
+   "r": "PC +1.234,5"
+  },
+  {
+   "n": 0.125,
+   "corporal": false,
+   "r": "0,13 kg"
+  },
+  {
+   "n": 0.125,
+   "corporal": true,
+   "r": "PC +0,13"
+  },
+  {
+   "n": 10.005,
+   "corporal": false,
+   "r": "10,01 kg"
+  },
+  {
+   "n": 10.005,
+   "corporal": true,
+   "r": "PC +10,01"
+  },
+  {
+   "n": -7.5,
+   "corporal": false,
+   "r": "-7,5 kg"
+  },
+  {
+   "n": -7.5,
+   "corporal": true,
+   "r": "PC −7,5"
+  },
+  {
+   "n": 99.999,
+   "corporal": false,
+   "r": "100 kg"
+  },
+  {
+   "n": 99.999,
+   "corporal": true,
+   "r": "PC +100"
+  }
+ ],
+ "hecha": [
+  {
+   "h": {
+    "peso": 140,
+    "reps": 5,
+    "rpe": 8.5,
+    "ts": 0
+   },
+   "corporal": false,
+   "r": "140 kg × 5 @8,5"
+  },
+  {
+   "h": {
+    "peso": null,
+    "reps": 12,
+    "rpe": null,
+    "ts": 0
+   },
+   "corporal": false,
+   "r": "12"
+  },
+  {
+   "h": {
+    "peso": 0,
+    "reps": 8,
+    "rpe": 9,
+    "ts": 0
+   },
+   "corporal": true,
+   "r": "PC × 8 @9"
+  },
+  {
+   "h": {
+    "peso": -10,
+    "reps": 6,
+    "rpe": 7.5,
+    "ts": 0
+   },
+   "corporal": true,
+   "r": "PC −10 × 6 @7,5"
+  },
+  {
+   "h": {
+    "peso": null,
+    "reps": 30,
+    "rpe": null,
+    "ts": 0
+   },
+   "corporal": true,
+   "r": "PC × 30"
+  }
+ ],
+ "objetivo": [
+  {
+   "o": {
+    "reps": {
+     "min": 6,
+     "max": 8
+    },
+    "alMenos": false,
+    "rpe": {
+     "min": 7,
+     "max": 7
+    },
+    "peso": 142.5
+   },
+   "corporal": false,
+   "r": "6–8 @7 → 142,5 kg"
+  },
+  {
+   "o": {
+    "reps": {
+     "min": 8,
+     "max": 8
+    },
+    "alMenos": true,
+    "rpe": {
+     "min": 9,
+     "max": 9
+    },
+    "peso": null
+   },
+   "corporal": false,
+   "r": "8+ @9"
+  },
+  {
+   "o": {
+    "reps": null,
+    "alMenos": false,
+    "tiempo": 420,
+    "rpe": null,
+    "peso": 0
+   },
+   "corporal": true,
+   "r": "AMRAP 7 min → PC"
+  },
+  {
+   "o": {
+    "reps": null,
+    "alMenos": false,
+    "rpe": null,
+    "peso": 15
+   },
+   "corporal": true,
+   "r": "AMRAP → PC +15"
+  },
+  {
+   "o": {
+    "reps": {
+     "min": 3,
+     "max": 6
+    },
+    "alMenos": false,
+    "rpe": {
+     "min": 7,
+     "max": 9
+    },
+    "peso": 62.5
+   },
+   "corporal": false,
+   "r": "3–6 @7–9 → 62,5 kg"
+  }
+ ],
+ "reloj": [
+  {
+   "s": 0,
+   "r": "0:00"
+  },
+  {
+   "s": 0.4,
+   "r": "0:00"
+  },
+  {
+   "s": 59.6,
+   "r": "1:00"
+  },
+  {
+   "s": 61,
+   "r": "1:01"
+  },
+  {
+   "s": 240,
+   "r": "4:00"
+  },
+  {
+   "s": 3599,
+   "r": "59:59"
+  },
+  {
+   "s": 3600,
+   "r": "1:00:00"
+  },
+  {
+   "s": 3725.2,
+   "r": "1:02:05"
+  },
+  {
+   "s": -5,
+   "r": "0:00"
+  }
+ ]
+}

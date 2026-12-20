@@ -1,0 +1,102 @@
+[
+ {
+  "nombre": "calle",
+  "fit": "DgLiUjIBAAAuRklU7g9AAAAAAAMAAQIBAoQEBIYABFMBdfRzRUEAABQABf0EhgMBAgUEhgAEhQEEhQF19HNFeAAAAABkAAAAZAAAAAF29HNFefoAAABkAAAAZAAAAAF39HNFevQBAABkAAAAZAAAAAF49HNFe+4CAABkAAAAZAAAAAF59HNFfOgDAABkAAAAZAAAAEIAABMABv0EhgIEhgkEhggEhgcEhg8BAgI59nNFdfRzRaCGAQAw5wYA6PIGAJQC8vdzRTn2c0WghgEAqLoGAGDGBgCbQwAAEwAF/QSGAgSGCQSGCASGBwSGA374c0Xy93NFEnoAAOAiAgCYLgIARAAAEgAK/QSGAgSGBQECBgECCQSGCASGBwSGEAECEQECEgECBH74c0V19HNFAQJShwMAuMQPAJAFEACXrFL2Fg==",
+  "ok": {
+   "fecha": "2026-12-03",
+   "distancia": 2312.5,
+   "tiempo": 1033,
+   "fc": {
+    "media": 151,
+    "max": 172
+   },
+   "vueltas": [
+    {
+     "distancia": 1000,
+     "tiempo": 452.4,
+     "fc": 148
+    },
+    {
+     "distancia": 1000,
+     "tiempo": 441,
+     "fc": 155
+    },
+    {
+     "distancia": 312.5,
+     "tiempo": 140,
+     "fc": null
+    }
+   ],
+   "gps": true
+  }
+ },
+ {
+  "nombre": "cinta",
+  "fit": "DgLiUgABAAAuRklUbMJAAAAAAAMAAQIBAoQEBIYABFMBdfRzRUEAABQAA/0EhgMBAgUEhgF19HNFeAAAAAABdvRzRXn6AAAAAXf0c0V69AEAAAF49HNFe+4CAAABefRzRXzoAwAAQgAAEwAG/QSGAgSGCQSGCASGBwSGDwECAjn2c0V19HNFoIYBADDnBgDo8gYAlALy93NFOfZzRaCGAQCougYAYMYGAJtDAAATAAX9BIYCBIYJBIYIBIYHBIYDfvhzRfL3c0USegAA4CICAJguAgBEAAASAAn9BIYCBIYFAQIGAQIJBIYIBIYHBIYQAQIRAQIEfvhzRXX0c0UBAVKHAwC4xA8AkAUQAJeshBY=",
+  "ok": {
+   "fecha": "2026-12-03",
+   "distancia": 2312.5,
+   "tiempo": 1033,
+   "fc": {
+    "media": 151,
+    "max": 172
+   },
+   "vueltas": [
+    {
+     "distancia": 1000,
+     "tiempo": 452.4,
+     "fc": 148
+    },
+    {
+     "distancia": 1000,
+     "tiempo": 441,
+     "fc": 155
+    },
+    {
+     "distancia": 312.5,
+     "tiempo": 140,
+     "fc": null
+    }
+   ],
+   "gps": false
+  }
+ },
+ {
+  "nombre": "sin pulso",
+  "fit": "DgLiUiYBAAAuRklU7vBAAAAAAAMAAQIBAoQEBIYABFMBdfRzRUEAABQABf0EhgMBAgUEhgAEhQEEhQF19HNFeAAAAABkAAAAZAAAAAF29HNFefoAAABkAAAAZAAAAAF39HNFevQBAABkAAAAZAAAAAF49HNFe+4CAABkAAAAZAAAAAF59HNFfOgDAABkAAAAZAAAAEIAABMABv0EhgIEhgkEhggEhgcEhg8BAgI59nNFdfRzRaCGAQAw5wYA6PIGAJQC8vdzRTn2c0WghgEAqLoGAGDGBgCbQwAAEwAF/QSGAgSGCQSGCASGBwSGA374c0Xy93NFEnoAAOAiAgCYLgIARAAAEgAH/QSGAgSGBQECBgECCQSGCASGBwSGBH74c0V19HNFAQJShwMAuMQPAJAFEAANXA==",
+  "ok": {
+   "fecha": "2026-12-03",
+   "distancia": 2312.5,
+   "tiempo": 1033,
+   "fc": null,
+   "vueltas": [
+    {
+     "distancia": 1000,
+     "tiempo": 452.4,
+     "fc": 148
+    },
+    {
+     "distancia": 1000,
+     "tiempo": 441,
+     "fc": 155
+    },
+    {
+     "distancia": 312.5,
+     "tiempo": 140,
+     "fc": null
+    }
+   ],
+   "gps": true
+  }
+ },
+ {
+  "nombre": "bici",
+  "fit": "DgLiUi4BAAAuRklU71ZAAAAAAAMAAQIBAoQEBIYABFMBdfRzRUEAABQABf0EhgMBAgUEhgAEhQEEhQF19HNFeAAAAABkAAAAZAAAAAF29HNFefoAAABkAAAAZAAAAAF39HNFevQBAABkAAAAZAAAAAF49HNFe+4CAABkAAAAZAAAAAF59HNFfOgDAABkAAAAZAAAAEIAABMABv0EhgIEhgkEhggEhgcEhg8BAgI59nNFdfRzRaCGAQAw5wYA6PIGAJQC8vdzRTn2c0WghgEAqLoGAGDGBgCbQwAAEwAF/QSGAgSGCQSGCASGBwSGA374c0Xy93NFEnoAAOAiAgCYLgIARAAAEgAJ/QSGAgSGBQECBgECCQSGCASGBwSGEAECEQECBH74c0V19HNFAgdShwMAuMQPAJAFEACXrDui",
+  "error": "El archivo es de cycling, no de correr."
+ },
+ {
+  "nombre": "sin sesion",
+  "fit": "DgLiUsYAAAAuRklU8HhAAAAAAAMAAQIBAoQEBIYABFMBdfRzRUEAABQAA/0EhgMBAgUEhgF19HNFeAAAAAABdvRzRXn6AAAAAXf0c0V69AEAAAF49HNFe+4CAAABefRzRXzoAwAAQgAAEwAG/QSGAgSGCQSGCASGBwSGDwECAjn2c0V19HNFoIYBADDnBgDo8gYAlALy93NFOfZzRaCGAQCougYAYMYGAJtDAAATAAX9BIYCBIYJBIYIBIYHBIYDfvhzRfL3c0USegAA4CICAJguAgCKvA==",
+  "error": "El archivo no trae una sesión de entrenamiento."
+ }
+]

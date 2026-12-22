@@ -1,7 +1,15 @@
 // La aplicación de Android: la actividad, la alarma del descanso, las notificaciones y los archivos.
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
+}
+
+// La clave de firma vive fuera del repo; `android/keystore.properties` (ignorado por git) dice dónde.
+val firma = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -17,8 +25,18 @@ android {
         versionName = "0.1"
     }
     buildFeatures { compose = true }
-    // El prototipo de la etapa 2 va en debug; la firma propia de release es de la etapa 6.
-    buildTypes { debug { applicationIdSuffix = ".prueba" } }
+    signingConfigs {
+        if (firma.containsKey("archivo")) create("release") {
+            storeFile = file(firma.getProperty("archivo"))
+            storePassword = firma.getProperty("clave")
+            keyAlias = firma.getProperty("alias")
+            keyPassword = firma.getProperty("clave")
+        }
+    }
+    buildTypes {
+        debug { applicationIdSuffix = ".prueba" }
+        release { signingConfigs.findByName("release")?.let { signingConfig = it } }
+    }
 }
 
 kotlin { jvmToolchain(21) }

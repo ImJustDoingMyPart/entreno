@@ -21,8 +21,8 @@ android {
         // Android 16, desde donde existen las Live Updates: la app es para un solo teléfono.
         minSdk = 36
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
         // El SQLite que trae la app, solo para ese teléfono. `-Pabi=x86_64` es para probar en el emulador.
         ndk { abiFilters += providers.gradleProperty("abi").getOrElse("arm64-v8a") }
     }

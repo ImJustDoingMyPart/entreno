@@ -14,6 +14,7 @@ import entreno.nucleo.Escritura
 import entreno.nucleo.Grupo
 import entreno.nucleo.Nivel
 import entreno.nucleo.Notacion
+import entreno.nucleo.Posturas
 import entreno.nucleo.Prescripcion
 import entreno.nucleo.Resultado
 import entreno.nucleo.Rol
@@ -53,7 +54,7 @@ private fun tituloGrupo(p: Prescripcion, i: Int): String {
 private fun detalleGrupo(g: Grupo, kilos: Double?, corporal: Boolean): String = listOfNotNull(
     g.rpe?.let { "esfuerzo " + if (it.min == it.max) fmt(it.min) else "${fmt(it.min)} a ${fmt(it.max)}" },
     Escritura.peso(g.carga),
-    kilos?.takeIf { g.carga !is entreno.nucleo.Carga.Kg }?.let { if (corporal) "unos ${fmt(it)} kg de lastre" else "unos ${fmt(it)} kg" },
+    kilos?.takeIf { g.carga !is entreno.nucleo.Carga.Kg && !(g.segundos == true && it == 0.0) }?.let { if (corporal) "unos ${fmt(it)} kg de lastre" else "unos ${fmt(it)} kg" },
     Escritura.tecnica(g.extra),
     Escritura.variantes(g),
 ).joinToString(" · ")
@@ -83,7 +84,7 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
 
     Cabecera(ej?.nombre ?: "?", "${dia.nombre} · ${ORDINALES.getOrNull(i) ?: "${i + 1}º"} ejercicio de ${dia.slots.size}", { e.volver() })
 
-    val cambiar = { e.hoja = { ElegirEjercicio(e, d) { id -> e.cambiarPrograma { it.conSlot(d.dia, d.slot) { x -> x.copy(ejercicioId = id) } }; e.hoja = null } } }
+    val cambiar = { e.hoja = { ElegirEjercicio(e, d) { id -> e.cambiarPrograma { it.conSlot(d.dia, d.slot) { x -> x.copy(ejercicioId = id, prescripcion = Posturas.alCambiar(x, id, ejercicios)) } }; e.hoja = null } } }
     val raiz = ej?.let { Variantes.raiz(it, ejercicios) }
     val conVariantes = raiz != null && raiz.nivel != Nivel.ACCESORIO && (o.variantes || ej.variantes.isNotEmpty())
     val filas = buildList {
@@ -91,6 +92,8 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
         if (conVariantes) add(Triple("Variantes", ej!!.variantes.joinToString(", ").ifEmpty { "ninguna" }, { e.hoja = { VariantesEjercicio(e, d) } }))
     }
     Lista(filas) { (t, det, a) -> Entrar(t, det, a) }
+
+    ej?.indicaciones?.let { Texto(it, Tipo.chico, tenue = true) }
 
     // El texto se edita aparte y solo se guarda cuando se entiende.
     var modoTexto by remember(s.id) { mutableStateOf(pres == null) }

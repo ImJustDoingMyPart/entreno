@@ -111,6 +111,28 @@ function sugerirAmrap(d: DatosSugerencia): Sugerencia {
   return { peso, reps: marca + 1, motivo: `superar las ${marca} de la vez anterior` };
 }
 
+/** Cuánto sube una posición sostenida de una sesión a la otra, en segundos. */
+const PASO_SEGUNDOS = 5;
+
+/** Isométrica: se progresa en segundos hasta el tope y ahí, en la variante; la tabla de RPE no la cubre. */
+function sugerirSosten(d: DatosSugerencia, min: number, max: number, rpeMax: number | null): Sugerencia {
+  const deHoy = hechas(d.hoy, d.grupo).at(-1)?.hecho;
+  const ant = vezDelSlot(d);
+  const peso = d.ej.cargaFija ?? deHoy?.peso ?? ant?.previas.at(-1)?.hecho?.peso ?? (d.ej.corporal ? 0 : null);
+  if (deHoy) {
+    if (rpeMax != null && deHoy.rpe != null && deHoy.rpe > rpeMax)
+      return { peso, reps: Math.max(1, deHoy.reps - PASO_SEGUNDOS), motivo: `la serie anterior pasó de RPE ${rpeMax}` };
+    return { peso, reps: deHoy.reps, motivo: 'lo mismo que la serie anterior' };
+  }
+  if (!ant) return { peso, reps: min, motivo: rpeMax == null ? 'primera vez' : 'primera vez: buscá una variante que dé esto' };
+  const peor = Math.min(...ant.previas.map((s) => s.hecho!.reps));
+  const rpes = ant.previas.map((s) => s.hecho!.rpe).filter((r): r is number => r != null);
+  if (rpeMax != null && rpes.length && Math.max(...rpes) > rpeMax) return { peso, reps: Math.min(max, peor), motivo: 'los mismos segundos, buscando menos RPE' };
+  if (ant.previas.length < ant.delGrupo.length) return { peso, reps: Math.min(max, peor), motivo: 'los mismos segundos: la vez anterior no se completó' };
+  if (peor >= max) return { peso, reps: max, motivo: rpeMax == null ? 'lo mismo que la vez anterior' : 'tope alcanzado: probá una variante más difícil' };
+  return { peso, reps: Math.min(max, peor + PASO_SEGUNDOS), motivo: 'unos segundos más que la vez anterior' };
+}
+
 /** Con una sola carga posible, lo único que progresa son las repeticiones. */
 function sugerirFija(d: DatosSugerencia, peso: number, min: number, max: number, rpeMax: number | null): Sugerencia {
   const deHoy = hechas(d.hoy, d.grupo).at(-1)?.hecho;
@@ -152,6 +174,7 @@ export function sugerir(d: DatosSugerencia): Sugerencia | null {
   if (!g.reps) return sugerirAmrap(d);
   const { min, max } = g.reps;
   const rpeMax = g.rpe?.max ?? null;
+  if (g.segundos) return sugerirSosten(d, min, max, rpeMax);
   if (ej.cargaFija != null) return sugerirFija(d, ej.cargaFija, min, max, rpeMax);
 
   // Dentro de la sesión: lo que acaba de salir manda.

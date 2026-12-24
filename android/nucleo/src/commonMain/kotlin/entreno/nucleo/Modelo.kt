@@ -23,6 +23,9 @@ val json = Json {
 enum class Nivel { @SerialName("basico") BASICO, @SerialName("secundario") SECUNDARIO, @SerialName("accesorio") ACCESORIO }
 
 @Serializable
+enum class Clase { @SerialName("yoga") YOGA }
+
+@Serializable
 data class Ejercicio(
     val id: String,
     val nombre: String,
@@ -44,6 +47,10 @@ data class Ejercicio(
     val archivado: Boolean? = null,
     /** Solo en un básico: la combinación de la familia que da el registro general. Ausente, él mismo. */
     val referenciaId: String? = null,
+    /** Las posturas de yoga van aparte en las listas. */
+    val clase: Clase? = null,
+    /** Cómo se hace, para leer antes de la serie. */
+    val indicaciones: String? = null,
 )
 
 @Serializable
@@ -93,6 +100,8 @@ data class Objetivo(
     val tiempo: Int? = null,
     val rpe: Rango?,
     val peso: Double?,
+    /** Isométrica: `reps`, acá y en lo hecho, son segundos sosteniendo la posición. */
+    val segundos: Boolean? = null,
 )
 
 /** Lo prescrito y lo hecho, por separado (principio 5). */
@@ -107,7 +116,9 @@ data class SerieRegistro(
     val saltada: Boolean? = null,
     /** La combinación de esta serie, si no es la del ítem. */
     val ejercicioId: String? = null,
-)
+) {
+    val sostenida: Boolean get() = objetivo.segundos == true
+}
 
 @Serializable
 data class ItemSesion(

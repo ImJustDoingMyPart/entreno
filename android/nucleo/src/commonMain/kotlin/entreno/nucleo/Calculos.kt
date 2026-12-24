@@ -23,9 +23,9 @@ object Calculos {
 
     /** e1RM de una serie: hace falta peso, reps y RPE. Las miniseries de myo y los drops no cuentan. */
     fun e1rmDeSerie(s: SerieRegistro, ej: Ejercicio, pesoCorporal: Double): Double? {
-        // Un AMRAP con tiempo se registra como total: 80 flexiones no son una serie de 80.
+        // Un AMRAP con tiempo se registra como total: 80 flexiones no son una serie de 80. Y 40 s no son 40 reps.
         val h = s.hecho
-        if (s.tipo != null || (s.objetivo.tiempo ?: 0) != 0 || h == null || h.rpe == null || h.reps < 1) return null
+        if (s.tipo != null || (s.objetivo.tiempo ?: 0) != 0 || s.sostenida || h == null || h.rpe == null || h.reps < 1) return null
         val total = totalHecho(s, ej, pesoCorporal)
         return if (total == null || total <= 0) null else Rpe.e1rm(total, h.reps, h.rpe)
     }
@@ -91,6 +91,14 @@ object Calculos {
             .mapNotNull { (sesion, item) -> mejorE1rm(item, ej, sesion.pesoCorporal ?: pesoCorporal)?.let { PuntoE1rm(sesion.inicio, it) } }
             .reversed()
 
+    data class PuntoSosten(val fecha: Long, val segundos: Int)
+
+    /** Lo más que se sostuvo la posición en cada sesión, para un ejercicio que se cuenta en segundos. */
+    fun serieSosten(ej: Ejercicio, sesiones: List<Sesion>): List<PuntoSosten> =
+        apariciones(ej.id, sesiones)
+            .mapNotNull { (sesion, item) -> item.series.filter { it.sostenida }.mapNotNull { it.hecho?.reps }.maxOrNull()?.let { PuntoSosten(sesion.inicio, it) } }
+            .reversed()
+
     /** El día local de un instante. */
     fun diaLocal(t: Long, zona: TimeZone): LocalDate = Instant.fromEpochMilliseconds(t).toLocalDateTime(zona).date
 
@@ -148,14 +156,14 @@ object Calculos {
                 if (h == null || s.tipo != null) continue
                 (if (s.grupo > 0) backoff else top).add(s)
                 val total = totalHecho(s, ej, bw)
-                if (s.grupo > 0 && e1Dia > 0 && total != null && total != 0.0 && h.rpe != null)
+                if (s.grupo > 0 && e1Dia > 0 && total != null && total != 0.0 && !s.sostenida && h.rpe != null)
                     tabla += h.rpe - Rpe.rpeEsperado(total, h.reps, e1Dia)
             }
         }
         fun prom(xs: List<Double>) = if (xs.isEmpty()) null else xs.sum() / xs.size
         fun resumen(xs: List<SerieRegistro>, conTabla: Boolean) = Desvio(
             rpe = prom(xs.mapNotNull { s -> s.objetivo.rpe?.let { o -> s.hecho?.rpe?.let { it - medio(o) } } }),
-            reps = prom(xs.mapNotNull { s -> s.objetivo.reps?.let { s.hecho!!.reps - medio(it) } }),
+            reps = prom(xs.mapNotNull { s -> s.objetivo.reps?.takeIf { !s.sostenida }?.let { s.hecho!!.reps - medio(it) } }),
             contraTabla = if (conTabla) prom(tabla) else null,
             n = xs.size,
         )

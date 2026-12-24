@@ -61,7 +61,7 @@ object ParaIA {
     private fun diaDe(iso: String) = DIAS[LocalDate.parse(iso).dayOfWeek.isoDayNumber % 7]
     private fun plural(n: Int, uno: String, varios: String) = "$n ${if (n == 1) uno else varios}"
     private fun textoRango(r: Rango) = if (r.min == r.max) fmt(r.min) else "${fmt(r.min)} a ${fmt(r.max)}"
-    private fun reps(r: Rango, alMenos: Boolean) = "${textoRango(r)}${if (alMenos) " o más" else ""} reps"
+    private fun reps(r: Rango, alMenos: Boolean, unidad: String) = "${textoRango(r)}${if (alMenos) " o más" else ""} $unidad"
     private fun minutos(seg: Int) = jsNum(seg / 60.0)
 
     /** El sentido de una carga prescrita, en palabras. */
@@ -77,7 +77,7 @@ object ParaIA {
         val tiempo = g.tiempo ?: 0
         val cuantas = when {
             tiempo != 0 -> "tantas reps como se pueda en ${minutos(tiempo)} min, con las pausas que hagan falta (AMRAP; el total va como una sola serie)"
-            g.reps != null -> reps(g.reps, g.alMenos)
+            g.reps != null -> reps(g.reps, g.alMenos, if (g.segundos == true) "segundos sosteniendo la posición" else "reps")
             else -> "tantas reps como se pueda (AMRAP)"
         }
         val partes = mutableListOf("${if (papel.isNotEmpty()) "$papel: " else ""}${plural(g.series, "serie", "series")} de $cuantas")
@@ -114,7 +114,7 @@ object ParaIA {
         val partes = mutableListOf(
             when {
                 tiempo != 0 -> "AMRAP de ${minutos(tiempo)} min"
-                o.reps != null -> reps(o.reps, o.alMenos)
+                o.reps != null -> reps(o.reps, o.alMenos, if (o.segundos == true) "segundos" else "reps")
                 else -> "AMRAP"
             },
         )
@@ -135,14 +135,14 @@ object ParaIA {
         val cabeza = "- Serie $n${if (etiqueta.isNotEmpty()) " · $etiqueta" else ""} · pedido: ${pedido(s.objetivo, ej.corporal, pc)}"
         val h = s.hecho ?: return "$cabeza · hecho: ${if (s.saltada == true) "saltada" else "no registrada"}"
 
-        val partes = listOfNotNull(pesoEnPalabras(h.peso, ej.corporal, pc), "${h.reps} reps", if (h.rpe != null) "RPE ${fmt(h.rpe)}" else "sin RPE")
+        val partes = listOfNotNull(pesoEnPalabras(h.peso, ej.corporal, pc), "${h.reps} ${if (s.sostenida) "segundos" else "reps"}", if (h.rpe != null) "RPE ${fmt(h.rpe)}" else "sin RPE")
         var linea = "$cabeza · hecho: ${partes.joinToString(", ")}"
 
         val e1 = Calculos.e1rmDeSerie(s, ej, pc)
         if (e1 != null) linea += " · e1RM calculado ${Formato.kg(jsRound(e1))} kg${if (Rpe.enTabla(h.reps, h.rpe!!)) "" else " (estimado, fuera de tabla)"}"
         // En las back-offs, el RPE que la tabla predice con el e1RM del top del día.
         val total = Calculos.totalHecho(s, ej, pc)
-        if (s.grupo > 0 && s.tipo == null && e1Dia > 0 && total != null && total != 0.0 && h.rpe != null)
+        if (s.grupo > 0 && s.tipo == null && e1Dia > 0 && total != null && total != 0.0 && !s.sostenida && h.rpe != null)
             linea += " · RPE que predice la tabla para esta carga: ${fmt(Rpe.rpeEsperado(total, h.reps, e1Dia))}"
         return linea
     }

@@ -37,14 +37,19 @@ object Formato {
         return "PC ${if (n > 0) "+" else "−"}${kg(abs(n))}"
     }
 
-    fun hecha(h: SerieHecha, corporal: Boolean): String {
+    /** Con `segundos`, lo hecho es una posición sostenida: "40 s @8"; sin lastre, el cuerpo no se nombra. */
+    fun hecha(h: SerieHecha, corporal: Boolean, segundos: Boolean = false): String {
+        if (segundos) {
+            val con = if (h.peso == null || (corporal && h.peso == 0.0)) "" else "${carga(h.peso, corporal)} × "
+            return "$con${h.reps} s${if (h.rpe != null) " @" + kg(h.rpe) else ""}"
+        }
         val peso = if (h.peso == null && !corporal) "" else "${carga(h.peso, corporal)} × "
         return "$peso${h.reps}${if (h.rpe != null) " @" + kg(h.rpe) else ""}"
     }
 
     fun objetivo(o: Objetivo, corporal: Boolean): String {
-        val base = Notacion.textoReps(o.reps, o.alMenos, o.tiempo) + (if (o.rpe != null) " " + Notacion.textoRpe(o.rpe) else "")
-        return if (o.peso == null) base else "$base → ${carga(o.peso, corporal)}"
+        val base = Notacion.textoReps(o.reps, o.alMenos, o.tiempo, o.segundos) + (if (o.rpe != null) " " + Notacion.textoRpe(o.rpe) else "")
+        return if (o.peso == null || (o.segundos == true && corporal && o.peso == 0.0)) base else "$base → ${carga(o.peso, corporal)}"
     }
 
     fun reloj(seg: Double): String {

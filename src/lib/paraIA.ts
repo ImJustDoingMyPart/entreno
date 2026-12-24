@@ -54,7 +54,7 @@ function cargaEnPalabras(c: Carga, corporal: boolean): string {
 }
 
 function grupoEnPalabras(g: Grupo, papel: string, corporal: boolean): string {
-  const reps = g.tiempo ? `tantas reps como se pueda en ${g.tiempo / 60} min, con las pausas que hagan falta (AMRAP; el total va como una sola serie)` : g.reps ? `${textoRango(g.reps)}${g.alMenos ? ' o más' : ''} reps` : 'tantas reps como se pueda (AMRAP)';
+  const reps = g.tiempo ? `tantas reps como se pueda en ${g.tiempo / 60} min, con las pausas que hagan falta (AMRAP; el total va como una sola serie)` : g.reps ? `${textoRango(g.reps)}${g.alMenos ? ' o más' : ''} ${g.segundos ? 'segundos sosteniendo la posición' : 'reps'}` : 'tantas reps como se pueda (AMRAP)';
   const partes = [`${papel ? papel + ': ' : ''}${plural(g.series, 'serie', 'series')} de ${reps}`];
   if (g.rpe) partes.push(`a RPE ${textoRango(g.rpe)}`);
   if (g.carga) partes.push(cargaEnPalabras(g.carga, corporal));
@@ -84,7 +84,7 @@ function pesoEnPalabras(peso: number | null, corporal: boolean, pc: number): str
 
 function pedido(o: SerieRegistro['objetivo'], corporal: boolean, pc: number): string {
   const partes: string[] = [];
-  partes.push(o.tiempo ? `AMRAP de ${o.tiempo / 60} min` : o.reps ? `${textoRango(o.reps)}${o.alMenos ? ' o más' : ''} reps` : 'AMRAP');
+  partes.push(o.tiempo ? `AMRAP de ${o.tiempo / 60} min` : o.reps ? `${textoRango(o.reps)}${o.alMenos ? ' o más' : ''} ${o.segundos ? 'segundos' : 'reps'}` : 'AMRAP');
   if (o.rpe) partes.push(`RPE ${textoRango(o.rpe)}`);
   const p = o.peso == null ? null : pesoEnPalabras(o.peso, corporal, pc);
   if (p) partes.push(p);
@@ -97,14 +97,14 @@ function lineaSerie(s: SerieRegistro, n: number, papel: string, ej: Ejercicio, p
   if (!s.hecho) return `${cabeza} · hecho: ${s.saltada ? 'saltada' : 'no registrada'}`;
 
   const h = s.hecho;
-  const partes = [pesoEnPalabras(h.peso, ej.corporal, pc), `${h.reps} reps`, h.rpe != null ? `RPE ${fmt(h.rpe)}` : 'sin RPE'];
+  const partes = [pesoEnPalabras(h.peso, ej.corporal, pc), `${h.reps} ${s.objetivo.segundos ? 'segundos' : 'reps'}`, h.rpe != null ? `RPE ${fmt(h.rpe)}` : 'sin RPE'];
   let linea = `${cabeza} · hecho: ${partes.filter(Boolean).join(', ')}`;
 
   const e1 = e1rmDeSerie(s, ej, pc);
   if (e1 != null) linea += ` · e1RM calculado ${kg(Math.round(e1))} kg${enTabla(h.reps, h.rpe!) ? '' : ' (estimado, fuera de tabla)'}`;
   // En las back-offs, el RPE que la tabla predice con el e1RM del top del día (el desvío de la sección 6.4).
   const total = totalHecho(s, ej, pc);
-  if (s.grupo > 0 && !s.tipo && e1Dia > 0 && total && h.rpe != null)
+  if (s.grupo > 0 && !s.tipo && e1Dia > 0 && total && !s.objetivo.segundos && h.rpe != null)
     linea += ` · RPE que predice la tabla para esta carga: ${fmt(rpeEsperado(total, h.reps, e1Dia))}`;
   return linea;
 }

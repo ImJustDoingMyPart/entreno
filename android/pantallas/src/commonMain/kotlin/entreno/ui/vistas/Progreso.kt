@@ -79,7 +79,10 @@ fun Progreso(e: Estado) {
         if (ej in principales) Variante.PLANO else Variante.NORMAL, chico = true, icono = Iconos.Siguiente,
     )
 
-    Curva(e, ej, sesiones.let { Calculos.serieE1rm(ej, it, bw) }, zona)
+    val puntos = Calculos.serieE1rm(ej, sesiones, bw)
+    val sosten = Calculos.serieSosten(ej, sesiones)
+    // Lo que solo se sostiene no tiene e1RM: su curva es en segundos.
+    if (sosten.isNotEmpty() && puntos.isEmpty()) CurvaSosten(sosten, zona) else Curva(e, ej, puntos, zona)
 
     for (f in Calculos.senalesFatiga(ej, sesiones, bw)) AvisoCaja("Señal de fatiga: $f.")
 
@@ -88,10 +91,10 @@ fun Progreso(e: Estado) {
         // La columna de las back-offs solo si alguna vez las hubo; los kilos van sin unidad para que entren.
         val conDespues = apariciones.any { (_, item) -> item.series.any { it.grupo > 0 && it.hecho != null } }
         Tabla(
-            listOfNotNull("Fecha", "Series, en kg".takeIf { !conDespues } ?: "Principal", "Después".takeIf { conDespues }, "e1RM"),
+            listOfNotNull("Fecha", (if (sosten.isEmpty()) "Series, en kg" else "Series").takeIf { !conDespues } ?: "Principal", "Después".takeIf { conDespues }, "e1RM"),
             apariciones.map { (s, item) ->
-                fun de(top: Boolean?) = item.series.filter { top == null || (it.grupo == 0) == top }.mapNotNull { it.hecho }
-                    .joinToString("\n") { Formato.hecha(it, ej.corporal).replace(" kg", "") }.ifEmpty { "—" }
+                fun de(top: Boolean?) = item.series.filter { top == null || (it.grupo == 0) == top }.filter { it.hecho != null }
+                    .joinToString("\n") { Formato.hecha(it.hecho!!, ej.corporal, it.sostenida).replace(" kg", "") }.ifEmpty { "—" }
                 val mejor = Calculos.mejorE1rm(item, ej, s.pesoCorporal ?: bw)
                 listOfNotNull(corta(s.inicio, zona), de(true.takeIf { conDespues }), if (conDespues) de(false) else null, mejor?.let { Formato.kg(medios(it)) } ?: "—")
             },
@@ -133,6 +136,15 @@ private fun Curva(e: Estado, ej: Ejercicio, puntos: List<Calculos.PuntoE1rm>, zo
     Grupo(listOf(0)) {
         Entrar("e1RM de referencia", ej.e1rmRef?.let { "${Formato.kg(it)} kg" } ?: "sin cargar") { e.ir(Destino.EditarEjercicio(ej.id)) }
     }
+}
+
+@Composable
+private fun CurvaSosten(puntos: List<Calculos.PuntoSosten>, zona: TimeZone) {
+    Column {
+        Texto("lo más que la sostuviste la última vez", Tipo.chico, tenue = true)
+        Texto("${puntos.last().segundos} s", Tipo.cifra)
+    }
+    Grafico(puntos.map { it.segundos.toDouble() }, corta(puntos.first().fecha, zona), corta(puntos.last().fecha, zona))
 }
 
 @Composable

@@ -75,6 +75,7 @@ test('prescripcion', () => {
     '6-10@8-9, 6-10@9 +myo 2x4', '7min amrap', 'amrap', '8@7 # sin cinto', '3x5@70%', '3x5@70%ref', '3x5 -10%', '4x8 20kg',
     '3x5 62,5%', '8+@9', '1@8; 3x3 -12%', 'x5', '3X5 @ 8', '1@8, 2x3 +5%', '3x12-20@8', '2x5@8 # nota # con almohadilla',
     '5@8,62,5%x5', '1@9.5', '3x5@8.5-9.5', '4x6 2,5kg', '1x1@10, 3x3@80%ref',
+    '4x40s@8', '3x20-40s@7-8', '3x20-40 seg', '30s+', '3x30s 10kg', '40s@8, 2x30s', '3x5@8s', '3x30s +myo 2x5', '3x30s@70%', '3x30s@80%ref',
     '', '3x', '@', 'hola', '3x5 -10%, 1@8', '1@8, -12% 3x3', '1@8, 3x3 @+5%', '3x5@11', '3x8-5@8', '0x5@8', '3x5@8@9', '3x5 20kg 30kg', '-10%', '3x5 x5', '5 6',
   ];
   const v = lineas.map((l) => {
@@ -95,7 +96,7 @@ test('carga', () => {
 
   // Asignación de cargas a una sesión a medio hacer: el top ya registrado mueve las back-offs.
   const casos: unknown[] = [];
-  const lineas = ['6-8@7, 2x8@65%', '1@8, -12% 3x3', '2x6-10@8', '5-8@8-9, 5-8@9-10 +drop 1x100%', '6-10@8-9, 6-10@9 +myo 2x4', '3x5@70%ref', '4x8 20kg', '3x5@80%', '5-8@8-9, amrap'];
+  const lineas = ['6-8@7, 2x8@65%', '1@8, -12% 3x3', '2x6-10@8', '5-8@8-9, 5-8@9-10 +drop 1x100%', '6-10@8-9, 6-10@9 +myo 2x4', '3x5@70%ref', '4x8 20kg', '3x5@80%', '5-8@8-9, amrap', '4x40s@8', '8@8, 2x30s@8'];
   for (const linea of lineas)
     for (const corporal of [false, true])
       for (const hechoTop of [null, { peso: corporal ? 10 : 140, reps: 6, rpe: 8.5, ts: 0 }]) {
@@ -133,11 +134,19 @@ test('calentamiento y formato', () => {
       { h: { peso: -10, reps: 6, rpe: 7.5, ts: 0 }, corporal: true },
       { h: { peso: null, reps: 30, rpe: null, ts: 0 }, corporal: true },
     ].map((x) => ({ ...x, r: hecha(x.h, x.corporal) })),
+    hechaSegundos: [
+      { h: { peso: 0, reps: 40, rpe: 8, ts: 0 }, corporal: true },
+      { h: { peso: 10, reps: 30, rpe: null, ts: 0 }, corporal: true },
+      { h: { peso: 20, reps: 30, rpe: 7.5, ts: 0 }, corporal: false },
+      { h: { peso: null, reps: 30, rpe: 7, ts: 0 }, corporal: false },
+    ].map((x) => ({ ...x, r: hecha(x.h, x.corporal, true) })),
     objetivo: [
       { o: { reps: { min: 6, max: 8 }, alMenos: false, rpe: { min: 7, max: 7 }, peso: 142.5 }, corporal: false },
       { o: { reps: { min: 8, max: 8 }, alMenos: true, rpe: { min: 9, max: 9 }, peso: null }, corporal: false },
       { o: { reps: null, alMenos: false, tiempo: 420, rpe: null, peso: 0 }, corporal: true },
       { o: { reps: null, alMenos: false, rpe: null, peso: 15 }, corporal: true },
+      { o: { reps: { min: 40, max: 40 }, alMenos: false, segundos: true as const, rpe: { min: 8, max: 8 }, peso: 0 }, corporal: true },
+      { o: { reps: { min: 20, max: 40 }, alMenos: true, segundos: true as const, rpe: null, peso: 10 }, corporal: true },
       { o: { reps: { min: 3, max: 6 }, alMenos: false, rpe: { min: 7, max: 9 }, peso: 62.5 }, corporal: false },
     ].map((x) => ({ ...x, r: objetivo(x.o, x.corporal) })),
     reloj: [0, 0.4, 59.6, 61, 240, 3599, 3600, 3725.2, -5].map((s) => ({ s, r: reloj(s) })),
@@ -179,7 +188,7 @@ test('sugerencia', () => {
     { id: 'e3', nombre: 'Corporal', nivel: 'accesorio', padreId: null, variantes: [], corporal: true, musculos: {}, e1rmRef: 125 },
     { id: 'e4', nombre: 'Fija', nivel: 'accesorio', padreId: null, variantes: [], corporal: false, musculos: {}, e1rmRef: 22.5, cargaFija: 18 },
   ];
-  const lineas = ['3x1-3@7-9', '2x6-10@8', '2x3-5@8-9', 'amrap', '7min amrap', '3x5@70%', '5-8@8-9, 5-8@9-10 +drop 1x100%'];
+  const lineas = ['3x1-3@7-9', '2x6-10@8', '2x3-5@8-9', 'amrap', '7min amrap', '3x5@70%', '5-8@8-9, 5-8@9-10 +drop 1x100%', '3x5-15s@7-8', '4x40s@8', '1x10s'];
   const serie = (grupo: number, peso: number | null, reps: number, r: number | null, tipo?: 'drop'): SerieRegistro => ({
     grupo, ...(tipo ? { tipo } : {}), objetivo: { reps: { min: 1, max: 10 }, alMenos: false, rpe: null, peso: null }, hecho: { peso, reps, rpe: r, ts: 1 },
   });
@@ -381,7 +390,7 @@ test('variantes y resaltado', () => {
     casillas: casillas(todos),
   });
 
-  const lineas = ['3 x 5 @ 8', '2x1-3@7-9, 2x3-5@7-9', '62.5% x8', '-10% 2x8', '+ 5% x3', '15@9 +myo 4x5', '7min amrap', '7 MIN AMRAP', '1xAMRAP@9 # sin cinto', '3x8 @100kg # a # b', '3x5@80%ref', '3x5+ @ 7,5', '3X5 @', '3x', 'cualquier cosa <b> & más', '', '8@7, 62,5% x8', '8@9 +drop 2x20%'];
+  const lineas = ['3 x 5 @ 8', '2x1-3@7-9, 2x3-5@7-9', '62.5% x8', '-10% 2x8', '+ 5% x3', '15@9 +myo 4x5', '7min amrap', '7 MIN AMRAP', '1xAMRAP@9 # sin cinto', '3x8 @100kg # a # b', '3x5@80%ref', '3x5+ @ 7,5', '3X5 @', '3x', 'cualquier cosa <b> & más', '', '8@7, 62,5% x8', '8@9 +drop 2x20%', '4x40s@8', '3x20-40 seg+ 10kg', '3x5 sin cinto'];
   escribir('resaltar.json', lineas.map((linea) => ({ linea, tramos: resaltar(linea) })));
 });
 

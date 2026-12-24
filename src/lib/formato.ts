@@ -12,14 +12,16 @@ export function carga(n: number | null | undefined, corporal: boolean): string {
   return `PC ${n > 0 ? '+' : '−'}${kg(Math.abs(n))}`;
 }
 
-export function hecha(h: SerieHecha, corporal: boolean): string {
+/** Con `segundos`, lo hecho es una posición sostenida: "40 s @8"; sin lastre, el cuerpo no se nombra. */
+export function hecha(h: SerieHecha, corporal: boolean, segundos = false): string {
+  if (segundos) return `${corporal ? (h.peso ? carga(h.peso, true) + ' × ' : '') : h.peso == null ? '' : carga(h.peso, false) + ' × '}${h.reps} s${h.rpe != null ? ' @' + kg(h.rpe) : ''}`;
   const peso = h.peso == null && !corporal ? '' : `${carga(h.peso, corporal)} × `;
   return `${peso}${h.reps}${h.rpe != null ? ' @' + kg(h.rpe) : ''}`;
 }
 
 export function objetivo(o: SerieRegistro['objetivo'], corporal: boolean): string {
   const base = `${textoReps(o)}${o.rpe ? ' ' + textoRpe(o.rpe) : ''}`;
-  return o.peso == null ? base : `${base} → ${carga(o.peso, corporal)}`;
+  return o.peso == null || (o.segundos && corporal && o.peso === 0) ? base : `${base} → ${carga(o.peso, corporal)}`;
 }
 
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];

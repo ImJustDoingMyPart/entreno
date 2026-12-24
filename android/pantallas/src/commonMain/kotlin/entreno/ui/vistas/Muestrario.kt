@@ -80,6 +80,7 @@ val laminas = listOf(
     Lamina("30-tecnica") { PTecnica() },
     Lamina("31-ejercicio-avanzado") { PEjercicioPro() },
     Lamina("32-nivel") { PNivel() },
+    Lamina("33-postura") { PPostura() },
 )
 
 @Composable

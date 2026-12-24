@@ -389,7 +389,7 @@
 
       {#if anteriorGrupo.length}
         <div class="chico tenue">
-          la vez anterior: {anteriorGrupo.map((s) => hecha(s.hecho!, ej.corporal)).join(' · ')}
+          la vez anterior: {anteriorGrupo.map((s) => hecha(s.hecho!, ej.corporal, !!s.objetivo.segundos)).join(' · ')}
         </div>
       {/if}
 
@@ -401,7 +401,7 @@
           etiqueta={ej.corporal ? 'lastre' : 'kg'}
           formato={(n) => (ej.corporal ? (n > 0 ? '+' : '') + kg(n) : kg(n))}
         />
-        <Paso bind:valor={reps} paso={1} min={0} etiqueta={serie.objetivo.tiempo ? 'reps totales' : 'reps'} />
+        <Paso bind:valor={reps} paso={serie.objetivo.segundos ? 5 : 1} min={0} etiqueta={serie.objetivo.segundos ? 'segundos' : serie.objetivo.tiempo ? 'reps totales' : 'reps'} />
         <Paso bind:valor={rpe} paso={0.5} min={5} max={10} inicio={7} etiqueta="RPE" opcional />
       </div>
 
@@ -455,7 +455,7 @@
               class:actual={k === actual}
               onclick={() => ((cursor = k), (descanso = null))}
             >
-              {s.hecho ? hecha(s.hecho, !!e?.corporal) : s.objetivo.peso != null ? carga(s.objetivo.peso, !!e?.corporal) : '·'}
+              {s.hecho ? hecha(s.hecho, !!e?.corporal, !!s.objetivo.segundos) : s.objetivo.peso != null ? carga(s.objetivo.peso, !!e?.corporal) : '·'}
             </button>
           {/each}
         </div>

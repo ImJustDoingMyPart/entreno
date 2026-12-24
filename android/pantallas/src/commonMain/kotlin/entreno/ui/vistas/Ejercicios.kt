@@ -9,10 +9,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import entreno.nucleo.Clase
 import entreno.nucleo.Ejercicio
 import entreno.nucleo.Nivel
 import entreno.nucleo.NivelPrograma
 import entreno.nucleo.OpcionesPrograma
+import entreno.nucleo.Posturas
 import entreno.nucleo.Variantes
 import entreno.nucleo.fmt
 import entreno.ui.Destino
@@ -39,20 +41,32 @@ private fun detalle(x: Ejercicio, todos: Map<String, Ejercicio>) = listOfNotNull
     x.padreId?.let { todos[it] }?.let { "cuelga de ${it.nombre}" },
     x.musculos.entries.joinToString(", ") { (m, f) -> if (f == 1.0) m else "$m ½" }.ifEmpty { null },
     x.e1rmRef?.let { "ref ${fmt(it)}" },
-    "corporal".takeIf { x.corporal },
+    "corporal".takeIf { x.corporal && x.clase == null },
     "archivado".takeIf { x.archivado == true },
 ).joinToString(" · ")
 
 /** La hoja para elegir un ejercicio, con búsqueda. */
 @Composable
-internal fun ElegirEjercicio(e: Estado, para: Destino.Slot?, alElegir: (String) -> Unit) {
+internal fun ElegirEjercicio(e: Estado, para: Destino.Slot?, yoga: Boolean = false, alElegir: (String) -> Unit) {
     val todos by e.ejercicios.collectAsState()
     var busca by remember { mutableStateOf("") }
-    Texto("Elegir ejercicio", Tipo.titulo)
+    var soloYoga by remember { mutableStateOf(yoga) }
+    Texto(if (soloYoga) "Elegir postura" else "Elegir ejercicio", Tipo.titulo)
     CampoTexto(busca, { busca = it })
-    for ((nivel, rotulo) in NIVELES) {
-        val l = todos.values.filter { it.nivel == nivel && it.archivado != true && it.nombre.contains(busca.trim(), ignoreCase = true) }.sortedBy { it.nombre }
+    if (!soloYoga) for ((nivel, rotulo) in NIVELES) {
+        val l = todos.values.filter { it.nivel == nivel && it.clase == null && it.archivado != true && it.nombre.contains(busca.trim(), ignoreCase = true) }.sortedBy { it.nombre }
         if (l.isNotEmpty()) Seccion(rotulo) { Grupo(l) { x -> Entrar(x.nombre) { alElegir(x.id) } } }
+    }
+    // Las posturas van detrás de una fila, salvo al buscar, y las del catálogo se guardan recién al elegirlas.
+    val posturas = Posturas.elegibles(todos).filter { it.nombre.contains(busca.trim(), ignoreCase = true) }
+    if (!soloYoga && busca.isBlank()) Seccion("Yoga") { Grupo(listOf(0)) { Entrar("Posturas", "${posturas.size}, para sostener en segundos") { soloYoga = true } } }
+    else for ((rotulo, l) in listOf("Yoga: trabajan músculo" to posturas.filter { it.musculos.isNotEmpty() }, "Yoga: equilibrio, estiramiento y descanso" to posturas.filter { it.musculos.isEmpty() })) if (l.isNotEmpty()) Seccion(rotulo) {
+        Grupo(l) { x ->
+            Entrar(x.nombre, detalle(x, todos).ifEmpty { null }) {
+                if (x.id !in todos) e.guardarEjercicio(x)
+                alElegir(x.id)
+            }
+        }
     }
     Boton("Ejercicio nuevo", { e.hoja = null; e.ir(Destino.EditarEjercicio(null, para)) }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
 }
@@ -62,9 +76,11 @@ fun PantallaEjercicios(e: Estado) {
     val todos by e.ejercicios.collectAsState()
     Cabecera("Ejercicios", "los que se pueden poner en un día", { e.volver() })
     for ((nivel, rotulo) in NIVELES) {
-        val l = todos.values.filter { it.nivel == nivel }.sortedWith(compareBy({ it.archivado == true }, { it.nombre }))
+        val l = todos.values.filter { it.nivel == nivel && it.clase == null }.sortedWith(compareBy({ it.archivado == true }, { it.nombre }))
         if (l.isNotEmpty()) Seccion(rotulo) { Grupo(l) { x -> Entrar(x.nombre, detalle(x, todos).ifEmpty { null }) { e.ir(Destino.EditarEjercicio(x.id)) } } }
     }
+    val yoga = todos.values.filter { it.clase == Clase.YOGA }.sortedWith(compareBy({ it.archivado == true }, { it.nombre }))
+    if (yoga.isNotEmpty()) Seccion("Yoga") { Grupo(yoga) { x -> Entrar(x.nombre, detalle(x, todos).ifEmpty { null }) { e.ir(Destino.EditarEjercicio(x.id)) } } }
     Boton("Ejercicio nuevo", { e.ir(Destino.EditarEjercicio(null)) }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
 }
 
@@ -90,7 +106,7 @@ fun EditorEjercicio(e: Estado, d: Destino.EditarEjercicio) {
     var ref by remember(d.id) { mutableStateOf(base.e1rmRef?.let(::fmt) ?: "") }
     var desde by remember(d.id) { mutableStateOf(base.calentarDesde?.let(::fmt) ?: "") }
 
-    Cabecera(x.nombre.ifBlank { "Ejercicio nuevo" }, NIVELES.first { it.first == x.nivel }.second.lowercase().removeSuffix("s"), { e.volver() })
+    Cabecera(x.nombre.ifBlank { "Ejercicio nuevo" }, if (x.clase == Clase.YOGA) "postura de yoga" else NIVELES.first { it.first == x.nivel }.second.lowercase().removeSuffix("s"), { e.volver() })
     Rotulado("nombre") { CampoTexto(x.nombre, { x = x.copy(nombre = it) }) }
     Rotulado("nivel") { Segmentado(listOf("básico", "secundario", "accesorio"), x.nivel.ordinal, { n -> n?.let { x = x.copy(nivel = Nivel.entries[it]) } }) }
     Grupo(
@@ -112,11 +128,14 @@ fun EditorEjercicio(e: Estado, d: Destino.EditarEjercicio) {
         ),
     ) { (t, det, a) -> Entrar(t, det, a) }
     Rotulado("músculos (1 directo, 0,5 indirecto)") { CampoTexto(musculos, { musculos = it }) }
-    Fila {
+    Rotulado("cómo se hace") { CampoTexto(x.indicaciones ?: "", { x = x.copy(indicaciones = it) }, largo = true) }
+    // Una postura se cuenta en segundos: no tiene e1RM ni calentamiento.
+    if (x.clase == null) Fila {
         CampoNumero(if (x.corporal) "e1RM de ref. (con el cuerpo)" else "e1RM de referencia", ref, { ref = it }, 2.5, Modifier.weight(1f))
         if (!x.corporal && x.nivel != Nivel.ACCESORIO) CampoNumero("calentar desde", desde, { desde = it }, 2.5, Modifier.weight(1f))
     }
     Interruptor("Con peso corporal (se registra el lastre)", x.corporal, { x = x.copy(corporal = it) })
+    Interruptor("Es una postura de yoga", x.clase == Clase.YOGA, { x = if (it) x.copy(clase = Clase.YOGA, corporal = true) else x.copy(clase = null) })
     Acciones {
         if (original != null) Boton(if (x.archivado == true) "Desarchivar" else "Archivar", {
             e.guardarEjercicio(original.copy(archivado = original.archivado != true))
@@ -124,7 +143,7 @@ fun EditorEjercicio(e: Estado, d: Destino.EditarEjercicio) {
         }, Variante.PLANO) else Texto("")
         Boton("Guardar", {
             val listo = x.copy(
-                nombre = x.nombre.trim(), musculos = leerMusculos(musculos),
+                nombre = x.nombre.trim(), musculos = leerMusculos(musculos), indicaciones = x.indicaciones?.trim()?.ifEmpty { null },
                 e1rmRef = numero(ref)?.takeIf { it > 0 }, calentarDesde = numero(desde)?.takeIf { it > 0 },
             )
             e.guardarEjercicio(listo)
@@ -147,6 +166,7 @@ fun PantallaNotacion(e: Estado) {
             listOf("-10% 2x8", "10 % menos que el top"),
             listOf("3x8 @100kg", "kilos fijos"),
             listOf("3x5+", "al menos 5"),
+            listOf("4x40s@8", "sostener 40 segundos"),
             listOf("7min amrap", "las que salgan en 7 min"),
             listOf("15@9 +myo 4x5", "activación y 4 miniseries"),
             listOf("8@9 +drop 2x20%", "dos bajadas del 20 %"),
@@ -176,7 +196,7 @@ fun PantallaOpciones(e: Estado) {
     Seccion("Series") {
         Column {
             Interruptor("Rangos (de 5 a 8)", o.rangos, { poner(o.copy(rangos = it)) })
-            Interruptor("Al fallo, mínimo o por tiempo", o.fallo, { poner(o.copy(fallo = it)) })
+            Interruptor("Al fallo, mínimo, por tiempo o en segundos", o.fallo, { poner(o.copy(fallo = it)) })
             Interruptor("Elegir el peso en kilos", o.kilos, { poner(o.copy(kilos = it)) })
             Interruptor("Peso por porcentajes", o.porcentajes, { poner(o.copy(porcentajes = it)) })
             Interruptor("Técnicas (dropset y otras)", o.tecnicas, { poner(o.copy(tecnicas = it)) })

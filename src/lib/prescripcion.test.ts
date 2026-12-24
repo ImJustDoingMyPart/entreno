@@ -112,3 +112,22 @@ describe('carga relativa después de las repeticiones', () => {
     expect(grupos('8-12')[0].reps).toEqual(R(8, 12));
   });
 });
+
+describe('segundos sostenidos', () => {
+  const uno = (l: string) => {
+    const r = interpretar(l);
+    if (!r.ok) throw new Error(r.error);
+    return r.valor.grupos[0];
+  };
+  it('la "s" pegada a las reps las vuelve segundos', () => {
+    expect(uno('4x40s@8')).toMatchObject({ series: 4, reps: { min: 40, max: 40 }, segundos: true, rpe: { min: 8, max: 8 } });
+    expect(uno('3x20-40 seg')).toMatchObject({ reps: { min: 20, max: 40 }, segundos: true });
+    expect(uno('30s+')).toMatchObject({ series: 1, alMenos: true, segundos: true });
+    expect(textoReps(uno('3x20-40s'))).toBe('20–40 s');
+  });
+  it('no confunde la "s" de otra palabra ni acepta lo que no tiene sentido', () => {
+    expect(uno('3x5 sin cinto').segundos).toBeUndefined();
+    expect(uno('3x5').segundos).toBeUndefined();
+    for (const l of ['3x5@8s', '3x30s +myo 2x5', '3x30s@70%', '3x30segundo']) expect(interpretar(l).ok, l).toBe(false);
+  });
+});

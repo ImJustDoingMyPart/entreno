@@ -177,7 +177,7 @@
     {#each historial as { sesion, item } (sesion.id)}
       <div class="tarjeta chico">
         <div class="fila"><span class="crece">{fecha(sesion.inicio)} · {sesion.nombre}</span><span class="mini tenue">{item.prescripcion}</span></div>
-        <div class="tenue">{item.series.filter((s) => s.hecho).map((s) => hecha(s.hecho!, ej.corporal)).join(' · ')}</div>
+        <div class="tenue">{item.series.filter((s) => s.hecho).map((s) => hecha(s.hecho!, ej.corporal, !!s.objetivo.segundos)).join(' · ')}</div>
       </div>
     {/each}
   </section>

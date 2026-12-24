@@ -100,6 +100,29 @@ object Sugerencias {
         return Sugerencia(peso, marca + 1, "superar las $marca de la vez anterior")
     }
 
+    /** Cuánto sube una posición sostenida de una sesión a la otra, en segundos. */
+    private const val PASO_SEGUNDOS = 5
+
+    /** Isométrica: se progresa en segundos hasta el tope y ahí, en la variante; la tabla de RPE no la cubre. */
+    private fun sugerirSosten(c: Caso, min: Int, maxR: Int, rpeMax: Double?): Sugerencia {
+        val d = c.d
+        val deHoy = hechas(c.hoy, c.grupo).lastOrNull()?.hecho
+        val ant = vezDelSlot(c)
+        val peso = d.ej.cargaFija ?: deHoy?.peso ?: ant?.previas?.lastOrNull()?.hecho?.peso ?: (if (d.ej.corporal) 0.0 else null)
+        if (deHoy != null) {
+            if (rpeMax != null && deHoy.rpe != null && deHoy.rpe > rpeMax)
+                return Sugerencia(peso, max(1, deHoy.reps - PASO_SEGUNDOS), "la serie anterior pasó de RPE ${jsNum(rpeMax)}")
+            return Sugerencia(peso, deHoy.reps, "lo mismo que la serie anterior")
+        }
+        if (ant == null) return Sugerencia(peso, min, if (rpeMax == null) "primera vez" else "primera vez: buscá una variante que dé esto")
+        val peor = ant.previas.minOf { it.hecho!!.reps }
+        val rpePeor = ant.previas.mapNotNull { it.hecho!!.rpe }.maxOrNull()
+        if (rpeMax != null && rpePeor != null && rpePeor > rpeMax) return Sugerencia(peso, min(maxR, peor), "los mismos segundos, buscando menos RPE")
+        if (ant.previas.size < ant.delGrupo.size) return Sugerencia(peso, min(maxR, peor), "los mismos segundos: la vez anterior no se completó")
+        if (peor >= maxR) return Sugerencia(peso, maxR, if (rpeMax == null) "lo mismo que la vez anterior" else "tope alcanzado: probá una variante más difícil")
+        return Sugerencia(peso, min(maxR, peor + PASO_SEGUNDOS), "unos segundos más que la vez anterior")
+    }
+
     /** Con una sola carga posible, lo único que progresa son las repeticiones. */
     private fun sugerirFija(c: Caso, peso: Double, min: Int, maxR: Int, rpeMax: Double?): Sugerencia {
         val d = c.d
@@ -144,6 +167,7 @@ object Sugerencias {
         val min = rango.min.toInt()
         val maxR = rango.max.toInt()
         val rpeMax = g.rpe?.max
+        if (g.segundos == true) return sugerirSosten(c, min, maxR, rpeMax)
         if (ej.cargaFija != null) return sugerirFija(c, ej.cargaFija, min, maxR, rpeMax)
 
         // Dentro de la sesión: lo que acaba de salir manda.

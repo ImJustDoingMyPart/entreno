@@ -21,7 +21,7 @@ object Resaltar {
         TipoTramo.INTENSIDAD to Regex("""@(?:\s*$D(?:\s*-\s*$D)?(?:\s*(?:%(?:\s*ref)?|kg))?)?""", I),
         TipoTramo.INTENSIDAD to Regex("""(?:[+-]\s*)?$D\s*(?:%(?:\s*ref)?|kg)""", I),
         TipoTramo.SERIES to Regex("""\d+(?=\s*x)""", I),
-        TipoTramo.REPS to Regex("""\d+\s*min\s*amrap|amrap|\d+(?:\s*-\s*\d+(?!\d|\s*(?:%|kg)))?\+?""", I),
+        TipoTramo.REPS to Regex("""\d+\s*min\s*amrap|amrap|\d+(?:\s*-\s*\d+(?!\d|\s*(?:%|kg)))?(?:\s*s(?:eg)?(?![a-záéíóúñ]))?\+?""", I),
     )
 
     fun resaltar(linea: String): List<Tramo> {

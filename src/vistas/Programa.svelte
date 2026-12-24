@@ -349,6 +349,7 @@
         <tr><td><code>3x8 @100kg</code></td><td>kilos fijos (en un corporal, el lastre)</td></tr>
         <tr><td><code>1xAMRAP@9</code>, <code>3x5+</code></td><td>todas las que salgan; al menos 5</td></tr>
         <tr><td><code>7min amrap</code></td><td>todas las que salgan en 7 minutos; se registra el total</td></tr>
+        <tr><td><code>4x40s@8</code>, <code>3x20-40s</code></td><td>sostener la posición esos segundos (plancha, posturas de yoga)</td></tr>
         <tr><td><code>15@9 +myo 4x5</code></td><td>activación y 4 miniseries de 5</td></tr>
         <tr><td><code>8@9 +drop 2x20%</code></td><td>dos bajadas del 20 % (en un corporal, del lastre)</td></tr>
         <tr><td><code>3x6@80% +cluster 20s</code></td><td>pausa intraserie de 20 s</td></tr>

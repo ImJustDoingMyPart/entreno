@@ -209,6 +209,48 @@
    "r": "PC × 30"
   }
  ],
+ "hechaSegundos": [
+  {
+   "h": {
+    "peso": 0,
+    "reps": 40,
+    "rpe": 8,
+    "ts": 0
+   },
+   "corporal": true,
+   "r": "40 s @8"
+  },
+  {
+   "h": {
+    "peso": 10,
+    "reps": 30,
+    "rpe": null,
+    "ts": 0
+   },
+   "corporal": true,
+   "r": "PC +10 × 30 s"
+  },
+  {
+   "h": {
+    "peso": 20,
+    "reps": 30,
+    "rpe": 7.5,
+    "ts": 0
+   },
+   "corporal": false,
+   "r": "20 kg × 30 s @7,5"
+  },
+  {
+   "h": {
+    "peso": null,
+    "reps": 30,
+    "rpe": 7,
+    "ts": 0
+   },
+   "corporal": false,
+   "r": "30 s @7"
+  }
+ ],
  "objetivo": [
   {
    "o": {
@@ -262,6 +304,37 @@
    },
    "corporal": true,
    "r": "AMRAP → PC +15"
+  },
+  {
+   "o": {
+    "reps": {
+     "min": 40,
+     "max": 40
+    },
+    "alMenos": false,
+    "segundos": true,
+    "rpe": {
+     "min": 8,
+     "max": 8
+    },
+    "peso": 0
+   },
+   "corporal": true,
+   "r": "40 s @8"
+  },
+  {
+   "o": {
+    "reps": {
+     "min": 20,
+     "max": 40
+    },
+    "alMenos": true,
+    "segundos": true,
+    "rpe": null,
+    "peso": 10
+   },
+   "corporal": true,
+   "r": "20–40 s+ → PC +10"
   },
   {
    "o": {

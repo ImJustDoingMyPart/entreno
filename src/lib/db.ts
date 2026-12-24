@@ -26,6 +26,10 @@ export type Ejercicio = {
   /** Primera carga del calentamiento; sin valor, la barra vacía (peso muerto: la altura de los discos grandes). */
   calentarDesde?: number | null;
   archivado?: boolean;
+  /** Las posturas de yoga van aparte en las listas. */
+  clase?: 'yoga' | null;
+  /** Cómo se hace, para leer antes de la serie. */
+  indicaciones?: string | null;
   /** Solo en un básico: la combinación de la familia que da el registro general. Ausente, él mismo. */
   referenciaId?: string | null;
 };
@@ -74,6 +78,8 @@ export type SerieRegistro = {
     alMenos: boolean;
     /** AMRAP con tiempo, en segundos. */
     tiempo?: number;
+    /** Isométrica: `reps`, acá y en `hecho`, son segundos sosteniendo la posición. */
+    segundos?: true;
     rpe: { min: number; max: number } | null;
     peso: number | null;
   };

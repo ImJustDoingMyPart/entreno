@@ -197,7 +197,7 @@ private fun FilasSeries(s: Sesion, t: Sesiones.Tanda, ejercicios: Map<String, Ej
             val h = x.hecho
             Texto(
                 when {
-                    h != null -> Formato.hecha(h, ej?.corporal ?: false)
+                    h != null -> Formato.hecha(h, ej?.corporal ?: false, x.sostenida)
                     x.saltada == true -> "saltada"
                     else -> Formato.objetivo(x.objetivo, ej?.corporal ?: false)
                 },
@@ -356,6 +356,7 @@ private fun Tramo(
         // Una bajada no pide nada: el título ya dice que es al fallo.
         if (serie.tipo != TipoSerie.DROP) Texto(Formato.objetivo(serie.objetivo, ej.corporal), if (rotulo != null) Tipo.cuerpo else Tipo.chico, tenue = rotulo == null)
         motivo?.let { Texto(it, Tipo.chico, tenue = true) }
+        suya.indicaciones?.let { Texto(it, Tipo.chico) }
 
         // Calentamiento antes del top de un ejercicio con barra, si todavía no se hizo ninguna serie.
         val cal = Calentamiento.antes(ej, item, p.serie, ajustes, suya)
@@ -373,9 +374,14 @@ private fun Tramo(
             }
         }
 
+        if (serie.sostenida && serie.hecho == null) CuentaSosten(
+            e, s.id to p, campos.reps.toIntOrNull() ?: serie.objetivo.reps?.min?.toInt() ?: 0, sigue = serie.objetivo.alMenos,
+        ) { campos.reps = it.toString() }
+
         Fila {
-            CampoNumero(if (ej.corporal) "lastre" else "kg", campos.peso, alPeso, ajustes.incremento, Modifier.weight(1f))
-            CampoNumero("reps", campos.reps, { campos.reps = it }, 1.0, Modifier.weight(1f))
+            // En una postura el lastre no se usa: queda en cero.
+            if (suya.clase == null) CampoNumero(if (ej.corporal) "lastre" else "kg", campos.peso, alPeso, ajustes.incremento, Modifier.weight(1f))
+            CampoNumero(if (serie.sostenida) "segundos" else "reps", campos.reps, { campos.reps = it }, if (serie.sostenida) 5.0 else 1.0, Modifier.weight(1f))
         }
         if (conRpe) {
             // El RPE, lo que se toca en todas las series, de un toque: siete medios puntos.

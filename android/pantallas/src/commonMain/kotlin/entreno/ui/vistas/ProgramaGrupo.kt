@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import entreno.nucleo.Carga
+import entreno.nucleo.Clase
 import entreno.nucleo.Escritura
 import entreno.nucleo.Extra
 import entreno.nucleo.Grupo
@@ -58,6 +59,7 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int) {
     val s = p?.plantillas?.find { it.id == d.dia }?.slots?.find { it.id == d.slot } ?: return
     val (pres, g) = grupoDe(s.prescripcion, i) ?: return
     val ej = ejercicios[s.ejercicioId]
+    val sostenida = g.segundos == true
     var parte by remember { mutableStateOf(Parte.GRUPO) }
 
     fun guardar(x: Grupo) = e.cambiarPrograma { pr ->
@@ -69,7 +71,7 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int) {
             Column {
                 Texto(ej?.nombre ?: "?", Tipo.chico, tenue = true)
                 Texto(Escritura.cuantas(g), Tipo.titulo)
-                Texto(Escritura.peso(g.carga)?.replaceFirstChar(Char::uppercase) ?: "La app calcula el peso.", Tipo.chico, tenue = true)
+                Texto(Escritura.peso(g.carga)?.replaceFirstChar(Char::uppercase) ?: if (sostenida) "Sosteniendo la posición." else "La app calcula el peso.", Tipo.chico, tenue = true)
             }
             if (g.tiempo == null) Numero("series", g.series.toDouble(), 1.0) { v ->
                 v?.toInt()?.takeIf { it >= 1 }?.let { guardar(g.copy(series = it)) }
@@ -77,10 +79,12 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int) {
             val t = g.tiempo
             if (t != null) Numero("minutos", t / 60.0, 1.0) { v -> v?.toInt()?.takeIf { it >= 1 }?.let { guardar(g.copy(tiempo = it * 60)) } }
             g.reps?.let { r ->
+                val que = if (sostenida) "segundos" else "repeticiones"
+                val salto = if (sostenida) 5.0 else 1.0
                 if (o.rangos || r.min != r.max) Fila {
-                    Numero("repeticiones, desde", r.min, 1.0, Modifier.weight(1f)) { v -> v?.takeIf { it >= 1 }?.let { guardar(g.copy(reps = Rango(it, maxOf(it, r.max)))) } }
-                    Numero("hasta", r.max, 1.0, Modifier.weight(1f)) { v -> v?.takeIf { it >= r.min }?.let { guardar(g.copy(reps = Rango(r.min, it))) } }
-                } else Numero("repeticiones", r.min, 1.0) { v -> v?.takeIf { it >= 1 }?.let { guardar(g.copy(reps = Rango(it))) } }
+                    Numero("$que, desde", r.min, salto, Modifier.weight(1f)) { v -> v?.takeIf { it >= 1 }?.let { guardar(g.copy(reps = Rango(it, maxOf(it, r.max)))) } }
+                    Numero("hasta", r.max, salto, Modifier.weight(1f)) { v -> v?.takeIf { it >= r.min }?.let { guardar(g.copy(reps = Rango(r.min, it))) } }
+                } else Numero(que, r.min, salto) { v -> v?.takeIf { it >= 1 }?.let { guardar(g.copy(reps = Rango(it))) } }
             }
             val r = g.rpe
             Column(verticalArrangement = Arrangement.spacedBy(Esp.x1)) {
@@ -94,12 +98,13 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int) {
                 }
                 val quedan = r?.takeIf { it.min == it.max }?.let { 10 - it.min }
                 if (r == null) Texto("Sin esfuerzo pedido.", Tipo.chico, tenue = true)
+                else if (sostenida) Texto("10 quiere decir que no la podías sostener ni un segundo más.", Tipo.chico, tenue = true)
                 else if (quedan != null) Texto("${fmt(r.min)} quiere decir que al terminar te quedaban ${fmt(quedan)} repeticiones.", Tipo.chico, tenue = true)
             }
             val filas = buildList {
-                if (o.fallo || g.reps == null || g.alMenos || g.tiempo != null) add(Triple("Cómo se cuentan", cuenta(g), Parte.CUENTA))
-                if (o.kilos || o.porcentajes || g.carga != null) add(Triple("Peso", Escritura.peso(g.carga) ?: "Lo calcula la app", Parte.PESO))
-                if (o.tecnicas || g.extra != null) add(Triple("Técnica", tecnica(g.extra), Parte.TECNICA))
+                if (o.fallo || sostenida || ej?.clase == Clase.YOGA || g.reps == null || g.alMenos || g.tiempo != null) add(Triple("Cómo se cuentan", cuenta(g), Parte.CUENTA))
+                if (o.kilos || o.porcentajes || g.carga != null) add(Triple("Peso", Escritura.peso(g.carga) ?: if (sostenida) "Sin peso pedido" else "Lo calcula la app", Parte.PESO))
+                if ((o.tecnicas && !sostenida) || g.extra != null) add(Triple("Técnica", tecnica(g.extra), Parte.TECNICA))
                 if (o.variantes || g.variantes != null || g.sin != null) add(Triple("Variantes de estas series", Escritura.variantes(g) ?: "las del ejercicio", Parte.VARIANTES))
             }
             if (filas.isNotEmpty()) Lista(filas) { (t2, det, a) -> Entrar(t2, det) { parte = a } }
@@ -113,13 +118,17 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int) {
         }
         Parte.CUENTA -> {
             Texto("Cómo se cuentan", Tipo.titulo)
-            val reps = g.reps ?: Rango(8.0)
+            val reps = g.reps?.takeIf { !sostenida } ?: Rango(8.0)
             Lista(
                 listOf(
-                    Eleccion("Por repeticiones", "Un número o un rango", g.reps != null && !g.alMenos) { guardar(g.copy(reps = reps, alMenos = false, tiempo = null)) },
-                    Eleccion("Al menos", "Ese número o las que salgan de más", g.alMenos) { guardar(g.copy(reps = reps, alMenos = true, tiempo = null)) },
-                    Eleccion("Al fallo", "Todas las que salgan", g.reps == null && g.tiempo == null) { guardar(g.copy(reps = null, alMenos = false, tiempo = null)) },
-                    Eleccion("Por tiempo", "Las que salgan en unos minutos", g.tiempo != null) { guardar(g.copy(series = 1, reps = null, alMenos = false, tiempo = g.tiempo ?: (7 * 60))) },
+                    Eleccion("Por repeticiones", "Un número o un rango", g.reps != null && !g.alMenos && !sostenida) { guardar(g.copy(reps = reps, alMenos = false, tiempo = null, segundos = null)) },
+                    Eleccion("Al menos", "Ese número o las que salgan de más", g.alMenos && !sostenida) { guardar(g.copy(reps = reps, alMenos = true, tiempo = null, segundos = null)) },
+                    Eleccion("Al fallo", "Todas las que salgan", g.reps == null && g.tiempo == null) { guardar(g.copy(reps = null, alMenos = false, tiempo = null, segundos = null)) },
+                    // Sin técnica ni porcentajes, que no existen para una posición sostenida.
+                    Eleccion("En segundos", "Se sostiene la posición, sin repeticiones", sostenida) {
+                        if (!sostenida) guardar(g.copy(reps = Rango(30.0), alMenos = false, tiempo = null, segundos = true, extra = null, carga = g.carga.takeIf { it is Carga.Kg }))
+                    },
+                    Eleccion("Por tiempo", "Las que salgan en unos minutos", g.tiempo != null) { guardar(g.copy(series = 1, reps = null, alMenos = false, tiempo = g.tiempo ?: (7 * 60), segundos = null)) },
                 ),
             ) { Opcion(it) }
             Volver { parte = Parte.GRUPO }
@@ -131,10 +140,10 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int) {
             val ref = c is Carga.Pct && c.base == Carga.Base.REF
             Lista(
                 buildList {
-                    add(Eleccion("Lo calcula la app", "Según tu historial y el esfuerzo pedido", c == null) { guardar(g.copy(carga = null)) })
+                    add(Eleccion(if (sostenida) "Sin peso pedido" else "Lo calcula la app", if (sostenida) "Con el cuerpo, o lo que uses ese día" else "Según tu historial y el esfuerzo pedido", c == null) { guardar(g.copy(carga = null)) })
                     if (o.kilos || c is Carga.Kg) add(Eleccion("Kilos fijos", "Siempre el peso que pongas", c is Carga.Kg) { guardar(g.copy(carga = Carga.Kg(c?.takeIf { it is Carga.Kg }?.valor ?: 20.0))) })
-                    if (o.porcentajes || dia) add(Eleccion("% de tu máximo de hoy", "Sale de la primera serie pesada del día", dia) { guardar(g.copy(carga = Carga.Pct(70.0, Carga.Base.DIA))) })
-                    if (o.porcentajes || ref) add(Eleccion("% de tu máximo de referencia", "El que anotaste en el ejercicio", ref) { guardar(g.copy(carga = Carga.Pct(70.0, Carga.Base.REF))) })
+                    if ((o.porcentajes && !sostenida) || dia) add(Eleccion("% de tu máximo de hoy", "Sale de la primera serie pesada del día", dia) { guardar(g.copy(carga = Carga.Pct(70.0, Carga.Base.DIA))) })
+                    if ((o.porcentajes && !sostenida) || ref) add(Eleccion("% de tu máximo de referencia", "El que anotaste en el ejercicio", ref) { guardar(g.copy(carga = Carga.Pct(70.0, Carga.Base.REF))) })
                     if (i > 0 && (o.porcentajes || c is Carga.Rel)) add(Eleccion("Respecto de la serie principal", "Por ejemplo, 10 % menos que la de hoy", c is Carga.Rel) { guardar(g.copy(carga = Carga.Rel(-10.0))) })
                 },
             ) { Opcion(it) }
@@ -184,6 +193,7 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int) {
 }
 
 private fun cuenta(g: Grupo) = when {
+    g.segundos == true -> if (g.alMenos) "En segundos, como mínimo" else "En segundos"
     g.tiempo != null -> "Por tiempo"
     g.reps == null -> "Al fallo"
     g.alMenos -> "Al menos"

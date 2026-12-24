@@ -4,6 +4,7 @@ import entreno.datos.Acciones
 import entreno.datos.AccionesCardio
 import entreno.datos.abrirBase
 import entreno.nucleo.NivelPrograma
+import entreno.nucleo.Posturas
 import entreno.nucleo.Respaldo
 import entreno.ui.piezas.CuerpoHoja
 import entreno.ui.vistas.EditorEjercicio
@@ -13,6 +14,7 @@ import entreno.ui.vistas.MenuPrograma
 import entreno.ui.vistas.VariantesEjercicio
 import entreno.ui.vistas.EditorSlot
 import entreno.ui.vistas.PantallaEjercicios
+import entreno.ui.vistas.Play
 import entreno.ui.vistas.PantallaNotacion
 import entreno.ui.vistas.PantallaOpciones
 import entreno.ui.vistas.Programa
@@ -54,8 +56,24 @@ class PantallasProgramaTest {
         val slot = Destino.Slot(dia.id, dia.slots.first().id)
         dibujar("27-hoja-grupo") { CuerpoHoja { HojaGrupo(e, slot, 0) } }
         dibujar("28-hoja-elegir") { CuerpoHoja { ElegirEjercicio(e, slot) {} } }
+        dibujar("28-hoja-elegir-postura", tope = 6000) { CuerpoHoja { ElegirEjercicio(e, slot, yoga = true) {} } }
         dibujar("29-hoja-variantes") { CuerpoHoja { VariantesEjercicio(e, slot) } }
         dibujar("30-hoja-menu") { CuerpoHoja { MenuPrograma(e) } }
+
+        // Una postura de yoga en el programa, en el play y con historial en Progreso.
+        val silla = Posturas.CATALOGO.first()
+        d.guardarEjercicios(listOf(silla))
+        val conYoga = p.copy(plantillas = p.plantillas.mapIndexed { i, t -> if (i == 0) t.copy(slots = listOf(entreno.nucleo.Slot("yoga", silla.id, "4x20-40s@8", false))) else t })
+        d.guardar(conYoga)
+        e.guardarPrograma(conYoga)
+        e.ejercicios.first { silla.id in it }
+        val lugar = Destino.Slot(dia.id, "yoga")
+        dibujar("31-postura-del-dia") { EditorSlot(e, lugar) }
+        dibujar("32-hoja-grupo-segundos") { CuerpoHoja { HojaGrupo(e, lugar, 0) } }
+        dibujar("33-editar-postura") { EditorEjercicio(e, Destino.EditarEjercicio(silla.id)) }
+        e.acciones.empezar(conYoga.plantillas.first(), true)
+        e.abierta.first { it != null }
+        dibujar("34-play-postura") { Play(e) }
 
         d.cerrar(); f.delete(); Unit
     }

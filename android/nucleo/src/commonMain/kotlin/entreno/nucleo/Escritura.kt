@@ -20,7 +20,7 @@ object Escritura {
         partes += when {
             t != null && t > 0 -> "${t / 60}min amrap"
             r == null -> "${g.series}xamrap"
-            else -> "${g.series}x" + rango(r, "-") + (if (g.alMenos) "+" else "")
+            else -> "${g.series}x" + rango(r, "-") + (if (g.segundos == true) "s" else "") + (if (g.alMenos) "+" else "")
         }
         g.rpe?.let { partes[0] = partes[0] + "@" + rango(it, "-") }
         when (val c = g.carga) {
@@ -50,7 +50,7 @@ object Escritura {
         return when {
             t != null && t > 0 -> "las que salgan en ${t / 60} min"
             r == null -> "al fallo"
-            else -> "de " + rango(r, " a ") + (if (g.alMenos) " o más" else "")
+            else -> "de " + rango(r, " a ") + (if (g.segundos == true) " segundos" else "") + (if (g.alMenos) " o más" else "")
         }
     }
 

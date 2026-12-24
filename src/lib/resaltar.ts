@@ -16,7 +16,7 @@ const REGLAS: [TipoTramo, RegExp][] = [
   ['intensidad', new RegExp(String.raw`@(?:\s*${D}(?:\s*-\s*${D})?(?:\s*(?:%(?:\s*ref)?|kg))?)?`, 'iy')],
   ['intensidad', new RegExp(String.raw`(?:[+-]\s*)?${D}\s*(?:%(?:\s*ref)?|kg)`, 'iy')],
   ['series', /\d+(?=\s*x)/iy],
-  ['reps', /\d+\s*min\s*amrap|amrap|\d+(?:\s*-\s*\d+(?!\d|\s*(?:%|kg)))?\+?/iy],
+  ['reps', /\d+\s*min\s*amrap|amrap|\d+(?:\s*-\s*\d+(?!\d|\s*(?:%|kg)))?(?:\s*s(?:eg)?(?![a-záéíóúñ]))?\+?/iy],
 ];
 
 export function resaltar(linea: string): Tramo[] {

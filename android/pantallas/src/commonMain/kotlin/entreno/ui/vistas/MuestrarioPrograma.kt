@@ -169,7 +169,7 @@ fun PNivel() {
     Seccion("Series") {
         Column {
             Interruptor("Rangos (de 5 a 8)", true, {})
-            Interruptor("Al fallo, mínimo o por tiempo", false, {})
+            Interruptor("Al fallo, mínimo, por tiempo o en segundos", false, {})
             Interruptor("Elegir el peso en kilos", true, {})
             Interruptor("Peso por porcentajes", false, {})
             Interruptor("Técnicas (dropset y otras)", true, {})
@@ -305,4 +305,27 @@ fun PNotacion() {
         ),
         listOf(1f, 1.4f),
     )
+}
+
+/** Una serie sostenida en el play: lista para arrancar, acomodándose y corriendo. */
+@Composable
+fun PPostura() {
+    val silla = entreno.nucleo.Posturas.CATALOGO.first()
+    Caja(destacada = true) {
+        Texto("serie 2/4 · 4x20-40s@8", Tipo.rotulo, tenue = true)
+        Texto(silla.nombre, Tipo.titulo)
+        Texto("20–40 s @8")
+        Texto("unos segundos más que la vez anterior", Tipo.chico, tenue = true)
+        Texto(silla.indicaciones!!, Tipo.chico)
+        RelojSosten(null, 35) {}
+        CampoNumero("segundos", "35", {}, 5.0)
+        Texto("RPE", Tipo.rotulo, tenue = true)
+        Segmentado(listOf("7", "7,5", "8", "8,5", "9", "9,5", "10"), 2, {})
+        Acciones {
+            Boton("Hecho", {}, Variante.PRIMARIO, icono = Iconos.Hecho)
+            Boton("Saltar", {}, Variante.PLANO, icono = Iconos.Saltar)
+        }
+    }
+    Caja { RelojSosten(entreno.nucleo.Sosten.cuenta(2_000, 35, false), 35) {} }
+    Caja { RelojSosten(entreno.nucleo.Sosten.cuenta(17_000, 35, false), 35) {} }
 }

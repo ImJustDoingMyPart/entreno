@@ -47,7 +47,7 @@ export function exportarTexto(sesiones: Sesion[], ejercicios: Map<string, Ejerci
         lineas.push(`  ${ej?.nombre ?? '?'} [${it.prescripcion}]`);
         for (const x of it.series) {
           const aparte = [x.tipo, x.ejercicioId ? (ejercicios.get(x.ejercicioId)?.nombre ?? '?') : null].filter(Boolean).join(' · ');
-          lineas.push(`    ${x.hecho ? hecha(x.hecho, !!ej?.corporal) : x.saltada ? '(saltada)' : '(sin registrar)'}${aparte ? '  ; ' + aparte : ''}`);
+          lineas.push(`    ${x.hecho ? hecha(x.hecho, !!ej?.corporal, !!x.objetivo.segundos) : x.saltada ? '(saltada)' : '(sin registrar)'}${aparte ? '  ; ' + aparte : ''}`);
         }
       }
       if (s.nota) lineas.push(`  ; ${s.nota}`);

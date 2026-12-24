@@ -61,6 +61,8 @@ data class Grupo(
     val alMenos: Boolean = false,
     /** AMRAP con tiempo, en segundos: se registra el total de repeticiones. */
     val tiempo: Int? = null,
+    /** Isométrica: `reps` son segundos sosteniendo la posición, no repeticiones. */
+    val segundos: Boolean? = null,
     val rpe: Rango? = null,
     val carga: Carga? = null,
     val extra: Extra? = null,
@@ -90,6 +92,9 @@ object Notacion {
     // El segundo número de un rango no puede ser una carga: en "3x5 -10%", el "-10%" es relativo al top.
     private const val NO_CARGA = """(?![\d]|[.,]\d|\s*(?:%|kg))"""
 
+    // La "s" de los segundos sostenidos; "5 sin cinto" no la tiene.
+    private const val SEG = """(?:\s*(s)(?:eg)?(?![a-záéíóúñ]))?"""
+
     private enum class Tipo { MYO, DROP, CLUSTER, SERIES, ARROBA, REL, PCT, KG, TIEMPO, AMRAP, NUMERO }
 
     // Las alternativas se prueban en este orden en cada posición.
@@ -97,14 +102,14 @@ object Notacion {
         Regex("""\+myo\s*(\d+)\s*x\s*(\d+)""", I) to Tipo.MYO,
         Regex("""\+drop\s*(\d+)\s*x\s*-?($D)\s*%""", I) to Tipo.DROP,
         Regex("""\+cluster\s*(\d+)\s*s?""", I) to Tipo.CLUSTER,
-        Regex("""(\d+)?\s*x\s*(?:(amrap)|(\d+)(?:\s*-\s*(\d+)$NO_CARGA)?(\+)?)""", I) to Tipo.SERIES,
+        Regex("""(\d+)?\s*x\s*(?:(amrap)|(\d+)(?:\s*-\s*(\d+)$NO_CARGA)?$SEG(\+)?)""", I) to Tipo.SERIES,
         Regex("""@""") to Tipo.ARROBA,
         Regex("""([+-])\s*($D)\s*%""") to Tipo.REL,
         Regex("""($D)\s*%\s*(ref)?""", I) to Tipo.PCT,
         Regex("""($D)\s*kg""", I) to Tipo.KG,
         Regex("""(\d+)\s*min\s*amrap""", I) to Tipo.TIEMPO,
         Regex("""amrap""", I) to Tipo.AMRAP,
-        Regex("""($D)(?:\s*-\s*($D)$NO_CARGA)?(\+)?""", I) to Tipo.NUMERO,
+        Regex("""($D)(?:\s*-\s*($D)$NO_CARGA)?$SEG(\+)?""", I) to Tipo.NUMERO,
     )
 
     private fun MatchResult.g(i: Int): String? = groups[i]?.value
@@ -171,7 +176,7 @@ object Notacion {
                     // Después de "@" solo vale un objetivo: carga o RPE.
                     val c = cargaDe(tipo, m)
                     if (c != null) g = g.copy(carga = c)
-                    else if (tipo == Tipo.NUMERO && m.g(3) == null) g = g.copy(rpe = rango(m.g(1)!!, m.g(2)))
+                    else if (tipo == Tipo.NUMERO && m.g(3) == null && m.g(4) == null) g = g.copy(rpe = rango(m.g(1)!!, m.g(2)))
                     else return Paso.Mal("después de \"@\" va un RPE o una carga, no \"$todo\"")
                     trasArroba = false
                 } else when (tipo) {
@@ -182,12 +187,12 @@ object Notacion {
                         tieneReps = true
                         m.g(1)?.let { g = g.copy(series = it.toInt()) }
                         g = if (m.g(2) != null) g.copy(reps = null)
-                        else g.copy(reps = rango(m.g(3)!!, m.g(4)), alMenos = m.g(5) != null)
+                        else g.copy(reps = rango(m.g(3)!!, m.g(4)), segundos = if (m.g(5) != null) true else null, alMenos = m.g(6) != null)
                     }
                     Tipo.NUMERO -> {
                         if (tieneReps) return Paso.Mal("no sé qué es \"$todo\" en \"$texto\"")
                         tieneReps = true
-                        g = g.copy(reps = rango(m.g(1)!!, m.g(2)), alMenos = m.g(3) != null)
+                        g = g.copy(reps = rango(m.g(1)!!, m.g(2)), segundos = if (m.g(3) != null) true else null, alMenos = m.g(4) != null)
                     }
                     Tipo.TIEMPO -> {
                         if (tieneReps) return Paso.Mal("repeticiones duplicadas en \"$texto\"")
@@ -217,6 +222,8 @@ object Notacion {
 
         if (trasArroba) return Paso.Mal("falta el objetivo después de \"@\" en \"$texto\"")
         if (!tieneReps) return Paso.Mal("faltan las repeticiones en \"$texto\"")
+        if (g.segundos == true && g.extra != null) return Paso.Mal("una serie en segundos no lleva técnica: \"$texto\"")
+        if (g.segundos == true && g.carga is Carga.Pct) return Paso.Mal("una serie en segundos no tiene e1RM: la carga va en kilos en \"$texto\"")
         if (g.series < 1) return Paso.Mal("cero series en \"$texto\"")
         val r = g.reps
         if (r != null && r.min > r.max) return Paso.Mal("rango de reps al revés en \"$texto\"")
@@ -255,9 +262,9 @@ object Notacion {
 
     fun fmtRango(r: Rango) = if (r.min == r.max) fmt(r.min) else "${fmt(r.min)}–${fmt(r.max)}"
 
-    fun textoReps(reps: Rango?, alMenos: Boolean, tiempo: Int?): String {
+    fun textoReps(reps: Rango?, alMenos: Boolean, tiempo: Int?, segundos: Boolean? = null): String {
         if (tiempo != null && tiempo != 0) return "AMRAP ${fmt(tiempo / 60.0)} min"
-        return if (reps != null) fmtRango(reps) + (if (alMenos) "+" else "") else "AMRAP"
+        return if (reps != null) fmtRango(reps) + (if (segundos == true) " s" else "") + (if (alMenos) "+" else "") else "AMRAP"
     }
 
     fun textoRpe(r: Rango?) = if (r != null) "@" + fmtRango(r) else ""
@@ -271,7 +278,7 @@ object Notacion {
 
     /** Descripción legible de un grupo, para la vista previa del editor. */
     fun describir(g: Grupo): String {
-        val partes = mutableListOf("${g.series} × ${textoReps(g.reps, g.alMenos, g.tiempo)}")
+        val partes = mutableListOf("${g.series} × ${textoReps(g.reps, g.alMenos, g.tiempo, g.segundos)}")
         if (g.rpe != null) partes += textoRpe(g.rpe)
         if (g.carga != null) partes += textoCarga(g.carga)
         when (val x = g.extra) {

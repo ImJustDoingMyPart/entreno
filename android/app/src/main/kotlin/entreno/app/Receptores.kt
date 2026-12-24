@@ -103,7 +103,7 @@ class DesdeNotificacion : BroadcastReceiver() {
         app.avisos.error = null
         val ejercicios = app.datos.todosLosEjercicios()
         app.avisos.anotada = pendientes.first() to anotaciones.joinToString(" → ") {
-            app.avisos.hecha(it.peso, it.reps, it.rpe, ejercicios[s.items[it.paso.item].ejercicioId]?.corporal ?: false)
+            app.avisos.hecha(it.peso, it.reps, it.rpe, ejercicios[s.items[it.paso.item].ejercicioId]?.corporal ?: false, Sesiones.serie(s, it.paso).sostenida)
         }
         app.avisos.retirarFin()
         app.registro.anotar("anotar", "bloqueada" to bloqueada, "rpe" to rpe, "guardada" to true)

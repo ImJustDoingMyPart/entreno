@@ -18,7 +18,7 @@ object TextoPlano {
                 lineas += "  ${ej?.nombre ?: "?"} [${it.prescripcion}]"
                 for (x in it.series) {
                     val h = x.hecho
-                    val hecho = if (h != null) Formato.hecha(h, ej?.corporal == true) else if (x.saltada == true) "(saltada)" else "(sin registrar)"
+                    val hecho = if (h != null) Formato.hecha(h, ej?.corporal == true, x.sostenida) else if (x.saltada == true) "(saltada)" else "(sin registrar)"
                     val tipo = when (x.tipo) {
                         TipoSerie.MYO -> "myo"
                         TipoSerie.DROP -> "drop"

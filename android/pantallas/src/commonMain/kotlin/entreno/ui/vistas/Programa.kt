@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.collectAsState
 import entreno.nucleo.Escritura
+import entreno.nucleo.Posturas
 import entreno.nucleo.Plantilla
 import entreno.nucleo.Programa
 import entreno.nucleo.Slot
@@ -89,7 +90,7 @@ fun Programa(e: Estado) {
         {
             e.hoja = {
                 ElegirEjercicio(e, para = null) { id ->
-                    val s = Slot(nuevoId(), id, "3x8@8", false)
+                    val s = Slot(nuevoId(), id, Posturas.inicial(id, ejercicios), false)
                     e.cambiarPrograma { it.conDia(dia.id) { d -> d.copy(slots = d.slots + s) } }
                     e.hoja = null
                     e.ir(Destino.Slot(dia.id, s.id))

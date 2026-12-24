@@ -176,7 +176,7 @@
           {#if ant}
             <div class="mini tenue">
               la vez anterior ({fecha(ant.sesion.inicio)}):
-              {ant.item.series.filter((s) => s.hecho && !s.tipo).map((s) => hecha(s.hecho!, ej.corporal)).join(' · ')}
+              {ant.item.series.filter((s) => s.hecho && !s.tipo).map((s) => hecha(s.hecho!, ej.corporal, !!s.objetivo.segundos)).join(' · ')}
             </div>
           {/if}
         </div>

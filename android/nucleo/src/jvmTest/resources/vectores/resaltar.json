@@ -387,5 +387,76 @@
     "texto": "20%"
    }
   ]
+ },
+ {
+  "linea": "4x40s@8",
+  "tramos": [
+   {
+    "tipo": "series",
+    "texto": "4"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "40s"
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "@8"
+   }
+  ]
+ },
+ {
+  "linea": "3x20-40 seg+ 10kg",
+  "tramos": [
+   {
+    "tipo": "series",
+    "texto": "3"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "20-40 seg+"
+   },
+   {
+    "tipo": "signo",
+    "texto": " "
+   },
+   {
+    "tipo": "intensidad",
+    "texto": "10kg"
+   }
+  ]
+ },
+ {
+  "linea": "3x5 sin cinto",
+  "tramos": [
+   {
+    "tipo": "series",
+    "texto": "3"
+   },
+   {
+    "tipo": "signo",
+    "texto": "x"
+   },
+   {
+    "tipo": "reps",
+    "texto": "5"
+   },
+   {
+    "tipo": "signo",
+    "texto": " "
+   },
+   {
+    "tipo": "series",
+    "texto": "sin cinto"
+   }
+  ]
  }
 ]

@@ -131,8 +131,9 @@ class Avisos(private val app: EntrenoApp) {
 
     /** "Tocá el RPE para anotar 18 kg × 8": lo que va a quedar guardado, a la vista antes de tocar. */
     private suspend fun queSeAnota(texto: Aviso.Texto, corporal: Boolean): String? {
+        val s = app.datos.sesionAbierta() ?: return null
         val vs = texto.tanda.pasos.map { valores(it) ?: return null }
-        val hecha = vs.map { Formato.hecha(entreno.nucleo.SerieHecha(it.peso, it.reps ?: return null, null, 0), corporal) }.joinToString(" → ")
+        val hecha = vs.mapIndexed { i, v -> hecha(v.peso, v.reps ?: return null, null, corporal, Sesiones.serie(s, texto.tanda.pasos[i]).sostenida) }.joinToString(" → ")
         return if (vs.count { it.rpe != null } != 1) "Hecha anota $hecha" else "Tocá el RPE para anotar $hecha"
     }
 
@@ -250,8 +251,8 @@ class Avisos(private val app: EntrenoApp) {
 
     fun retirarFin() = nm.cancel(ID_FIN)
 
-    fun hecha(peso: Double?, reps: Int, rpe: Double?, corporal: Boolean) =
-        Formato.hecha(entreno.nucleo.SerieHecha(peso, reps, rpe, 0), corporal)
+    fun hecha(peso: Double?, reps: Int, rpe: Double?, corporal: Boolean, segundos: Boolean) =
+        Formato.hecha(entreno.nucleo.SerieHecha(peso, reps, rpe, 0), corporal, segundos)
 
     companion object {
         const val CANAL_SESION = "sesion"

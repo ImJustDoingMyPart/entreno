@@ -9,8 +9,8 @@ export function totalHecho(s: SerieRegistro, ej: Ejercicio, pesoCorporal: number
 
 /** e1RM de una serie: hace falta peso, reps y RPE. Las miniseries de myo y los drops no cuentan. */
 export function e1rmDeSerie(s: SerieRegistro, ej: Ejercicio, pesoCorporal: number): number | null {
-  // Un AMRAP con tiempo se registra como total: 80 flexiones no son una serie de 80.
-  if (s.tipo || s.objetivo.tiempo || !s.hecho || s.hecho.rpe == null || s.hecho.reps < 1) return null;
+  // Un AMRAP con tiempo se registra como total: 80 flexiones no son una serie de 80. Y 40 s no son 40 reps.
+  if (s.tipo || s.objetivo.tiempo || s.objetivo.segundos || !s.hecho || s.hecho.rpe == null || s.hecho.reps < 1) return null;
   const total = totalHecho(s, ej, pesoCorporal);
   return total == null || total <= 0 ? null : e1rm(total, s.hecho.reps, s.hecho.rpe);
 }
@@ -151,14 +151,14 @@ export function desvios(ej: Ejercicio, sesiones: Sesion[], pesoCorporal: number,
       if (!s.hecho || s.tipo) continue;
       (s.grupo > 0 ? acum.backoff : acum.top).push(s);
       const total = totalHecho(s, ej, bw);
-      if (s.grupo > 0 && e1Dia > 0 && total && s.hecho.rpe != null)
+      if (s.grupo > 0 && e1Dia > 0 && total && !s.objetivo.segundos && s.hecho.rpe != null)
         tabla.push(s.hecho.rpe - rpeEsperado(total, s.hecho.reps, e1Dia));
     }
   }
   const prom = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
   const resumen = (xs: SerieRegistro[], conTabla: boolean): Desvio => ({
     rpe: prom(xs.filter((s) => s.objetivo.rpe && s.hecho?.rpe != null).map((s) => s.hecho!.rpe! - medio(s.objetivo.rpe!))),
-    reps: prom(xs.filter((s) => s.objetivo.reps).map((s) => s.hecho!.reps - medio(s.objetivo.reps!))),
+    reps: prom(xs.filter((s) => s.objetivo.reps && !s.objetivo.segundos).map((s) => s.hecho!.reps - medio(s.objetivo.reps!))),
     contraTabla: conTabla ? prom(tabla) : null,
     n: xs.length,
   });

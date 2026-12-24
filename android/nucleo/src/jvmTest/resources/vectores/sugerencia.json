@@ -1424,6 +1424,546 @@
    }
   },
   {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 5,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 10,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 5,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 15,
+    "motivo": "unos segundos más que la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 2,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "3x5-15s@7-8",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 40,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 10,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 40,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 17,
+    "motivo": "unos segundos más que la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 2,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "4x40s@8",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 10,
+    "motivo": "primera vez"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 10,
+    "motivo": "lo mismo que la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 10,
+    "motivo": "primera vez"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 10,
+    "motivo": "lo mismo que la vez anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 2,
+    "motivo": "los mismos segundos: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e1",
+   "linea": "1x10s",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
    "ej": "e2",
    "linea": "3x1-3@7-9",
    "historia": "nada",
@@ -2801,6 +3341,546 @@
     "peso": 82.5,
     "reps": 8,
     "motivo": "primera vez: calculada con tu e1RM, con margen"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 5,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 10,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 5,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 15,
+    "motivo": "unos segundos más que la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 2,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "3x5-15s@7-8",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 40,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 10,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 40,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 17,
+    "motivo": "unos segundos más que la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 2,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "4x40s@8",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 10,
+    "motivo": "primera vez"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 10,
+    "motivo": "lo mismo que la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": null,
+    "reps": 10,
+    "motivo": "primera vez"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 10,
+    "motivo": "lo mismo que la vez anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 2,
+    "motivo": "los mismos segundos: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e2",
+   "linea": "1x10s",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 100,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
    }
   },
   {
@@ -4184,6 +5264,546 @@
    }
   },
   {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 0,
+    "reps": 5,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 10,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 0,
+    "reps": 5,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 15,
+    "motivo": "unos segundos más que la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 2,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "3x5-15s@7-8",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 0,
+    "reps": 40,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 10,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 0,
+    "reps": 40,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 17,
+    "motivo": "unos segundos más que la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 2,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "4x40s@8",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 0,
+    "reps": 10,
+    "motivo": "primera vez"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 10,
+    "motivo": "lo mismo que la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 0,
+    "reps": 10,
+    "motivo": "primera vez"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 10,
+    "motivo": "lo mismo que la vez anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 2,
+    "motivo": "los mismos segundos: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e3",
+   "linea": "1x10s",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 10,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
    "ej": "e4",
    "linea": "3x1-3@7-9",
    "historia": "nada",
@@ -5561,6 +7181,546 @@
     "peso": 18,
     "reps": 5,
     "motivo": "carga fija: primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 10,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 5,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 15,
+    "motivo": "unos segundos más que la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 2,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "3x5-15s@7-8",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 40,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 10,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 40,
+    "motivo": "primera vez: buscá una variante que dé esto"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 17,
+    "motivo": "unos segundos más que la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 2,
+    "motivo": "los mismos segundos, buscando menos RPE"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "4x40s@8",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 1,
+    "motivo": "la serie anterior pasó de RPE 8"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "nada",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 10,
+    "motivo": "primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "nada",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "nada",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "mismoSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 10,
+    "motivo": "lo mismo que la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "mismoSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "mismoSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "otroSlot",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 10,
+    "motivo": "primera vez"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "otroSlot",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "otroSlot",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "tope",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 10,
+    "motivo": "lo mismo que la vez anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "tope",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "tope",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "incompleta",
+   "hoy": "nada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 2,
+    "motivo": "los mismos segundos: la vez anterior no se completó"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "incompleta",
+   "hoy": "bien",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
+   }
+  },
+  {
+   "ej": "e4",
+   "linea": "1x10s",
+   "historia": "incompleta",
+   "hoy": "pasada",
+   "grupo": 0,
+   "r": {
+    "peso": 18,
+    "reps": 3,
+    "motivo": "lo mismo que la serie anterior"
    }
   }
  ]

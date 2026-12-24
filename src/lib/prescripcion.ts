@@ -7,7 +7,8 @@
  *   variantes  := ( ["sin"] palabra )*           (solo al final del grupo; "sin" quita una del ejercicio)
  *   palabra    := cinto | cinturón | pines | pausa | tempo N-N-N | barra alta | barra baja | agarre cerrado
  *   series-reps:= [N] "x" reps  |  reps         (sin "x" ni N: una serie)
- *   reps       := N [ "-" N ] [ "+" ]  |  "amrap"  |  N "min" "amrap"   (todas las que salgan en N minutos)
+ *   reps       := N [ "-" N ] [ "s" ] [ "+" ]  |  "amrap"  |  N "min" "amrap"   (todas las que salgan en N minutos)
+ *                 con "s" son segundos que se sostiene la posición: "4x40s@8"
  *   objetivo   := rpe | carga                    ("@8" es RPE, "@70%" es carga)
  *   rpe        := D [ "-" D ]
  *   carga      := D "%" [ "ref" ]                (% del e1RM: del día, o de referencia con "ref")
@@ -43,6 +44,8 @@ export type Grupo = {
   alMenos: boolean;
   /** AMRAP con tiempo, en segundos: se registra el total de repeticiones. */
   tiempo?: number;
+  /** Isométrica: `reps` son segundos sosteniendo la posición, no repeticiones. */
+  segundos?: true;
   rpe: Rango | null;
   carga: Carga | null;
   extra: Extra | null;
@@ -64,19 +67,22 @@ const D = String.raw`\d+(?:[.,]\d+)?`;
 // El segundo número de un rango no puede ser una carga: en "3x5 -10%", el "-10%" es relativo al top.
 const NO_CARGA = String.raw`(?![\d]|[.,]\d|\s*(?:%|kg))`;
 
+// La "s" de los segundos sostenidos; "5 sin cinto" no la tiene.
+const SEG = String.raw`(?:\s*(s)(?:eg)?(?![a-záéíóúñ]))?`;
+
 // Las alternativas se prueban en este orden en cada posición (regex "sticky").
 const REGLAS: { re: RegExp; tipo: string }[] = [
   { re: new RegExp(String.raw`\+myo\s*(\d+)\s*x\s*(\d+)`, 'iy'), tipo: 'myo' },
   { re: new RegExp(String.raw`\+drop\s*(\d+)\s*x\s*-?(${D})\s*%`, 'iy'), tipo: 'drop' },
   { re: new RegExp(String.raw`\+cluster\s*(\d+)\s*s?`, 'iy'), tipo: 'cluster' },
-  { re: new RegExp(String.raw`(\d+)?\s*x\s*(?:(amrap)|(\d+)(?:\s*-\s*(\d+)${NO_CARGA})?(\+)?)`, 'iy'), tipo: 'series' },
+  { re: new RegExp(String.raw`(\d+)?\s*x\s*(?:(amrap)|(\d+)(?:\s*-\s*(\d+)${NO_CARGA})?${SEG}(\+)?)`, 'iy'), tipo: 'series' },
   { re: new RegExp(String.raw`@`, 'y'), tipo: 'arroba' },
   { re: new RegExp(String.raw`([+-])\s*(${D})\s*%`, 'y'), tipo: 'rel' },
   { re: new RegExp(String.raw`(${D})\s*%\s*(ref)?`, 'iy'), tipo: 'pct' },
   { re: new RegExp(String.raw`(${D})\s*kg`, 'iy'), tipo: 'kg' },
   { re: new RegExp(String.raw`(\d+)\s*min\s*amrap`, 'iy'), tipo: 'tiempo' },
   { re: new RegExp(String.raw`amrap`, 'iy'), tipo: 'amrap' },
-  { re: new RegExp(String.raw`(${D})(?:\s*-\s*(${D})${NO_CARGA})?(\+)?`, 'iy'), tipo: 'numero' },
+  { re: new RegExp(String.raw`(${D})(?:\s*-\s*(${D})${NO_CARGA})?${SEG}(\+)?`, 'iy'), tipo: 'numero' },
 ];
 
 function cargaDe(tipo: string, m: RegExpExecArray): Carga | null {
@@ -133,7 +139,7 @@ function grupo(texto: string): Grupo | string {
         // Después de "@" solo vale un objetivo: carga o RPE.
         const c = cargaDe(tipo, m);
         if (c) g.carga = c;
-        else if (tipo === 'numero' && !m[3]) g.rpe = rango(m[1], m[2]);
+        else if (tipo === 'numero' && !m[3] && !m[4]) g.rpe = rango(m[1], m[2]);
         else return `después de "@" va un RPE o una carga, no "${m[0]}"`;
         trasArroba = false;
       } else if (tipo === 'arroba') {
@@ -145,13 +151,15 @@ function grupo(texto: string): Grupo | string {
         if (m[2]) g.reps = null;
         else {
           g.reps = rango(m[3], m[4]);
-          g.alMenos = !!m[5];
+          if (m[5]) g.segundos = true;
+          g.alMenos = !!m[6];
         }
       } else if (tipo === 'numero') {
         if (tieneReps) return `no sé qué es "${m[0]}" en "${texto}"`;
         tieneReps = true;
         g.reps = rango(m[1], m[2]);
-        g.alMenos = !!m[3];
+        if (m[3]) g.segundos = true;
+        g.alMenos = !!m[4];
       } else if (tipo === 'tiempo') {
         if (tieneReps) return `repeticiones duplicadas en "${texto}"`;
         tieneReps = true;
@@ -182,6 +190,8 @@ function grupo(texto: string): Grupo | string {
 
   if (trasArroba) return `falta el objetivo después de "@" en "${texto}"`;
   if (!tieneReps) return `faltan las repeticiones en "${texto}"`;
+  if (g.segundos && g.extra) return `una serie en segundos no lleva técnica: "${texto}"`;
+  if (g.segundos && g.carga?.tipo === 'pct') return `una serie en segundos no tiene e1RM: la carga va en kilos en "${texto}"`;
   if (g.series < 1) return `cero series en "${texto}"`;
   if (g.reps && g.reps.min > g.reps.max) return `rango de reps al revés en "${texto}"`;
   if (g.rpe && (g.rpe.min > g.rpe.max || g.rpe.max > 10)) return `RPE fuera de escala en "${texto}"`;
@@ -218,9 +228,9 @@ export function rol(p: Prescripcion, i: number): 'top' | 'back-off' | 'series' {
 const fmt = (n: number) => String(n).replace('.', ',');
 const fmtRango = (r: Rango) => (r.min === r.max ? fmt(r.min) : `${fmt(r.min)}–${fmt(r.max)}`);
 
-export function textoReps(g: Pick<Grupo, 'reps' | 'alMenos' | 'tiempo'>): string {
+export function textoReps(g: Pick<Grupo, 'reps' | 'alMenos' | 'tiempo' | 'segundos'>): string {
   if (g.tiempo) return `AMRAP ${fmt(g.tiempo / 60)} min`;
-  return g.reps ? fmtRango(g.reps) + (g.alMenos ? '+' : '') : 'AMRAP';
+  return g.reps ? fmtRango(g.reps) + (g.segundos ? ' s' : '') + (g.alMenos ? '+' : '') : 'AMRAP';
 }
 
 export function textoRpe(r: Rango | null): string {

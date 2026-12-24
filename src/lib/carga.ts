@@ -37,7 +37,8 @@ export function cargaTotal(g: Grupo, ctx: Contexto): number | null {
   }
   if (c?.tipo === 'rel') return ctx.pesoTop == null ? null : ctx.pesoTop * (1 + c.valor / 100);
   // Solo RPE: la tabla sugiere una carga. Se apunta al extremo prudente: más reps, menos RPE.
-  if (g.rpe && g.reps) {
+  // Los segundos sostenidos no están en la tabla.
+  if (g.rpe && g.reps && !g.segundos) {
     const base = ctx.e1rmDia ?? ctx.e1rmUltimo;
     return base == null ? null : base * fraccion(g.reps.max, g.rpe.min);
   }
@@ -60,7 +61,7 @@ export function desplegar(p: Prescripcion): Desplegada[] {
   const out: Desplegada[] = [];
   p.grupos.forEach((g, gi) => {
     for (let s = 0; s < g.series; s++) {
-      out.push({ grupo: gi, objetivo: { reps: g.reps, alMenos: g.alMenos, ...(g.tiempo ? { tiempo: g.tiempo } : {}), rpe: g.rpe, peso: null } });
+      out.push({ grupo: gi, objetivo: { reps: g.reps, alMenos: g.alMenos, ...(g.tiempo ? { tiempo: g.tiempo } : {}), ...(g.segundos ? { segundos: true as const } : {}), rpe: g.rpe, peso: null } });
       if (g.extra?.tipo === 'myo')
         for (let m = 0; m < g.extra.series; m++)
           out.push({ grupo: gi, tipo: 'myo', objetivo: { reps: { min: g.extra.reps, max: g.extra.reps }, alMenos: false, rpe: null, peso: null } });

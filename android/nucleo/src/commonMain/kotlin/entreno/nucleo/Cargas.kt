@@ -45,10 +45,10 @@ object Cargas {
             }
             is Carga.Rel -> if (ctx.pesoTop == null) null else ctx.pesoTop * (1 + c.valor / 100)
             null -> {
-                // Solo RPE: la tabla sugiere una carga. Se apunta al extremo prudente: más reps, menos RPE.
+                // Solo RPE: la tabla sugiere una carga (los segundos sostenidos no están en la tabla). Se apunta al extremo prudente: más reps, menos RPE.
                 val reps = g.reps
                 val rpe = g.rpe
-                if (rpe != null && reps != null) {
+                if (rpe != null && reps != null && g.segundos != true) {
                     val base = ctx.e1rmDia ?: b.e1rmUltimo
                     if (base == null) null else base * Rpe.fraccion(reps.max.toInt(), rpe.min)
                 } else null
@@ -68,13 +68,13 @@ object Cargas {
         val out = mutableListOf<SerieRegistro>()
         p.grupos.forEachIndexed { gi, g ->
             repeat(g.series) {
-                out += SerieRegistro(gi, null, Objetivo(g.reps, g.alMenos, g.tiempo?.takeIf { it != 0 }, g.rpe, null), null)
+                out += SerieRegistro(gi, null, Objetivo(g.reps, g.alMenos, g.tiempo?.takeIf { it != 0 }, g.rpe, null, g.segundos), null)
                 when (val x = g.extra) {
                     is Extra.Myo -> repeat(x.series) {
-                        out += SerieRegistro(gi, TipoSerie.MYO, Objetivo(Rango(x.reps.toDouble()), false, null, null, null), null)
+                        out += SerieRegistro(gi, TipoSerie.MYO, Objetivo(Rango(x.reps.toDouble()), false, rpe = null, peso = null), null)
                     }
                     is Extra.Drop -> repeat(x.veces) {
-                        out += SerieRegistro(gi, TipoSerie.DROP, Objetivo(null, false, null, null, null), null)
+                        out += SerieRegistro(gi, TipoSerie.DROP, Objetivo(null, false, rpe = null, peso = null), null)
                     }
                     else -> {}
                 }

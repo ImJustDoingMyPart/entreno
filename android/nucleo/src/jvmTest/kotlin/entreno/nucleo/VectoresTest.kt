@@ -109,6 +109,8 @@ class VectoresTest {
         for (c in v["carga"]!!.jsonArray) assertEquals(c.o["r"].str(), Formato.carga(c.o["n"].dbl(), c.o["corporal"]!!.jsonPrimitive.boolean), c.toString())
         for (c in v["hecha"]!!.jsonArray)
             assertEquals(c.o["r"].str(), Formato.hecha(json.decodeFromJsonElement(c.o["h"]!!), c.o["corporal"]!!.jsonPrimitive.boolean), c.toString())
+        for (c in v["hechaSegundos"]!!.jsonArray)
+            assertEquals(c.o["r"].str(), Formato.hecha(json.decodeFromJsonElement(c.o["h"]!!), c.o["corporal"]!!.jsonPrimitive.boolean, true), c.toString())
         for (c in v["objetivo"]!!.jsonArray)
             assertEquals(c.o["r"].str(), Formato.objetivo(json.decodeFromJsonElement(c.o["o"]!!), c.o["corporal"]!!.jsonPrimitive.boolean), c.toString())
         for (c in v["reloj"]!!.jsonArray) assertEquals(c.o["r"].str(), Formato.reloj(c.o["s"].dbl()!!), c.toString())

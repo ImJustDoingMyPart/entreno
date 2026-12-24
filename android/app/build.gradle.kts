@@ -21,8 +21,8 @@ android {
         // Android 12. Lo que es de versiones más nuevas (Live Updates, permisos) se decide en `Versiones.kt` y `Principal.kt`.
         minSdk = 31
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.4"
+        versionCode = 5
+        versionName = "0.5"
         // El SQLite que trae la app, solo para ese teléfono. `-Pabi=x86_64` es para probar en el emulador.
         ndk { abiFilters += providers.gradleProperty("abi").getOrElse("arm64-v8a") }
     }

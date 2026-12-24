@@ -12,7 +12,13 @@ import entreno.nucleo.Respaldo
 import entreno.nucleo.TipoCarrera
 import entreno.nucleo.TipoRot
 import entreno.nucleo.Tramos
+import entreno.nucleo.TipoEvento
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.TimeZone
 import java.io.File
@@ -104,6 +110,43 @@ class AccionesCardioTest {
             assertEquals(912.0, c.tiempo)
             assertEquals("test", c.intervalos)
             assertEquals(TipoCarrera.TEST, c.tipo)
+        }
+    }
+
+    @Test
+    fun `dos acciones a la vez no pierden eventos`() = runTest {
+        conBase { d ->
+            val reloj = AtomicLong(1_800_000_000_000L)
+            val a = AccionesCardio(d, { reloj.incrementAndGet() }, { "c" })
+            val muchos = Guion("m", "Muchos", bloques = List(200) { Paso("Paso", Fin.Tiempo(600)) })
+            a.empezar(muchos, Lugar.CALLE, TipoCarrera.LIBRE)
+            withContext(Dispatchers.Default) { List(100) { launch { a.saltar() } }.joinAll() }
+            assertEquals(101, d.leerMarcha()!!.eventos.size)
+        }
+    }
+
+    @Test
+    fun `un extra olvidado se cierra a los 30 minutos y una pausa queda como esta`() = runTest {
+        conBase { d ->
+            val inicio = 1_800_000_000_000L
+            var reloj = inicio
+            val a = AccionesCardio(d, { reloj }, { "o" }, { TimeZone.of("America/Argentina/Buenos_Aires") })
+            val g = Guion("corto", "Corto", bloques = listOf(Paso("Trote", Fin.Tiempo(60))))
+            a.empezar(g, Lugar.CALLE, TipoCarrera.LIBRE)
+            reloj = inicio + (60 + 1799) * 1000L
+            assertEquals(1, a.cerrarOlvidada()!!.eventos.size)
+            // La app lo ve tres horas después: vale la hora del tope.
+            reloj = inicio + 3 * 3_600_000L
+            val fin = a.cerrarOlvidada()!!.eventos.last()
+            assertEquals(TipoEvento.FIN to inicio + (60 + 1800) * 1000L, fin.tipo to fin.ts)
+            assertEquals(1860.0, a.terminar(null, "")!!.tiempo)
+
+            a.empezar(g, Lugar.CALLE, TipoCarrera.LIBRE)
+            reloj += 10_000
+            a.pausar()
+            reloj += 3 * 3_600_000L
+            assertEquals(2, a.cerrarOlvidada()!!.eventos.size)
+            assertEquals(3, a.seguir()!!.eventos.size)
         }
     }
 

@@ -71,6 +71,7 @@ data class Posicion(
      */
     val extra: Boolean = false,
     val segundosExtra: Int = 0,
+    val msExtra: Long = 0,
 ) {
     companion object {
         val ANTES = Posicion(-1, 0, enPausa = false, terminada = false, totalActivo = 0)
@@ -237,8 +238,24 @@ private fun recorrer(plano: List<PasoPlano>, eventos: List<EventoMarcha>, ahora:
 
 fun posicion(plano: List<PasoPlano>, eventos: List<EventoMarcha>, ahora: Long): Posicion {
     val r = recorrer(plano, eventos, ahora)
-    return Posicion(r.paso, (r.enPaso / 1000).toInt(), r.pausa, r.terminada, (r.activo / 1000).toInt(), r.saltos, r.cortada, r.enPaso, r.extra, (r.extraMs / 1000).toInt())
+    return Posicion(r.paso, (r.enPaso / 1000).toInt(), r.pausa, r.terminada, (r.activo / 1000).toInt(), r.saltos, r.cortada, r.enPaso, r.extra, (r.extraMs / 1000).toInt(), r.extraMs)
 }
+
+/** Qué quedó olvidado: el extra sin «Terminar» o una pausa sin «Seguir». */
+enum class Olvido { EXTRA, PAUSA }
+
+/** Desde cuándo un extra o una pausa se dan por olvidados (PLAN-cardio.md, S1): la guía deja de gastar batería. */
+const val MS_OLVIDO = 30 * 60_000L
+
+fun olvido(pos: Posicion, eventos: List<EventoMarcha>, ahora: Long): Olvido? = when {
+    pos.terminada -> null
+    pos.enPausa -> Olvido.PAUSA.takeIf { ahora - inicioDePausa(eventos, ahora) >= MS_OLVIDO }
+    pos.extra -> Olvido.EXTRA.takeIf { pos.msExtra >= MS_OLVIDO }
+    else -> null
+}
+
+internal fun inicioDePausa(eventos: List<EventoMarcha>, ahora: Long): Long =
+    eventos.lastOrNull { it.tipo == TipoEvento.PAUSA }?.ts ?: ahora
 
 /** Lo hecho hasta el último evento (`terminar` agrega antes el de FIN). */
 fun hecho(plano: List<PasoPlano>, eventos: List<EventoMarcha>): Hecho {

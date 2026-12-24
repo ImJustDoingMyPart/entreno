@@ -145,7 +145,10 @@ class PlataformaAndroid(private val app: EntrenoApp) : Plataforma {
         app.alcance.launch {
             app.avisos.actualizar()
             GuiaVoz.siHaceFalta(app)
-            if (app.datos.leerMarcha() == null) AvisoCardio(app).retirarTerminada()
+            if (app.datos.leerMarcha() == null) AvisoCardio(app).run {
+                retirarTerminada()
+                retirarEnPausa()
+            }
         }
     }
 
@@ -163,7 +166,7 @@ class PlataformaAndroid(private val app: EntrenoApp) : Plataforma {
             tts = android.speech.tts.TextToSpeech(app) { estado ->
                 if (estado == android.speech.tts.TextToSpeech.SUCCESS) {
                     tts?.let { v ->
-                        if (v.setLanguage(java.util.Locale.forLanguageTag("es-AR")) < android.speech.tts.TextToSpeech.LANG_AVAILABLE) v.setLanguage(java.util.Locale.forLanguageTag("es"))
+                        v.enEspanol(app)
                         hablar(v, frases)
                     }
                 }
@@ -211,6 +214,7 @@ class PlataformaAndroid(private val app: EntrenoApp) : Plataforma {
         if (app.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) out += "Falta el permiso de notificaciones."
         if (!app.getSystemService(NotificationManager::class.java).canPostPromotedNotifications()) out += "Las Live Updates están apagadas para Entreno."
         if (!app.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()) out += "Android no deja programar alarmas exactas."
+        if (app.faltaVoz) out += "No hay una voz en español que ande sin internet para la guía de Cardio."
         return out
     }
 

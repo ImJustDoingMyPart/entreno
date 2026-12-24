@@ -23,6 +23,8 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1"
+        // El SQLite que trae la app, solo para ese teléfono. `-Pabi=x86_64` es para probar en el emulador.
+        ndk { abiFilters += providers.gradleProperty("abi").getOrElse("arm64-v8a") }
     }
     buildFeatures { compose = true }
     signingConfigs {
@@ -35,7 +37,12 @@ android {
     }
     buildTypes {
         debug { applicationIdSuffix = ".prueba" }
-        release { signingConfigs.findByName("release")?.let { signingConfig = it } }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "r8.pro")
+            signingConfigs.findByName("release")?.let { signingConfig = it }
+        }
     }
 }
 

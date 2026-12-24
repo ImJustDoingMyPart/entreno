@@ -1,6 +1,7 @@
 package entreno.app
 
 import android.app.Application
+import androidx.core.content.edit
 import entreno.datos.Acciones
 import entreno.datos.AccionesCardio
 import entreno.datos.abrirBase
@@ -25,6 +26,10 @@ class EntrenoApp : Application() {
     val accionesCardio by lazy { AccionesCardio(datos, System::currentTimeMillis, { UUID.randomUUID().toString() }, alCerrar = { respaldo.guardar() }) }
     /** La voz que eligió `GuiaVoz`, para mostrarla. */
     val vozActual = MutableStateFlow<String?>(null)
+    /** La última vez que se usó la voz no había ninguna en español que ande sin red: se avisa en Ajustes. */
+    var faltaVoz: Boolean
+        get() = getSharedPreferences("voz", MODE_PRIVATE).getBoolean("falta", false)
+        set(v) = getSharedPreferences("voz", MODE_PRIVATE).edit { putBoolean("falta", v) }
     val registro by lazy { Registro(File(getExternalFilesDir(null), "registro.jsonl")) }
     val avisos by lazy { Avisos(this) }
     val plataforma by lazy { PlataformaAndroid(this) }

@@ -51,11 +51,11 @@ class AvisoCardio(private val ctx: Context) {
     ).setAuthenticationRequired(desbloquear).build()
 
     /** Lo que se redibuja cuando cambia: el paso, la pausa y la ventana de «Deshacer». */
-    data class Clave(val paso: Int, val pausa: Boolean, val deshacer: Boolean, val extra: Boolean, val terminada: Boolean)
+    data class Clave(val paso: Int, val pausa: Boolean, val deshacer: Boolean, val extra: Boolean, val terminada: Boolean, val muda: Boolean)
 
-    fun clave(m: MarchaEnCurso, pos: Posicion, ahora: Long) = Clave(pos.paso, pos.enPausa, puedeDeshacer(m.eventos, ahora), pos.extra, pos.terminada)
+    fun clave(m: MarchaEnCurso, pos: Posicion, ahora: Long, muda: Boolean) = Clave(pos.paso, pos.enPausa, puedeDeshacer(m.eventos, ahora), pos.extra, pos.terminada, muda)
 
-    fun mientras(m: MarchaEnCurso, pasos: List<PasoPlano>, pos: Posicion, ahora: Long): Notification {
+    fun mientras(m: MarchaEnCurso, pasos: List<PasoPlano>, pos: Posicion, ahora: Long, muda: Boolean): Notification {
         val p = pasos[pos.paso]
         val estilo = Notification.ProgressStyle().setStyledByProgress(true)
         for (x in pasos) estilo.addProgressSegment(Notification.ProgressStyle.Segment(maxOf(1, x.segundos ?: 1)).setColor(TRAMO))
@@ -66,7 +66,7 @@ class AvisoCardio(private val ctx: Context) {
         val b = Notification.Builder(ctx, CANAL)
             .setSmallIcon(R.drawable.icono)
             .setContentTitle((if (pos.terminada) "Terminado" else if (pos.extra) "Extra" else Cardio.titulo(p)) + if (pos.enPausa) " · en pausa" else "")
-            .setContentText(listOfNotNull(if (!enGuion) "El guion ya terminó" else if (p.llegada) "Cambiá la velocidad" else detalle, m.guion.nombre).joinToString(" · "))
+            .setContentText(if (muda) "Abrí la app para que vuelva la voz" else listOfNotNull(if (!enGuion) "El guion ya terminó" else if (p.llegada) "Cambiá la velocidad" else detalle, m.guion.nombre).joinToString(" · "))
             .setStyle(estilo)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -111,6 +111,9 @@ class AvisoCardio(private val ctx: Context) {
     fun mostrarTerminada(m: MarchaEnCurso) = nm.notify(ID_TERMINADA, terminada(m))
 
     fun retirarTerminada() = nm.cancel(ID_TERMINADA)
+
+    /** La que deja una pausa olvidada. Con la guía andando no hace nada: esa notificación es del servicio. */
+    fun retirarEnPausa() = nm.cancel(ID)
 
     companion object {
         const val CANAL = "cardio-en-curso"

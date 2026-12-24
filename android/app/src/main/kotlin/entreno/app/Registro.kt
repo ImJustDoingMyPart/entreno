@@ -17,6 +17,8 @@ import java.io.File
  *   prueba de que se anotó sin desbloquear.
  * - `frase`, `voz`, `voz-callada`, `retomada`: la guía de voz de Cardio. `voz` es cuando el teléfono
  *   empezó a decir la frase `id`, con `desvio` en ms respecto de la hora en que tocaba (`prevista`).
+ * - `reiniciada`, `voz-sin-servicio`, `pausa-olvidada`: el sistema reinició la guía, no la dejó arrancar, o
+ *   la guía se apagó por una pausa de 30 minutos.
  *
  * Se baja con `adb pull /sdcard/Android/data/ar.entreno.prueba/files/registro.jsonl`.
  */

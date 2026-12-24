@@ -22,9 +22,16 @@ import entreno.nucleo.SaltoCarrera
 import entreno.nucleo.Sesion
 import entreno.nucleo.ajustesDe
 import entreno.nucleo.json
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.shareIn
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.decodeFromJsonElement
@@ -47,21 +54,35 @@ class Datos(val room: BaseRoom) {
     val estres: Flow<List<DiaEstres>> = t.estres().map { l -> l.map { json.decodeFromString(DiaEstres.serializer(), it.datos) } }
     val carreras: Flow<List<Carrera>> = t.carreras().map { l -> l.map { json.decodeFromString(Carrera.serializer(), it.datos) } }
     val chequeos: Flow<List<Chequeo>> = t.chequeos().map { l -> l.map { json.decodeFromString(Chequeo.serializer(), it.datos) } }
-    private val ajustesCrudos: Flow<Map<String, JsonElement>> = t.ajustes().map { l -> l.associate { it.clave to json.parseToJsonElement(it.valor) } }
-    val ajustes: Flow<Ajustes> = ajustesCrudos.map { ajustesDe(it["ajustes"]) }
-    val saltos: Flow<List<Salto>> = ajustesCrudos.map { m -> m["saltos"]?.let { json.decodeFromJsonElement<List<Salto>>(it) } ?: emptyList() }
-    val saltosCarrera: Flow<List<SaltoCarrera>> = ajustesCrudos.map { m -> m["saltosCarrera"]?.let { json.decodeFromJsonElement<List<SaltoCarrera>>(it) } ?: emptyList() }
-    val descanso: Flow<DescansoEnCurso?> = ajustesCrudos.map { m -> m["descanso"]?.let { runCatching { json.decodeFromJsonElement<DescansoEnCurso>(it) }.getOrNull() } }
+    /** La tabla de ajustes, leída una vez por cambio para todos los que la miran. */
+    private val alcance = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val ajustesCrudos: Flow<Map<String, JsonElement>> = t.ajustes()
+        .map { l -> l.associate { it.clave to json.parseToJsonElement(it.valor) } }
+        .shareIn(alcance, SharingStarted.WhileSubscribed(replayExpirationMillis = 0), replay = 1)
 
-    val guiones: Flow<List<Guion>> = ajustesCrudos.map { m -> m["guiones"]?.let { json.decodeFromJsonElement<List<Guion>>(it) } ?: emptyList() }
-    val cardio: Flow<PreferenciasCardio> = ajustesCrudos.map { m -> m["cardio"]?.let { json.decodeFromJsonElement<PreferenciasCardio>(it) } ?: PreferenciasCardio() }
-    val metaCardio: Flow<MetaCardio?> = ajustesCrudos.map { m -> m["metaCardio"]?.let { json.decodeFromJsonElement<MetaCardio>(it) } }
-    val marcha: Flow<MarchaEnCurso?> = ajustesCrudos.map { m -> m["marcha"]?.let { runCatching { json.decodeFromJsonElement<MarchaEnCurso>(it) }.getOrNull() } }
+    /** Un ajuste: se decodifica solo cuando cambia ese. Para leer y volver a escribir van los `leer…`. */
+    private fun <T> ajuste(clave: String, f: (JsonElement?) -> T): Flow<T> = ajustesCrudos.map { it[clave] }.distinctUntilChanged().map(f)
+
+    val ajustes: Flow<Ajustes> = ajuste("ajustes") { ajustesDe(it) }
+    val saltos: Flow<List<Salto>> = ajuste("saltos") { x -> x?.let { json.decodeFromJsonElement<List<Salto>>(it) } ?: emptyList() }
+    val saltosCarrera: Flow<List<SaltoCarrera>> = ajuste("saltosCarrera") { x -> x?.let { json.decodeFromJsonElement<List<SaltoCarrera>>(it) } ?: emptyList() }
+    val descanso: Flow<DescansoEnCurso?> = ajuste("descanso") { x -> x?.let { runCatching { json.decodeFromJsonElement<DescansoEnCurso>(it) }.getOrNull() } }
+
+    val guiones: Flow<List<Guion>> = ajuste("guiones") { x -> x?.let { json.decodeFromJsonElement<List<Guion>>(it) } ?: emptyList() }
+    val cardio: Flow<PreferenciasCardio> = ajuste("cardio") { x -> x?.let { json.decodeFromJsonElement<PreferenciasCardio>(it) } ?: PreferenciasCardio() }
+    val metaCardio: Flow<MetaCardio?> = ajuste("metaCardio") { x -> x?.let { json.decodeFromJsonElement<MetaCardio>(it) } }
+    val marcha: Flow<MarchaEnCurso?> = ajuste("marcha") { x -> x?.let { runCatching { json.decodeFromJsonElement<MarchaEnCurso>(it) }.getOrNull() } }
 
     /** Qué ofrece el editor del programa. Va en su ajuste: la PWA reescribe `ajustes` entero. */
-    val opciones: Flow<OpcionesPrograma> = ajustesCrudos.map { m -> m["opcionesPrograma"]?.let { json.decodeFromJsonElement<OpcionesPrograma>(it) } ?: OpcionesPrograma() }
+    val opciones: Flow<OpcionesPrograma> = ajuste("opcionesPrograma") { x -> x?.let { json.decodeFromJsonElement<OpcionesPrograma>(it) } ?: OpcionesPrograma() }
     suspend fun guardarOpciones(o: OpcionesPrograma) = t.poner(FilaAjuste("opcionesPrograma", json.encodeToString(OpcionesPrograma.serializer(), o)))
     suspend fun guardar(p: Programa) = t.ponerProgramas(listOf(filaPrograma(p)))
+
+    private suspend fun <T> leerLista(clave: String, de: KSerializer<T>): List<T> =
+        t.ajuste(clave)?.let { json.decodeFromString(ListSerializer(de), it.valor) } ?: emptyList()
+    suspend fun leerGuiones(): List<Guion> = leerLista("guiones", Guion.serializer())
+    suspend fun leerSaltos(): List<Salto> = leerLista("saltos", Salto.serializer())
+    suspend fun leerSaltosCarrera(): List<SaltoCarrera> = leerLista("saltosCarrera", SaltoCarrera.serializer())
 
     suspend fun leerCardio(): PreferenciasCardio = t.ajuste("cardio")?.let { json.decodeFromString(PreferenciasCardio.serializer(), it.valor) } ?: PreferenciasCardio()
     suspend fun leerMarcha(): MarchaEnCurso? = t.ajuste("marcha")?.let { runCatching { json.decodeFromString(MarchaEnCurso.serializer(), it.valor) }.getOrNull() }
@@ -129,5 +150,8 @@ class Datos(val room: BaseRoom) {
     private fun filaChequeo(c: Chequeo) = FilaChequeo(c.fecha, json.encodeToString(Chequeo.serializer(), c))
     private fun filaEstres(d: DiaEstres) = FilaEstres(d.fecha, json.encodeToString(DiaEstres.serializer(), d))
 
-    fun cerrar() = room.close()
+    fun cerrar() {
+        alcance.cancel()
+        room.close()
+    }
 }

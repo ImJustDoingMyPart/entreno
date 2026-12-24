@@ -228,4 +228,49 @@ class CardioTest {
         val vuelta = en(calle, 153.0, corte, ev(152.0, TipoEvento.DESHACER))
         assertEquals(listOf("Seguimos con tramo 1 de 3."), textos(Locucion.cruces(calle, cortada, vuelta, true)))
     }
+
+    /** Recorre una salida como la guía: despertando cada `cada` ms o cuando dice `espera`. */
+    private fun recorrida(p: List<PasoPlano>, eventos: List<EventoMarcha>, hasta: Long, cada: Long?): Pair<List<String>, Int> {
+        val dichas = mutableListOf<String>()
+        var antes = Posicion.ANTES
+        var ahora = 0L
+        var vueltas = 0
+        while (ahora <= hasta) {
+            vueltas++
+            val vistos = eventos.filter { it.ts <= ahora }
+            val pos = posicion(p, vistos, ahora)
+            Locucion.cruces(p, antes, pos, true).mapTo(dichas) { if (it is Decir) it.texto else (it as Sonar).sonido.name }
+            antes = pos
+            val proximo = eventos.firstOrNull { it.ts > ahora }?.ts ?: Long.MAX_VALUE
+            ahora = if (cada != null) ahora + cada else minOf(proximo, Locucion.espera(p, vistos, pos, ahora)?.let { ahora + it } ?: Long.MAX_VALUE)
+        }
+        return dichas to vueltas
+    }
+
+    @Test
+    fun dormirHastaLoProximoDiceLoMismoQueMirarCadaCuartoDeSegundo() {
+        val eventos = listOf(inicio, ev(300.0, TipoEvento.PAUSA), ev(420.0, TipoEvento.SIGUE), ev(500.0, TipoEvento.SALTAR), ev(503.0, TipoEvento.DESHACER), ev(700.0, TipoEvento.CORTAR), ev(1600.0, TipoEvento.FIN))
+        for (p in listOf(calle, cinta)) {
+            val (cadaCuarto, muchas) = recorrida(p, eventos, 1_700_000, 250)
+            val (durmiendo, pocas) = recorrida(p, eventos, 1_700_000, null)
+            assertEquals(cadaCuarto, durmiendo)
+            assertTrue(pocas * 50 < muchas, "$pocas vueltas contra $muchas")
+        }
+    }
+
+    @Test
+    fun loOlvidadoTieneTope() {
+        val total = calle.sumOf { it.segundos!! }.toDouble()
+        val tope = MS_OLVIDO / 1000.0
+        fun que(seg: Double, vararg e: EventoMarcha) = olvido(en(calle, seg, *e), listOf(inicio, *e), (seg * 1000).toLong())
+        assertEquals(null, que(total + tope - 1))
+        assertEquals(Olvido.EXTRA, que(total + tope))
+        val pausa = ev(100.0, TipoEvento.PAUSA)
+        assertEquals(null, que(100 + tope - 1, pausa))
+        assertEquals(Olvido.PAUSA, que(100 + tope, pausa))
+        assertEquals(null, que(100 + tope + 1, pausa, ev(100 + tope, TipoEvento.SIGUE)))
+        // En un paso abierto no hay nada que decir ni tope: solo se espera una acción.
+        val abierto = plano(Guion("a", "a", bloques = listOf(Paso("Test", Fin.Abierto))), Lugar.CALLE, 0)
+        assertEquals(null, Locucion.espera(abierto, listOf(inicio), posicion(abierto, listOf(inicio), 9_000_000), 9_000_000))
+    }
 }

@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import entreno.nucleo.Cardio
 import entreno.nucleo.Formato
@@ -37,7 +38,7 @@ import entreno.ui.tema.Iconos
 import entreno.ui.tema.Tipo
 import kotlinx.coroutines.delay
 
-private const val TIC_MS = 250L
+private const val SEGUNDO_MS = 1000L
 private const val SIGUEN = 2
 
 /**
@@ -47,13 +48,16 @@ private const val SIGUEN = 2
 @Composable
 fun CardioEnCurso(e: Estado, m: MarchaEnCurso) {
     var ahora by remember { mutableLongStateOf(e.ahora()) }
-    LaunchedEffect(Unit) {
+    val pasos = remember(m.guion, m.lugar, m.margen) { plano(m.guion, m.lugar, m.margen) }
+    // Marca al cambiar el segundo del paso. Con la pantalla apagada no hay cuadros y queda esperando ahí.
+    LaunchedEffect(pasos, m.eventos) {
         while (true) {
+            withFrameNanos { }
             ahora = e.ahora()
-            delay(TIC_MS)
+            val p = posicion(pasos, m.eventos, ahora)
+            delay(SEGUNDO_MS - (if (p.extra) p.msExtra else p.msEnPaso) % SEGUNDO_MS)
         }
     }
-    val pasos = remember(m.guion, m.lugar, m.margen) { plano(m.guion, m.lugar, m.margen) }
     val pos = posicion(pasos, m.eventos, ahora)
     val deshacer = puedeDeshacer(m.eventos, ahora)
     if (pos.terminada && !deshacer) {

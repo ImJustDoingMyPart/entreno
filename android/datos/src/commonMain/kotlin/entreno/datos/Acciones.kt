@@ -36,7 +36,7 @@ class Acciones(
         val programas = d.programas.first()
         val programa = programas.find { it.activo } ?: programas.firstOrNull() ?: return null
         val sesiones = d.todasLasSesiones()
-        val saltos = d.saltos.first()
+        val saltos = d.leerSaltos()
         val plantilla = Sesiones.siguientePlantilla(programa, sesiones, saltos) ?: return null
         val hoy = Instant.fromEpochMilliseconds(ahora()).toLocalDateTime(zona()).date
         val estado = Estres.evaluar(d.estres.first(), sesiones, hoy, zona())
@@ -63,9 +63,9 @@ class Acciones(
 
     /** Saltear un día: la rotación sigue con el próximo. Se guardan los últimos 30. */
     suspend fun saltear(programa: Programa, plantilla: Plantilla) =
-        d.guardarSaltos(d.saltos.first() + Salto(programa.id, plantilla.id, ahora()))
+        d.guardarSaltos(d.leerSaltos() + Salto(programa.id, plantilla.id, ahora()))
 
-    suspend fun deshacerSalto(salto: Salto) = d.guardarSaltos(d.saltos.first().filter { it.ts != salto.ts })
+    suspend fun deshacerSalto(salto: Salto) = d.guardarSaltos(d.leerSaltos().filter { it.ts != salto.ts })
 
     private fun conSerie(s: Sesion, p: Sesiones.Paso, cambio: (entreno.nucleo.SerieRegistro) -> entreno.nucleo.SerieRegistro): Sesion {
         val items = s.items.toMutableList()
@@ -139,9 +139,9 @@ class Acciones(
     }
 
     /** Saltear una sesión de running: la rotación sigue con la próxima. Se guardan los últimos 30. */
-    suspend fun saltearCarrera(tipo: TipoRot) = d.guardarSaltosCarrera(d.saltosCarrera.first() + SaltoCarrera(tipo, ahora()))
+    suspend fun saltearCarrera(tipo: TipoRot) = d.guardarSaltosCarrera(d.leerSaltosCarrera() + SaltoCarrera(tipo, ahora()))
 
-    suspend fun deshacerSaltoCarrera(salto: SaltoCarrera) = d.guardarSaltosCarrera(d.saltosCarrera.first().filter { it.ts != salto.ts })
+    suspend fun deshacerSaltoCarrera(salto: SaltoCarrera) = d.guardarSaltosCarrera(d.leerSaltosCarrera().filter { it.ts != salto.ts })
 
     suspend fun descartar() {
         val s = d.sesionAbierta() ?: return

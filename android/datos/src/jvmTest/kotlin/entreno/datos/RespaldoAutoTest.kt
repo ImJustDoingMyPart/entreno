@@ -76,8 +76,8 @@ class RespaldoAutoTest {
         assertEquals(2, d.carreras.first().size)
 
         a.saltearCarrera(TipoRot.LARGA)
-        val salto = d.saltosCarrera.first().single()
+        val salto = d.leerSaltosCarrera().single()
         a.deshacerSaltoCarrera(salto)
-        assertTrue(d.saltosCarrera.first().isEmpty())
+        assertTrue(d.leerSaltosCarrera().isEmpty())
     }
 }

@@ -1,5 +1,6 @@
 package entreno.app
 
+import android.app.ForegroundServiceStartNotAllowedException
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -11,17 +12,17 @@ import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
-import android.media.SoundPool
 import android.os.IBinder
 import android.os.PowerManager
-import android.os.SystemClock
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import entreno.nucleo.Locucion
 import entreno.nucleo.MarchaEnCurso
+import entreno.nucleo.Olvido
 import entreno.nucleo.PasoPlano
 import entreno.nucleo.Posicion
 import entreno.nucleo.Salida
+import entreno.nucleo.olvido
 import entreno.nucleo.plano
 import entreno.nucleo.posicion
 import entreno.nucleo.puedeDeshacer
@@ -31,22 +32,33 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import java.util.Locale
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * La guía de voz de Cardio (PLAN-cardio.md, "El servicio"). No lleva estado de la salida: cada 250 ms lee
- * la marcha guardada, calcula la posición y dice lo que quedó atrás. Si Android lo mata, al abrir la app
- * arranca de nuevo y sigue en el paso que corresponde.
+ * La guía de voz de Cardio (PLAN-cardio.md, "El servicio"). No lleva estado de la salida: lee la
+ * marcha guardada, calcula la posición, dice lo que quedó atrás y duerme hasta lo próximo que toque
+ * (`Locucion.espera`) o hasta que algo cambie. Si Android lo mata, al abrir la app arranca de nuevo y sigue
+ * en el paso que corresponde.
  */
 class GuiaVoz : Service() {
     private val alcance = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var guia: Job? = null
-    private var metronomo: Job? = null
-    private var cadencia: Int? = null
+    private val metronomo by lazy { Metronomo(this) }
+    /** Despierta a la guía: cambió la marcha, empezó o terminó una llamada, o se abrió la app. */
+    private val senal = Channel<Unit>(Channel.CONFLATED)
+    /** Lo que muestra la notificación, para no pisarla cuando el servicio se vuelve a llamar. */
+    private var mostrada: Notification? = null
+    /**
+     * Lo reinició el sistema con la app fuera de la vista: Android 17 puede negarle el audio (no hay error,
+     * solo falla el pedido de foco). `muda` es que lo negó, y la notificación pide abrir la app.
+     */
+    private var reiniciada = false
+    private var muda = false
 
     private lateinit var audio: AudioManager
     private lateinit var tts: TextToSpeech
@@ -74,17 +86,14 @@ class GuiaVoz : Service() {
         }
         .build()
 
-    private val clics = SoundPool.Builder().setMaxStreams(1)
-        .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
-        .build()
-    private var clic = 0
+    private val alCambiarModo = AudioManager.OnModeChangedListener { senal.trySend(Unit) }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
         audio = getSystemService(AudioManager::class.java)
-        clic = clics.load(this, R.raw.clic, 1)
+        audio.addOnModeChangedListener(mainExecutor, alCambiarModo)
         cerrojo = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "entreno:cardio")
         aviso.crearCanal()
         aviso.retirarTerminada()
@@ -92,17 +101,27 @@ class GuiaVoz : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        startForeground(AvisoCardio.ID, preparando(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+        try {
+            startForeground(AvisoCardio.ID, mostrada ?: preparando(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+        } catch (e: ForegroundServiceStartNotAllowedException) {
+            // Se retoma al abrir la app.
+            entreno.registro.anotar("voz-sin-servicio", "error" to e.message)
+            stopSelf()
+            return START_NOT_STICKY
+        }
+        // Sin intent es un reinicio del sistema; con intent, la app a la vista o la notificación.
+        reiniciada = intent == null
+        if (reiniciada) entreno.registro.anotar("reiniciada") else muda = false
         if (guia == null) {
             cerrojo.acquire(TOPE_MS)
+            alcance.launch { entreno.datos.marcha.collect { senal.trySend(Unit) } }
             guia = alcance.launch { guiar() }
-        }
+        } else senal.trySend(Unit)
         return START_STICKY
     }
 
     private fun prepararVoz() {
-        val argentina = Locale.forLanguageTag("es-AR")
-        if (tts.setLanguage(argentina) < TextToSpeech.LANG_AVAILABLE) tts.setLanguage(Locale.forLanguageTag("es"))
+        tts.enEspanol(entreno)
         tts.setAudioAttributes(voz)
         tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(id: String) {
@@ -121,15 +140,16 @@ class GuiaVoz : Service() {
                 if (pendientes.isEmpty()) audio.abandonAudioFocusRequest(foco)
             }
         })
-        val elegida = tts.voice
-        entreno.vozActual.value = elegida?.let { "Voz ${it.name}" + if (it.isNetworkConnectionRequired) ", que necesita internet." else ", sin internet." }
-            ?: "No hay una voz en español."
     }
 
+    /** En una llamada callan la voz, los pitidos y el metrónomo; el reloj sigue. */
+    private fun enLlamada() = audio.mode != AudioManager.MODE_NORMAL
+
     private fun decir(texto: String, prevista: Long) {
-        // En una llamada no se habla.
-        if (audio.mode != AudioManager.MODE_NORMAL || audio.requestAudioFocus(foco) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
-            entreno.registro.anotar("voz-callada", "texto" to texto, "prevista" to prevista)
+        val foco = if (enLlamada()) null else audio.requestAudioFocus(foco)
+        muda = reiniciada && foco == AudioManager.AUDIOFOCUS_REQUEST_FAILED
+        if (foco != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+            entreno.registro.anotar("voz-callada", "texto" to texto, "prevista" to prevista, "llamada" to (foco == null), "reiniciada" to reiniciada)
             return
         }
         val id = "frase${++numero}"
@@ -148,7 +168,7 @@ class GuiaVoz : Service() {
         var mostrado: AvisoCardio.Clave? = null
         var ultima: MarchaEnCurso? = null
         while (alcance.isActive) {
-            val m: MarchaEnCurso = entreno.datos.leerMarcha() ?: break
+            val m: MarchaEnCurso = entreno.accionesCardio.cerrarOlvidada() ?: break
             ultima = m
             val ahora = System.currentTimeMillis()
             val nueva = m.eventos.first().ts != inicio
@@ -167,23 +187,32 @@ class GuiaVoz : Service() {
             }
             for (salida in Locucion.cruces(pasos, antes, donde, m.velocidades)) when (salida) {
                 is Salida.Decir -> if (m.voz && hayVoz) decir(salida.texto, ahora - salida.atraso)
-                is Salida.Sonar -> entreno.plataforma.sonar(salida.sonido)
+                is Salida.Sonar -> if (!enLlamada()) entreno.plataforma.sonar(salida.sonido)
             }
             antes = donde
             // Un corte que terminó la salida se puede deshacer: hasta entonces, la guía espera.
             if (donde.terminada && !puedeDeshacer(m.eventos, ahora)) break
 
+            // Una pausa olvidada: la notificación queda con «Seguir», que vuelve a arrancar la guía.
+            if (olvido(donde, m.eventos, ahora) == Olvido.PAUSA) {
+                entreno.registro.anotar("pausa-olvidada")
+                stopForeground(STOP_FOREGROUND_DETACH)
+                stopSelf()
+                return
+            }
+
             val paso = pasos[donde.paso]
-            marcar(paso.paso.cadencia?.takeIf { !donde.enPausa && !donde.terminada && !donde.extra && !paso.llegada })
-            val clave = aviso.clave(m, donde, ahora)
+            metronomo.marcar(paso.paso.cadencia?.takeIf { !donde.enPausa && !donde.terminada && !donde.extra && !paso.llegada && !enLlamada() })
+            val clave = aviso.clave(m, donde, ahora, muda)
             // Terminada se redibuja durante la ventana de «Deshacer».
             if (clave != mostrado) {
                 mostrado = clave
-                getSystemService(NotificationManager::class.java).notify(AvisoCardio.ID, aviso.mientras(m, pasos, donde, ahora))
+                getSystemService(NotificationManager::class.java).notify(AvisoCardio.ID, aviso.mientras(m, pasos, donde, ahora, muda).also { mostrada = it })
             }
-            delay(CADA_MS)
+            val falta = Locucion.espera(pasos, m.eventos, donde, System.currentTimeMillis())
+            withTimeoutOrNull(minOf(falta ?: SIN_NOVEDAD_MS, SIN_NOVEDAD_MS)) { senal.receive() }
         }
-        marcar(null)
+        metronomo.marcar(null)
         // Terminada y sin guardar: la notificación lleva a la pantalla final.
         if (entreno.datos.leerMarcha() != null) ultima?.let(aviso::mostrarTerminada)
         // Que termine de hablar antes de irse.
@@ -193,25 +222,6 @@ class GuiaVoz : Service() {
             espera += CADA_MS
         }
         stopSelf()
-    }
-
-    /** Un clic cada dos pasos: cae siempre en el mismo pie. */
-    private fun marcar(pasosPorMinuto: Int?) {
-        if (pasosPorMinuto == cadencia) return
-        cadencia = pasosPorMinuto
-        metronomo?.cancel()
-        metronomo = pasosPorMinuto?.takeIf { it > 0 }?.let { c ->
-            alcance.launch {
-                val periodo = 60_000.0 * PASOS_POR_CLIC / c
-                val desde = SystemClock.elapsedRealtime()
-                var n = 0
-                while (isActive) {
-                    clics.play(clic, 1f, 1f, 1, 0, 1f)
-                    n++
-                    delay(maxOf(0L, desde + (n * periodo).toLong() - SystemClock.elapsedRealtime()))
-                }
-            }
-        }
     }
 
     private fun preparando(): Notification = Notification.Builder(this, AvisoCardio.CANAL)
@@ -225,7 +235,8 @@ class GuiaVoz : Service() {
     override fun onDestroy() {
         alcance.cancel()
         tts.shutdown()
-        clics.release()
+        metronomo.callar()
+        audio.removeOnModeChangedListener(alCambiarModo)
         audio.abandonAudioFocusRequest(foco)
         if (cerrojo.isHeld) cerrojo.release()
         super.onDestroy()
@@ -233,16 +244,21 @@ class GuiaVoz : Service() {
 
     companion object {
         private const val CADA_MS = 250L
+        /** Aunque no toque nada, se vuelve a mirar: el reloj del teléfono puede haberse corregido. */
+        private const val SIN_NOVEDAD_MS = 60_000L
         private const val ESPERA_MS = 15_000L
         private const val RECIEN_S = 3
-        private const val PASOS_POR_CLIC = 2
         /** El cerrojo se suelta solo si algo queda colgado. */
         private const val TOPE_MS = 5 * 3_600_000L
 
         /** Arranca la guía si hay una salida sin terminar. Se puede llamar de más. */
         suspend fun siHaceFalta(ctx: Context) {
-            val m = ctx.entreno.datos.leerMarcha() ?: return
-            if (posicion(plano(m.guion, m.lugar, m.margen), m.eventos, System.currentTimeMillis()).terminada) return
+            val m = ctx.entreno.accionesCardio.cerrarOlvidada() ?: return
+            val ahora = System.currentTimeMillis()
+            val donde = posicion(plano(m.guion, m.lugar, m.margen), m.eventos, ahora)
+            if (donde.terminada) return AvisoCardio(ctx).retirarEnPausa()
+            // Una pausa olvidada no necesita la guía hasta «Seguir».
+            if (olvido(donde, m.eventos, ahora) != null) return
             // Android no deja arrancarlo con la app fuera de la vista; se retoma al abrirla.
             runCatching { ctx.startForegroundService(Intent(ctx, GuiaVoz::class.java)) }
                 .onFailure { ctx.entreno.registro.anotar("voz-sin-servicio", "error" to it.message) }

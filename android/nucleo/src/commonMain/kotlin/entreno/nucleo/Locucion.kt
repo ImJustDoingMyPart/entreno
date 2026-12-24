@@ -73,6 +73,29 @@ object Locucion {
         is Salida.Sonar -> copy(atraso = atraso)
     }
 
+    /**
+     * Milisegundos hasta lo próximo que pasa sin que nadie toque nada: una frase, un pitido, el paso que sigue,
+     * el cierre de «Deshacer» o el tope de un olvido. Null si solo queda esperar una acción.
+     */
+    fun espera(plano: List<PasoPlano>, eventos: List<EventoMarcha>, pos: Posicion, ahora: Long): Long? {
+        val faltan = mutableListOf<Long>()
+        if (puedeDeshacer(eventos, ahora)) faltan += eventos.last().ts + MS_DESHACER - ahora
+        when {
+            pos.terminada -> Unit
+            pos.enPausa -> faltan += inicioDePausa(eventos, ahora) + MS_OLVIDO - ahora
+            pos.extra -> {
+                val cada = CADA * 1000L
+                faltan += cada - pos.msExtra % cada
+                faltan += MS_OLVIDO - pos.msExtra
+            }
+            else -> {
+                marcas(plano, pos.paso, velocidades = false).mapTo(faltan) { it.ms - pos.msEnPaso }
+                plano[pos.paso].segundos?.let { faltan += it * 1000L - pos.msEnPaso }
+            }
+        }
+        return faltan.filter { it > 0 }.minOrNull()
+    }
+
     /** Todo lo que quedó atrás entre `antes` y `ahora`: un tic atrasado del servicio no pierde frases. */
     fun cruces(plano: List<PasoPlano>, antes: Posicion, ahora: Posicion, velocidades: Boolean): List<Salida> {
         val salen = mutableListOf<Salida>()

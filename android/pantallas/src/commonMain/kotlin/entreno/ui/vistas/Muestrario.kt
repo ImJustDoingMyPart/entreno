@@ -10,6 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import entreno.ui.piezas.Atado
+import entreno.ui.piezas.Item
 import entreno.ui.piezas.Acciones
 import entreno.ui.piezas.AvisoCaja
 import entreno.ui.piezas.Barra
@@ -147,6 +149,12 @@ private fun LaminaSesion() {
             }
             else -> FilaLista("145 × 3–5 @7–9", "back-off", glifo = Iconos.Pendiente)
         }
+    }
+    // Lo encadenado (superserie, dropset): el mismo riel en la tarjeta, la lista, el descanso y Hoy.
+    Atado {
+        Texto("Superserie · 1 de 3", Tipo.rotulo)
+        Item("Remo con mancuerna", "10 @8")
+        Item("Press inclinado", "10 @8")
     }
     Caja {
         Fila {

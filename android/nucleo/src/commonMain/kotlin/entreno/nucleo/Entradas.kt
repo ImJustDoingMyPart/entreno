@@ -36,7 +36,13 @@ object Entradas {
             ?: anteriorGrupo.getOrNull(idx)?.hecho?.peso
             ?: previaHoy?.peso
             ?: if (ej.corporal) 0.0 else null
+        // Una bajada se precarga con lo que salió en esa misma bajada la vez anterior, no con la serie entera.
+        val bajadaAnterior = if (serie.tipo == TipoSerie.DROP) {
+            val cual = item.series.take(p.serie).count { it.grupo == serie.grupo && it.tipo == TipoSerie.DROP }
+            anterior?.item?.series?.filter { it.grupo == serie.grupo && it.tipo == TipoSerie.DROP }?.getOrNull(cual)?.hecho?.reps
+        } else null
         val reps = sugerencia?.reps
+            ?: bajadaAnterior
             ?: o.reps?.let { (if (o.alMenos) it.min else it.max).toInt() }
             ?: if (o.tiempo != null) null else (anteriorGrupo.getOrNull(idx)?.hecho?.reps ?: 10)
         val rpe = o.rpe?.min ?: rpeSugerido(s, p, ej, anteriorGrupo.getOrNull(idx)?.hecho?.rpe, peso, reps, bw)
@@ -56,6 +62,23 @@ object Entradas {
         val e1Dia = item.series.filter { it.grupo == 0 && it.ejercicioId == item.series[p.serie].ejercicioId }.maxOfOrNull { Calculos.e1rmDeSerie(it, ej, bw) ?: 0.0 } ?: 0.0
         if (e1Dia == 0.0 || peso == null || reps == null) return null
         return max(7.0, Rpe.rpeEsperado(if (ej.corporal) bw + peso else peso, reps, e1Dia))
+    }
+
+    /**
+     * Los kilos de cada bajada de la tanda si la primera serie se hace con `peso` y no con lo previsto: se
+     * calculan igual que al registrarla. Vacío si la tanda no es un dropset.
+     */
+    fun bajadas(s: Sesion, t: Sesiones.Tanda, peso: Double, sesiones: List<Sesion>, ajustes: Ajustes, ejercicios: Map<String, Ejercicio>): Map<Sesiones.Paso, Double> {
+        if (t.cadena != Sesiones.Cadena.DROPSET) return emptyMap()
+        val p = t.pasos.first()
+        val item = s.items[p.item]
+        val ej = ejercicios[item.ejercicioId] ?: return emptyMap()
+        val series = item.series.toMutableList()
+        for (q in t.pasos) series[q.serie] = series[q.serie].copy(hecho = null)
+        series[p.serie] = series[p.serie].copy(hecho = SerieHecha(peso, 1, null, 0))
+        val supuesta = s.copy(items = s.items.toMutableList().also { it[p.item] = item.copy(series = series) })
+        val nuevas = Sesiones.recalcular(supuesta, p.item, ej, sesiones, ajustes, ejercicios).items[p.item].series
+        return t.pasos.drop(1).mapNotNull { q -> nuevas[q.serie].objetivo.peso?.let { q to it } }.toMap()
     }
 
     /**

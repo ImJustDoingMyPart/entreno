@@ -47,6 +47,14 @@ class AccionesTest {
             a.deshacer(p)
             assertNull(d.sesionAbierta()!!.items[p.item].series[p.serie].hecho)
 
+            // Una tanda entera: queda todo registrado y un solo descanso, el de después de la última.
+            val dos = Sesiones.orden(d.sesionAbierta()!!).take(2)
+            val t = a.registrar(dos.map { Acciones.Anotacion(it, 100.0, 5, null) })!!
+            assertTrue(dos.all { Sesiones.serie(t.sesion, it).hecho != null })
+            assertEquals(reloj + t.descanso!!.total * 1000L, t.descanso!!.fin)
+            a.deshacer(dos)
+            assertTrue(dos.all { Sesiones.serie(d.sesionAbierta()!!, it).hecho == null })
+
             reloj += 3_600_000
             val cerrada = a.terminar()!!
             assertEquals(reloj, cerrada.fin)

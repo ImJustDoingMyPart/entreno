@@ -5,42 +5,54 @@ package entreno.nucleo
  * va antes (port de `textoPendiente` de `src/lib/aviso.ts`).
  */
 object Aviso {
-    data class Texto(val titulo: String, val cuerpo: String, val paso: Sesiones.Paso)
+    /** `paso` es la serie a la que apunta (en el calentamiento, la del ejercicio que se calienta). */
+    data class Texto(val titulo: String, val cuerpo: String, val paso: Sesiones.Paso, val tanda: Sesiones.Tanda)
 
-    /** Título y cuerpo para la primera serie sin registrar, o null si no queda ninguna. */
+    /** Título y cuerpo para la primera tanda sin registrar, o null si no queda ninguna. */
     fun pendiente(s: Sesion, ejercicios: Map<String, Ejercicio>, ajustes: Ajustes, calentadas: Map<String, Int>): Texto? {
-        val p = Sesiones.pendiente(s) ?: return null
-        val it = s.items[p.item]
-        val x = it.series[p.serie]
-        val ej = ejercicios[it.ejercicioId]
-        val suya = x.ejercicioId?.let { id -> ejercicios[id] } ?: ej
-        val nombre = suya?.nombre ?: "¿ejercicio borrado?"
-        val corporal = ej?.corporal ?: false
-        val trabajo = Formato.objetivo(x.objetivo, corporal)
+        val primero = Sesiones.pendiente(s) ?: return null
+        val tanda = Sesiones.tandaDe(s, primero) ?: return null
+        fun serie(p: Sesiones.Paso) = Sesiones.serie(s, p)
+        fun ej(p: Sesiones.Paso) = ejercicios[s.items[p.item].ejercicioId]
+        fun nombre(p: Sesiones.Paso) = (serie(p).ejercicioId?.let { ejercicios[it] } ?: ej(p))?.nombre ?: "¿ejercicio borrado?"
+        fun trabajo(p: Sesiones.Paso) = Formato.objetivo(serie(p).objetivo, ej(p)?.corporal ?: false)
 
-        if (ej != null && ajustes.avisoCalentamiento) {
-            val cal = Calentamiento.antes(ej, it, p.serie, ajustes, suya ?: ej)
-            val hechas = calentadas[it.slotId] ?: 0
-            val faltan = cal.drop(hechas)
-            if (faltan.isNotEmpty()) {
+        // El calentamiento de todos los ejercicios de la tanda va antes de arrancarla.
+        if (ajustes.avisoCalentamiento) {
+            for (p in tanda.pasos) {
+                val e = ej(p) ?: continue
+                val item = s.items[p.item]
+                val suya = serie(p).ejercicioId?.let { ejercicios[it] } ?: e
+                val cal = Calentamiento.antes(e, item, p.serie, ajustes, suya)
+                val hechas = calentadas[item.slotId] ?: 0
+                val faltan = cal.drop(hechas)
+                if (faltan.isEmpty()) continue
                 fun serieCal(k: SerieCalentamiento) =
                     "${if (k.porLado != 0.0) Formato.kg(k.peso) + " kg" else "barra"} × ${k.reps}${if (k.cinto) " (cinturón)" else ""}"
                 return Texto(
-                    "Calentamiento: $nombre, ${hechas + 1} de ${cal.size}",
-                    "${faltan.joinToString(" · ") { k -> serieCal(k) }}\nDespués: $trabajo",
-                    p,
+                    "Calentamiento: ${nombre(p)}, ${hechas + 1} de ${cal.size}",
+                    "${faltan.joinToString(" · ") { k -> serieCal(k) }}\nDespués: ${trabajo(p)}",
+                    p, tanda,
                 )
             }
         }
 
-        // Por posición y no por igualdad: dos series pendientes del mismo grupo son iguales como datos.
-        val comunes = it.series.count { y -> y.tipo == null }
-        val antes = it.series.take(p.serie).count { y -> y.tipo == null }
-        val cual = when (x.tipo) {
-            TipoSerie.MYO -> "myo-rep"
-            TipoSerie.DROP -> "drop"
-            null -> "serie ${antes + 1} de $comunes"
+        val nombres = tanda.pasos.distinctBy { it.item }.joinToString(" + ") { nombre(it) }
+        return when (tanda.cadena) {
+            Sesiones.Cadena.SUPERSERIE -> Texto(
+                "Superserie: $nombres",
+                tanda.pasos.joinToString("\n") { "${nombre(it)}: ${trabajo(it)}" },
+                primero, tanda,
+            )
+            Sesiones.Cadena.DROPSET -> Texto("Dropset: $nombres", "${trabajo(tanda.pasos[0])}, ${tanda.pasos.size - 1} bajadas", primero, tanda)
+            Sesiones.Cadena.MYO -> Texto("Myo-reps: $nombres", "${trabajo(tanda.pasos[0])}, ${tanda.pasos.size - 1} miniseries", primero, tanda)
+            Sesiones.Cadena.SERIE -> {
+                // Por posición y no por igualdad: dos series pendientes del mismo grupo son iguales como datos.
+                val series = s.items[primero.item].series
+                val comunes = series.count { it.tipo == null }
+                val antes = series.take(primero.serie).count { it.tipo == null }
+                Texto("Pendiente: $nombres, serie ${antes + 1} de $comunes", trabajo(primero), primero, tanda)
+            }
         }
-        return Texto("Pendiente: $nombre, $cual", trabajo, p)
     }
 }

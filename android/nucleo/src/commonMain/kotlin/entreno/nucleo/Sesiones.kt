@@ -124,16 +124,24 @@ object Sesiones {
 
     data class Paso(val item: Int, val serie: Int)
 
+    enum class Cadena { SERIE, SUPERSERIE, DROPSET, MYO }
+
     /**
-     * El orden en que se hacen las series. Los ítems en superserie con el anterior forman un bloque, y
+     * Lo que se hace de corrido, sin tocar el teléfono: una ronda de superserie, o una serie con sus bajadas
+     * o miniseries. Se muestra entera antes de arrancar y se anota de una vez. `ronda` cuenta desde 1.
+     */
+    data class Tanda(val pasos: List<Paso>, val cadena: Cadena, val ronda: Int, val rondas: Int)
+
+    /**
+     * Las tandas en el orden en que se hacen. Los ítems en superserie con el anterior forman un bloque, y
      * dentro del bloque se alterna. Las miniseries de myo-reps y las bajadas de un drop van pegadas a su serie.
      */
-    fun orden(sesion: Sesion): List<Paso> {
+    fun tandas(sesion: Sesion): List<Tanda> {
         val bloques = mutableListOf<MutableList<Int>>()
         sesion.items.forEachIndexed { i, it ->
             if (it.superserie && bloques.isNotEmpty()) bloques.last() += i else bloques += mutableListOf(i)
         }
-        val pasos = mutableListOf<Paso>()
+        val tandas = mutableListOf<Tanda>()
         for (b in bloques) {
             val rondas = b.map { i ->
                 val out = mutableListOf<MutableList<Int>>()
@@ -143,11 +151,25 @@ object Sesiones {
                 out
             }
             val max = rondas.maxOf { it.size }
-            for (r in 0 until max)
-                b.forEachIndexed { k, i -> for (serie in rondas[k].getOrNull(r) ?: emptyList()) pasos += Paso(i, serie) }
+            for (r in 0 until max) {
+                val pasos = b.flatMapIndexed { k, i -> rondas[k].getOrNull(r).orEmpty().map { Paso(i, it) } }
+                if (pasos.isEmpty()) continue
+                val tipos = pasos.map { sesion.items[it.item].series[it.serie].tipo }
+                val cadena = when {
+                    pasos.distinctBy { it.item }.size > 1 -> Cadena.SUPERSERIE
+                    TipoSerie.DROP in tipos -> Cadena.DROPSET
+                    TipoSerie.MYO in tipos -> Cadena.MYO
+                    else -> Cadena.SERIE
+                }
+                tandas += Tanda(pasos, cadena, r + 1, max)
+            }
         }
-        return pasos
+        return tandas
     }
+
+    fun orden(sesion: Sesion): List<Paso> = tandas(sesion).flatMap { it.pasos }
+
+    fun tandaDe(sesion: Sesion, p: Paso): Tanda? = tandas(sesion).find { p in it.pasos }
 
     fun serie(s: Sesion, p: Paso) = s.items[p.item].series[p.serie]
 

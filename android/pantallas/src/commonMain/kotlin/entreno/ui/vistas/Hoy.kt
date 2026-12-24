@@ -14,6 +14,11 @@ import entreno.datos.Acciones
 import entreno.nucleo.Estres
 import entreno.nucleo.Formato
 import entreno.nucleo.Sesion
+import entreno.nucleo.Sesiones
+import entreno.nucleo.Ejercicio
+import entreno.nucleo.ItemSesion
+import entreno.nucleo.TipoSerie
+import entreno.ui.piezas.Atado
 import entreno.ui.Estado
 import entreno.ui.Vista
 import entreno.ui.piezas.AvisoCaja
@@ -75,10 +80,16 @@ fun Hoy(e: Estado) {
         if (plantilla.slots.any { it.opcional == true }) {
             Boton(if (conOpcionales) "Con los opcionales" else "Sin los opcionales", { conOpcionales = !conOpcionales }, Variante.PLANO, chico = true)
         }
-        previa?.items?.forEach { it ->
-            val ej = ejercicios[it.ejercicioId]
-            val primera = it.series.firstOrNull()
-            Item(ej?.nombre ?: "?", primera?.let { s -> Formato.objetivo(s.objetivo, ej?.corporal ?: false) } ?: it.prescripcion)
+        previa?.let { p ->
+            for (i in p.items.indices) {
+                if (p.items[i].superserie) continue
+                val bloque = Sesiones.bloque(p, i)
+                if (bloque.size == 1) Previa(p.items[i], ejercicios)
+                else Atado {
+                    Texto("Superserie", Tipo.rotulo)
+                    for (j in bloque) Previa(p.items[j], ejercicios)
+                }
+            }
         }
         Acciones {
             Boton("Empezar", { e.hacer { empezar(plantilla, conOpcionales) } }, Variante.PRIMARIO, icono = Iconos.Empezar)
@@ -92,4 +103,17 @@ fun Hoy(e: Estado) {
             Boton("Deshacer", { e.hacer { deshacerSalto(s) } }, Variante.PLANO, chico = true, icono = Iconos.Deshacer)
         }
     }
+}
+
+@Composable
+private fun Previa(it: ItemSesion, ejercicios: Map<String, Ejercicio>) {
+    val ej = ejercicios[it.ejercicioId]
+    val primera = it.series.firstOrNull()
+    val objetivo = primera?.let { s -> Formato.objetivo(s.objetivo, ej?.corporal ?: false) } ?: it.prescripcion
+    val extra = when {
+        it.series.any { s -> s.tipo == TipoSerie.DROP } -> " · dropset"
+        it.series.any { s -> s.tipo == TipoSerie.MYO } -> " · myo-reps"
+        else -> ""
+    }
+    Item(ej?.nombre ?: "?", objetivo + extra)
 }

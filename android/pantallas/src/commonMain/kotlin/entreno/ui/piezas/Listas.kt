@@ -4,7 +4,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -99,5 +105,14 @@ fun Cabecera(titulo: String, detalle: String? = null, alVolver: (() -> Unit)? = 
             detalle?.let { Texto(it, Tipo.chico, tenue = true) }
         }
         final()
+    }
+}
+
+/** Lo que va encadenado (superserie, dropset): un riel a la izquierda que lo abraza. Igual en toda la app. */
+@Composable
+fun Atado(modifier: Modifier = Modifier, contenido: @Composable ColumnScope.() -> Unit) {
+    Row(modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Esp.x3)) {
+        Box(Modifier.width(Esp.x1).fillMaxHeight().clip(Radio.lleno).background(Tema.c.texto))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Esp.x2), content = contenido)
     }
 }

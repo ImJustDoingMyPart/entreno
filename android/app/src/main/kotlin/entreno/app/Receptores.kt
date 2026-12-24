@@ -3,6 +3,7 @@ package entreno.app
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import entreno.datos.Acciones
 import entreno.nucleo.Sesiones
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -55,7 +56,7 @@ class DesdeNotificacion : BroadcastReceiver() {
                 app.avisos.anotada = null
             }
             Avisos.SALTAR -> {
-                app.acciones.saltar(paso)
+                app.acciones.saltar(tanda(app, paso))
                 app.avisos.anotada = null
                 app.avisos.retirarFin()
             }
@@ -64,7 +65,7 @@ class DesdeNotificacion : BroadcastReceiver() {
                 app.avisos.anotada = null
             }
             Avisos.DESHACER -> {
-                app.acciones.deshacer(paso)
+                app.acciones.deshacer(tanda(app, paso))
                 app.acciones.terminarDescanso()
                 app.avisos.anotada = null
             }
@@ -72,28 +73,38 @@ class DesdeNotificacion : BroadcastReceiver() {
         app.avisos.actualizar()
     }
 
+    /** Las series de la tanda de `paso`: desde la notificación se actúa sobre todas. */
+    private suspend fun tanda(app: EntrenoApp, paso: Sesiones.Paso): List<Sesiones.Paso> =
+        app.datos.sesionAbierta()?.let { Sesiones.tandaDe(it, paso)?.pasos }.orEmpty()
+
     /**
-     * Confirma la serie con la carga y las reps que proponía la notificación y el RPE del botón tocado
-     * (sin RPE en "Hecha"). Queda en el registro de la puerta con `bloqueada`.
+     * Confirma la tanda con las cargas y las reps que proponía la notificación. El RPE del botón tocado va a
+     * la serie que lo lleva; con "Hecha", cada una queda con su sugerido. Queda en el registro de la puerta
+     * con `bloqueada`.
      */
     private suspend fun hecha(app: EntrenoApp, intent: Intent, paso: Sesiones.Paso) {
         val bloqueada = app.avisos.bloqueada()
         val rpe = if (intent.hasExtra(Avisos.EXTRA_RPE)) intent.getDoubleExtra(Avisos.EXTRA_RPE, 0.0) else null
         val s = app.datos.sesionAbierta()
+        val pasos = tanda(app, paso)
         // Si la serie ya no está pendiente (se anotó en la app mientras tanto), no se pisa.
-        val pendiente = s != null && paso.item in s.items.indices && paso.serie in s.items[paso.item].series.indices &&
-            Sesiones.serie(s, paso).let { it.hecho == null && it.saltada != true }
-        val v = if (pendiente) app.avisos.valores(paso) else null
-        val reps = v?.reps
-        val ej = s?.let { app.datos.todosLosEjercicios()[it.items[paso.item].ejercicioId] }
-        if (v == null || reps == null || ej == null) {
+        val pendientes = pasos.filter { s != null && Sesiones.serie(s, it).let { x -> x.hecho == null && x.saltada != true } }
+        val valores = pendientes.map { it to app.avisos.valores(it) }
+        val anotaciones = valores.mapNotNull { (p, v) ->
+            val reps = v?.reps ?: return@mapNotNull null
+            Acciones.Anotacion(p, v.peso, reps, if (rpe != null && v.rpe != null) rpe else v.rpe)
+        }
+        if (s == null || anotaciones.isEmpty() || anotaciones.size != valores.size) {
             app.avisos.error = "la serie ya no está pendiente"
             app.registro.anotar("anotar", "bloqueada" to bloqueada, "rpe" to rpe, "guardada" to false, "error" to "no pendiente")
             return
         }
-        app.acciones.registrar(paso, v.peso, reps, rpe)
+        app.acciones.registrar(anotaciones)
         app.avisos.error = null
-        app.avisos.anotada = paso to app.avisos.hecha(v.peso, reps, rpe, ej.corporal)
+        val ejercicios = app.datos.todosLosEjercicios()
+        app.avisos.anotada = pendientes.first() to anotaciones.joinToString(" → ") {
+            app.avisos.hecha(it.peso, it.reps, it.rpe, ejercicios[s.items[it.paso.item].ejercicioId]?.corporal ?: false)
+        }
         app.avisos.retirarFin()
         app.registro.anotar("anotar", "bloqueada" to bloqueada, "rpe" to rpe, "guardada" to true)
     }

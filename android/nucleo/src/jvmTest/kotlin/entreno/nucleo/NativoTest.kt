@@ -69,6 +69,17 @@ class NativoTest {
     }
 
     @Test
+    fun tandas() {
+        val P = Sesiones::Paso
+        val t = Sesiones.tandas(sesion)
+        assertEquals(listOf(Sesiones.Cadena.SERIE, Sesiones.Cadena.SERIE, Sesiones.Cadena.SUPERSERIE, Sesiones.Cadena.SUPERSERIE), t.map { it.cadena })
+        assertEquals(listOf(P(1, 0), P(1, 1), P(2, 0)), t[2].pasos)
+        assertEquals(Sesiones.orden(sesion), t.flatMap { it.pasos })
+        val solo = sesion.copy(items = listOf(sesion.items[1]))
+        assertEquals(listOf(Sesiones.Cadena.DROPSET, Sesiones.Cadena.DROPSET), Sesiones.tandas(solo).map { it.cadena })
+    }
+
+    @Test
     fun opcionesDeRpeEnLaNotificacion() {
         assertEquals(listOf(7.0, 8.0, 9.0), Entradas.opcionesRpe(8.0))
         assertEquals(listOf(7.5, 8.5, 9.5), Entradas.opcionesRpe(8.5))

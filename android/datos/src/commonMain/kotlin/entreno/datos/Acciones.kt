@@ -82,36 +82,50 @@ class Acciones(
 
     data class Registrada(val sesion: Sesion, val descanso: DescansoEnCurso?)
 
+    /** Lo que se anota de una serie. */
+    data class Anotacion(val paso: Sesiones.Paso, val peso: Double?, val reps: Int, val rpe: Double?)
+
     /**
-     * Registra lo hecho en una serie y, si era nueva y queda alguna pendiente, guarda el descanso que
-     * corresponde (antes de que la plataforma programe la alarma). Corregir una ya registrada no arranca
-     * otro descanso.
+     * Registra una tanda entera (o una serie suelta) de una vez y, si había algo nuevo y queda alguna serie
+     * pendiente, guarda el descanso que corresponde después de la última (antes de que la plataforma
+     * programe la alarma). Corregir lo ya registrado no arranca otro descanso.
      */
-    suspend fun registrar(p: Sesiones.Paso, peso: Double?, reps: Int, rpe: Double?): Registrada? {
+    suspend fun registrar(tanda: List<Anotacion>): Registrada? {
         val abierta = d.sesionAbierta() ?: return null
-        val yaEstaba = Sesiones.serie(abierta, p).hecho != null
+        if (tanda.isEmpty()) return null
+        val yaEstaba = tanda.all { Sesiones.serie(abierta, it.paso).hecho != null }
         val t = ahora()
-        var s = conSerie(abierta, p) { it.copy(hecho = SerieHecha(peso, reps, rpe, t), saltada = false) }
-        s = recalculada(s, p.item)
+        var s = tanda.fold(abierta) { s, a -> conSerie(s, a.paso) { it.copy(hecho = SerieHecha(a.peso, a.reps, a.rpe, t), saltada = false) } }
+        for (item in tanda.map { it.paso.item }.distinct()) s = recalculada(s, item)
         d.guardar(s)
         if (yaEstaba) return Registrada(s, d.leerDescanso())
         val siguiente = Sesiones.pendiente(s)
         val descanso = siguiente?.let {
-            val pausa = Sesiones.segundosDescanso(s, p, it, d.todosLosEjercicios(), d.leerAjustes().descanso)
+            val pausa = Sesiones.segundosDescanso(s, tanda.last().paso, it, d.todosLosEjercicios(), d.leerAjustes().descanso)
             DescansoEnCurso(t + pausa.seg * 1000L, pausa.seg, pausa.motivo)
         }
         d.guardarDescanso(descanso)
         return Registrada(s, descanso)
     }
 
-    suspend fun saltar(p: Sesiones.Paso): Sesion? {
+    suspend fun registrar(p: Sesiones.Paso, peso: Double?, reps: Int, rpe: Double?): Registrada? = registrar(listOf(Anotacion(p, peso, reps, rpe)))
+
+    suspend fun saltar(p: Sesiones.Paso): Sesion? = saltar(listOf(p))
+
+    suspend fun deshacer(p: Sesiones.Paso): Sesion? = deshacer(listOf(p))
+
+    /** Saltea las que no estén registradas. */
+    suspend fun saltar(pasos: List<Sesiones.Paso>): Sesion? {
         val abierta = d.sesionAbierta() ?: return null
-        return conSerie(abierta, p) { it.copy(saltada = true) }.also { d.guardar(it) }
+        val s = pasos.filter { Sesiones.serie(abierta, it).hecho == null }.fold(abierta) { s, p -> conSerie(s, p) { it.copy(saltada = true) } }
+        d.guardar(s)
+        return s
     }
 
-    suspend fun deshacer(p: Sesiones.Paso): Sesion? {
+    suspend fun deshacer(pasos: List<Sesiones.Paso>): Sesion? {
         val abierta = d.sesionAbierta() ?: return null
-        val s = recalculada(conSerie(abierta, p) { it.copy(hecho = null, saltada = false) }, p.item)
+        var s = pasos.fold(abierta) { s, p -> conSerie(s, p) { it.copy(hecho = null, saltada = false) } }
+        for (item in pasos.map { it.item }.distinct()) s = recalculada(s, item)
         d.guardar(s)
         return s
     }

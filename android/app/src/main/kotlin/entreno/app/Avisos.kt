@@ -94,6 +94,16 @@ class Avisos(private val app: EntrenoApp) {
     private suspend fun accionesSerie(texto: Aviso.Texto, calentando: Boolean): List<Notification.Action> {
         val p = texto.paso
         if (calentando) return listOf(boton("Calentada", accion(CALENTADA, p, 11)))
+        // En una tanda con RPE en más de un ejercicio no hay un solo RPE que elegir: "Hecha" anota el sugerido de cada uno.
+        if (texto.tanda.pasos.size > 1) {
+            val vs = texto.tanda.pasos.map { valores(it) }
+            val conRpe = texto.tanda.pasos.indices.filter { vs[it]?.rpe != null }
+            val saltarTanda = boton("Saltar", accion(SALTAR, p, 6))
+            if (vs.any { it?.reps == null }) return listOf(saltarTanda)
+            val opciones = if (conRpe.size == 1) entreno.nucleo.Entradas.opcionesRpe(vs[conRpe[0]]!!.rpe) else emptyList()
+            if (opciones.isEmpty()) return listOf(boton("Hecha", accion(HECHA, p, 8)), saltarTanda)
+            return opciones.mapIndexed { i, rpe -> boton("@${Formato.kg(rpe)}", accionRpe(p, rpe, 8 + i)) }
+        }
         val v = valores(p) ?: return listOf(boton("Saltar", accion(SALTAR, p, 6)))
         val saltar = boton("Saltar", accion(SALTAR, p, 6))
         if (v.reps == null) return listOf(saltar)
@@ -121,10 +131,9 @@ class Avisos(private val app: EntrenoApp) {
 
     /** "Tocá el RPE para anotar 18 kg × 8": lo que va a quedar guardado, a la vista antes de tocar. */
     private suspend fun queSeAnota(texto: Aviso.Texto, corporal: Boolean): String? {
-        val v = valores(texto.paso) ?: return null
-        val reps = v.reps ?: return null
-        val hecha = Formato.hecha(entreno.nucleo.SerieHecha(v.peso, reps, null, 0), corporal)
-        return if (v.rpe == null) "Hecha anota $hecha" else "Tocá el RPE para anotar $hecha"
+        val vs = texto.tanda.pasos.map { valores(it) ?: return null }
+        val hecha = vs.map { Formato.hecha(entreno.nucleo.SerieHecha(it.peso, it.reps ?: return null, null, 0), corporal) }.joinToString(" → ")
+        return if (vs.count { it.rpe != null } != 1) "Hecha anota $hecha" else "Tocá el RPE para anotar $hecha"
     }
 
     /** Reprograma la alarma y redibuja la notificación a partir de la base. Se puede llamar de más. */
@@ -228,7 +237,7 @@ class Avisos(private val app: EntrenoApp) {
         val b = Notification.Builder(app, CANAL_FIN)
             .setSmallIcon(R.drawable.icono)
             .setContentTitle("Fin del descanso")
-            .setContentText(texto?.let { "${it.titulo.removePrefix("Pendiente: ")} · ${it.cuerpo.substringAfterLast("\n").removePrefix("Después: ")}" } ?: "Sin series pendientes")
+            .setContentText(texto?.let { "${it.titulo.removePrefix("Pendiente: ")} · ${it.cuerpo.substringAfterLast("Después: ").replace("\n", " · ")}" } ?: "Sin series pendientes")
             .setCategory(Notification.CATEGORY_ALARM)
             .setColor(ACENTO)
             .setVisibility(Notification.VISIBILITY_PUBLIC)

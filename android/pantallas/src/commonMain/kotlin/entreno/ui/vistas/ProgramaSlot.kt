@@ -14,6 +14,7 @@ import entreno.nucleo.Escritura
 import entreno.nucleo.Grupo
 import entreno.nucleo.Nivel
 import entreno.nucleo.Notacion
+import entreno.nucleo.Periodizacion
 import entreno.nucleo.Posturas
 import entreno.nucleo.Prescripcion
 import entreno.nucleo.Resultado
@@ -73,18 +74,21 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
         Cabecera("Ejercicio", "ya no está en el programa", { e.volver() })
         return
     }
-    val s = dia.slots[i]
+    val semana = e.semanaDe(p)
+    val s = dia.slots[i].let { it.copy(prescripcion = Periodizacion.de(it, semana)) }
+    val seHace = s.prescripcion.isNotBlank()
     val ej = ejercicios[s.ejercicioId]
     val leida = Notacion.interpretar(s.prescripcion)
     val pres = (leida as? Resultado.Ok)?.valor
     // La misma cuenta que arma el play, para decir cuántos kilos serían hoy.
-    val previa = remember(p, dia, ejercicios, sesiones, ajustes) {
-        Sesiones.armarSesion(p, dia, ejercicios, sesiones, ajustes, false, "previa", e.ahora()).items.find { it.slotId == s.id }
+    val previa = remember(p, dia, semana, ejercicios, sesiones, ajustes) {
+        val ciclo = Sesiones.ultimoPaso(p, sesiones)?.ciclo
+        Sesiones.armarSesion(p, Periodizacion.enSemana(dia, semana), ejercicios, sesiones, ajustes, false, "previa", e.ahora(), semana, ciclo).items.find { it.slotId == s.id }
     }
 
     Cabecera(ej?.nombre ?: "?", "${dia.nombre} · ${ORDINALES.getOrNull(i) ?: "${i + 1}º"} ejercicio de ${dia.slots.size}", { e.volver() })
 
-    val cambiar = { e.hoja = { ElegirEjercicio(e, d) { id -> e.cambiarPrograma { it.conSlot(d.dia, d.slot) { x -> x.copy(ejercicioId = id, prescripcion = Posturas.alCambiar(x, id, ejercicios)) } }; e.hoja = null } } }
+    val cambiar = { e.hoja = { ElegirEjercicio(e, d) { id -> e.cambiarPrograma { it.conSlot(d.dia, d.slot) { x -> Periodizacion.enTodas(x) { Posturas.alCambiar(x.copy(prescripcion = it), id, ejercicios) }.copy(ejercicioId = id) } }; e.hoja = null } } }
     val raiz = ej?.let { Variantes.raiz(it, ejercicios) }
     val conVariantes = raiz != null && raiz.nivel != Nivel.ACCESORIO && (o.variantes || ej.variantes.isNotEmpty())
     val filas = buildList {
@@ -95,16 +99,26 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
 
     ej?.indicaciones?.let { Texto(it, Tipo.chico, tenue = true) }
 
+    ElegirSemana(e, p)
+    if (semana != null) {
+        Lista(listOf(0)) { Entrar("Avance por semana", "armar todas las semanas desde la primera") { e.hoja = { HojaAvance(e, d) } } }
+        Interruptor("Esta semana se hace", seHace, { v ->
+            e.cambiarPrograma { it.conPrescripcion(d, semana, if (v) dia.slots[i].prescripcion else "") }
+        })
+    }
+
     // El texto se edita aparte y solo se guarda cuando se entiende.
-    var modoTexto by remember(s.id) { mutableStateOf(pres == null) }
-    var borrador by remember(s.id, modoTexto) { mutableStateOf(s.prescripcion) }
-    val ofreceTexto = o.texto || pres == null
+    var modoTexto by remember(s.id, semana, seHace) { mutableStateOf(pres == null) }
+    var borrador by remember(s.id, semana, seHace, modoTexto) { mutableStateOf(s.prescripcion) }
+    val ofreceTexto = seHace && (o.texto || pres == null)
     if (ofreceTexto) Segmentado(listOf("Botones", "Texto"), if (modoTexto) 1 else 0, { it?.let { n -> modoTexto = n == 1 } })
 
-    if (modoTexto) {
+    if (!seHace) {
+        Texto("Vuelve a aparecer en las semanas en que se hace.", Tipo.chico, tenue = true)
+    } else if (modoTexto) {
         CampoPrescripcion(borrador, { v ->
             borrador = v
-            if (Notacion.interpretar(v) is Resultado.Ok) e.cambiarPrograma { it.conSlot(d.dia, d.slot) { x -> x.copy(prescripcion = v) } }
+            if (Notacion.interpretar(v) is Resultado.Ok) e.cambiarPrograma { it.conPrescripcion(d, semana, v) }
         })
         (Notacion.interpretar(borrador) as? Resultado.Error)?.let { AvisoCaja("${it.error.replaceFirstChar(Char::uppercase)}. Queda guardado lo último que se entendió.", alto = true) }
         Lista(listOf(0)) { Entrar("Notación", "cómo se escribe cada cosa") { e.ir(Destino.Notacion) } }
@@ -118,7 +132,7 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
         Boton("Agregar otras series", {
             // Nacen como la última, sin técnica ni peso, que es lo más común en unas back-off.
             val nuevo = pres.grupos.last().copy(extra = null, carga = null)
-            e.cambiarPrograma { it.conSlot(d.dia, d.slot) { x -> x.copy(prescripcion = Escritura.escribir(pres.copy(grupos = pres.grupos + nuevo))) } }
+            e.cambiarPrograma { it.conPrescripcion(d, semana, Escritura.escribir(pres.copy(grupos = pres.grupos + nuevo))) }
             e.hoja = { HojaGrupo(e, d, pres.grupos.size) }
         }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
     }

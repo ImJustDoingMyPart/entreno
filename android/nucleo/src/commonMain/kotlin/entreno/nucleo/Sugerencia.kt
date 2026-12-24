@@ -26,6 +26,8 @@ data class DatosSugerencia(
     val incremento: Double,
     /** La combinación de referencia de la familia: de ahí arranca una que no tiene historial. */
     val referencia: Ejercicio? = null,
+    /** Solo en un programa con semanas. */
+    val periodo: Periodo? = null,
 )
 
 object Sugerencias {
@@ -55,7 +57,10 @@ object Sugerencias {
     private fun e1rmPrudente(c: Caso, repsPedidas: Int): Double? {
         val d = c.d
         fun delHistorial(ej: Ejercicio): Mejor? =
-            Calculos.apariciones(ej.id, d.sesiones, d.sesionId)
+            d.periodo?.let { p ->
+                Calculos.apariciones(ej.id, d.sesiones.filter(p::incluye), d.sesionId)
+                    .mapNotNull { (sesion, item) -> mejorSerie(item.series, ej, sesion.pesoCorporal ?: d.pesoCorporal) }.maxByOrNull { it.e1rm }
+            } ?: Calculos.apariciones(ej.id, d.sesiones, d.sesionId)
                 .firstNotNullOfOrNull { (sesion, item) -> mejorSerie(item.series, ej, sesion.pesoCorporal ?: d.pesoCorporal) }
 
         var de = d.ej
@@ -77,11 +82,19 @@ object Sugerencias {
 
     private class Vez(val sesion: Sesion, val delGrupo: List<SerieRegistro>, val previas: List<SerieRegistro>)
 
-    /** La última vez que este slot, con esta prescripción, tuvo series hechas en este grupo. */
+    /**
+     * La última vez que este slot, con esta prescripción, tuvo series hechas en este grupo. En un programa con
+     * semanas alcanza con que el grupo pida el mismo esfuerzo: sumar una serie no reinicia la progresión.
+     */
     private fun vezDelSlot(c: Caso): Vez? {
         val d = c.d
         for ((sesion, item) in Calculos.apariciones(d.ej.id, d.sesiones, d.sesionId)) {
-            if (item.slotId != d.slotId || item.prescripcion != d.prescripcion) continue
+            if (item.slotId != d.slotId) continue
+            if (item.prescripcion != d.prescripcion) {
+                if (d.periodo == null) continue
+                val g = (Notacion.interpretar(item.prescripcion) as? Resultado.Ok)?.valor?.grupos?.getOrNull(c.grupo)
+                if (g == null || !Periodizacion.mismoEsfuerzo(g, c.g)) continue
+            }
             val delGrupo = item.series.filter { it.grupo == c.grupo && it.tipo == null }
             val previas = delGrupo.filter { it.hecho != null }
             if (previas.isNotEmpty()) return Vez(sesion, delGrupo, previas)
@@ -231,7 +244,7 @@ object Sugerencias {
         if (base == null || rpe == null) return Sugerencia(null, maxR, "primera vez: buscá la carga que dé esto")
         // En un corporal la tabla puede dar un lastre negativo: eso sería pedir asistencia.
         val carga = aCargar(base * Rpe.fraccion(maxR, rpe.min), d)
-        return Sugerencia(if (ej.corporal) max(0.0, carga) else carga, maxR, "primera vez: calculada con tu e1RM, con margen")
+        return Sugerencia(if (ej.corporal) max(0.0, carga) else carga, maxR, if (d.periodo != null) "calculada con tu e1RM para el esfuerzo de esta semana" else "primera vez: calculada con tu e1RM, con margen")
     }
 
     /** Pone la sugerencia como objetivo de las series pendientes: si no, la app mostraría dos pesos distintos. */

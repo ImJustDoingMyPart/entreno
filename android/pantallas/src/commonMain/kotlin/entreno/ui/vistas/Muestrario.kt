@@ -81,6 +81,9 @@ val laminas = listOf(
     Lamina("31-ejercicio-avanzado") { PEjercicioPro() },
     Lamina("32-nivel") { PNivel() },
     Lamina("33-postura") { PPostura() },
+    Lamina("34-semanas") { PSemanas() },
+    Lamina("35-avance") { PAvance() },
+    Lamina("36-cierre-de-ciclo") { PCierreCiclo() },
 )
 
 @Composable

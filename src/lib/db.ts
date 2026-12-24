@@ -42,6 +42,8 @@ export type Slot = {
   superserie: boolean;
   /** Se puede dejar afuera desde Hoy sin tocar la plantilla. */
   opcional?: boolean;
+  /** App nativa: la prescripción de cada semana del ciclo. La PWA la conserva sin usarla (toma `prescripcion`, la primera). */
+  semanas?: string[] | null;
 };
 
 export type Plantilla = { id: string; nombre: string; slots: Slot[] };
@@ -52,13 +54,16 @@ export type Programa = {
   activo: boolean;
   /** La rotación: Día 1 → 2 → 3 → 1… Secuencia, no calendario. */
   plantillas: Plantilla[];
+  /** App nativa: semanas del ciclo y último ciclo revisado. */
+  semanas?: number | null;
+  revisado?: number | null;
 };
 
 /**
  * Un día de la rotación que se salteó a propósito: corre la secuencia como si se hubiera hecho, sin
  * dejar una sesión. Se guarda en el ajuste `saltos`.
  */
-export type Salto = { programaId: string; plantillaId: string; ts: number };
+export type Salto = { programaId: string; plantillaId: string; ts: number; semana?: number | null; ciclo?: number | null };
 
 /** Una sesión de la rotación de running que se salteó a propósito. Se guarda en el ajuste `saltosCarrera`. */
 export type SaltoCarrera = { tipo: 'larga' | 'especifica' | 'facil' | 'umbral'; ts: number };
@@ -107,6 +112,9 @@ export type Sesion = {
   pesoCorporal: number | null;
   nota: string;
   items: ItemSesion[];
+  /** App nativa: la semana y el ciclo, en un programa con semanas. */
+  semana?: number | null;
+  ciclo?: number | null;
 };
 
 /** Día estresante (sección 7): horas de estrés sostenido y, opcional, de sueño. */

@@ -62,6 +62,8 @@ data class Slot(
     val superserie: Boolean,
     /** Se puede dejar afuera desde Hoy sin tocar la plantilla. */
     val opcional: Boolean? = null,
+    /** La prescripción de cada semana del ciclo ([Periodizacion]); `prescripcion` repite la primera. Ausente: igual todas. */
+    val semanas: List<String>? = null,
 )
 
 @Serializable
@@ -74,11 +76,15 @@ data class Programa(
     val activo: Boolean,
     /** La rotación: Día 1 → 2 → 3 → 1… Secuencia, no calendario. */
     val plantillas: List<Plantilla>,
+    /** Cuántas semanas (vueltas a la rotación) dura el ciclo; ausente, no tiene semanas. */
+    val semanas: Int? = null,
+    /** El último ciclo para el que ya se contestó si subir las cargas. */
+    val revisado: Int? = null,
 )
 
 /** Un día de la rotación que se salteó a propósito. Se guarda en el ajuste `saltos`. */
 @Serializable
-data class Salto(val programaId: String, val plantillaId: String, val ts: Long)
+data class Salto(val programaId: String, val plantillaId: String, val ts: Long, val semana: Int? = null, val ciclo: Int? = null)
 
 @Serializable
 data class Rango(val min: Double, val max: Double) {
@@ -141,6 +147,9 @@ data class Sesion(
     val pesoCorporal: Double?,
     val nota: String,
     val items: List<ItemSesion>,
+    /** En un programa con semanas, la que tocó y en qué ciclo, las dos desde 1. */
+    val semana: Int? = null,
+    val ciclo: Int? = null,
 )
 
 /** Día estresante (sección 7): horas de estrés sostenido y, opcional, de sueño. */

@@ -9,7 +9,9 @@ import entreno.nucleo.Respaldo
 import entreno.ui.piezas.CuerpoHoja
 import entreno.ui.vistas.EditorEjercicio
 import entreno.ui.vistas.ElegirEjercicio
+import entreno.ui.vistas.HojaAvance
 import entreno.ui.vistas.HojaGrupo
+import entreno.ui.vistas.Hoy
 import entreno.ui.vistas.MenuPrograma
 import entreno.ui.vistas.VariantesEjercicio
 import entreno.ui.vistas.EditorSlot
@@ -74,6 +76,25 @@ class PantallasProgramaTest {
         e.acciones.empezar(conYoga.plantillas.first(), true)
         e.abierta.first { it != null }
         dibujar("34-play-postura") { Play(e) }
+
+        // La rutina con una copia de cada día por semana, juntada desde el menú, y después ya con semanas.
+        e.acciones.descartar()
+        e.abierta.first { it == null }
+        fun dia(w: Int, n: Int, s: String, r: String) = entreno.nucleo.Plantilla("w$w$n", "$w.$n", listOf(entreno.nucleo.Slot("w$w$n-a", p.plantillas[n - 1].slots[0].ejercicioId, s, false), entreno.nucleo.Slot("w$w$n-b", silla.id, r, false)))
+        val largo = p.copy(plantillas = (1..3).flatMap { w -> listOf(dia(w, 1, "${w + 2}x5@7", "3x${w * 10}s@7"), dia(w, 2, "3x${9 - w}@8", "3x20s@7")) })
+        d.guardar(largo)
+        e.guardarPrograma(largo)
+        e.programas.first { l -> l.any { it.plantillas.size == 6 } }
+        dibujar("35-hoja-menu-juntar") { CuerpoHoja { MenuPrograma(e) } }
+        e.juntarSemanas(entreno.nucleo.Periodizacion.juntar(largo)!!)
+        e.programas.first { l -> l.any { it.semanas == 3 } }
+        e.semana = 2
+        dibujar("36-programa-semanas") { Programa(e) }
+        val conSemanas = Destino.Slot("w11", "w11-a")
+        dibujar("37-ejercicio-semana") { EditorSlot(e, conSemanas) }
+        dibujar("38-hoja-avance") { CuerpoHoja { HojaAvance(e, conSemanas) } }
+        dibujar("39-hoja-menu-semanas") { CuerpoHoja { MenuPrograma(e) } }
+        dibujar("40-hoy-semanas") { Hoy(e) }
 
         d.cerrar(); f.delete(); Unit
     }

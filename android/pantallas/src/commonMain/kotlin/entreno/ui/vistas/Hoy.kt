@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import entreno.datos.Acciones
 import entreno.nucleo.Estres
 import entreno.nucleo.Formato
+import entreno.nucleo.Periodizacion
 import entreno.nucleo.Sesion
 import entreno.nucleo.Sesiones
 import entreno.nucleo.Ejercicio
@@ -42,12 +43,14 @@ fun Hoy(e: Estado) {
 
     var hoy by remember { mutableStateOf<Acciones.Hoy?>(null) }
     var elegida by remember { mutableStateOf<String?>(null) }
+    var semanaElegida by remember { mutableStateOf<Int?>(null) }
     var conOpcionales by remember { mutableStateOf(true) }
     var previa by remember { mutableStateOf<Sesion?>(null) }
 
     LaunchedEffect(sesiones, programas, saltos, estres) { hoy = e.acciones.hoy() }
     val plantilla = hoy?.let { h -> h.programa.plantillas.find { it.id == elegida } ?: h.plantilla }
-    LaunchedEffect(plantilla, conOpcionales, sesiones, ajustes, ejercicios) { previa = plantilla?.let { e.acciones.previa(it, conOpcionales) } }
+    val semana = hoy?.semana?.let { semanaElegida ?: it }
+    LaunchedEffect(plantilla, semana, conOpcionales, sesiones, ajustes, ejercicios) { previa = plantilla?.let { e.acciones.previa(it, conOpcionales, semana) } }
 
     // Un respaldo que falla en silencio es como no tenerlo: se avisa donde se mira siempre.
     val respaldo by e.plataforma.respaldoAuto.collectAsState()
@@ -71,12 +74,23 @@ fun Hoy(e: Estado) {
 
     for (a in h.avisos) AvisoCaja(a.texto, a.nivel == Estres.NivelAviso.ALTO)
 
+    val juntado = remember(h.programa) { Periodizacion.juntar(h.programa)?.takeIf { it.porNombre } }
+    if (juntado != null) Caja {
+        Texto("Los programas ahora tienen semanas", Tipo.titulo)
+        JuntarSemanas(juntado) { elegida = null; e.juntarSemanas(juntado) }
+    }
+
+    h.subidas?.let { CierreCiclo(e, h.programa, h.ciclo!!, it, ejercicios) }
+
     Caja(destacada = true) {
         Texto(h.programa.nombre, Tipo.rotulo, tenue = true)
         Texto(plantilla.nombre, Tipo.titulo)
         Fila {
             for (p in h.programa.plantillas) Boton(p.nombre, { elegida = p.id }, if (p.id == plantilla.id) Variante.NORMAL else Variante.PLANO, chico = true)
         }
+        if (semana != null) Boton("Semana $semana de ${h.programa.semanas}", {
+            e.hoja = { HojaSemana(h.programa.semanas!!, semana, h.semana!!) { semanaElegida = it; e.hoja = null } }
+        }, Variante.PLANO, chico = true)
         if (plantilla.slots.any { it.opcional == true }) {
             Boton(if (conOpcionales) "Con los opcionales" else "Sin los opcionales", { conOpcionales = !conOpcionales }, Variante.PLANO, chico = true)
         }
@@ -92,12 +106,12 @@ fun Hoy(e: Estado) {
             }
         }
         Acciones {
-            Boton("Empezar", { e.hacer { empezar(plantilla, conOpcionales) } }, Variante.PRIMARIO, icono = Iconos.Empezar)
-            Boton("Saltear ${plantilla.nombre}", { e.hacer { saltear(h.programa, plantilla) }; elegida = null }, Variante.PLANO, chico = true, icono = Iconos.Saltar)
+            Boton("Empezar", { e.hacer { empezar(plantilla, conOpcionales, semana) }; semanaElegida = null }, Variante.PRIMARIO, icono = Iconos.Empezar)
+            Boton("Saltear ${plantilla.nombre}", { e.hacer { saltear(h.programa, plantilla, semana) }; elegida = null; semanaElegida = null }, Variante.PLANO, chico = true, icono = Iconos.Saltar)
         }
     }
     h.salto?.let { s ->
-        val nombre = h.programa.plantillas.find { it.id == s.plantillaId }?.nombre ?: "un día"
+        val nombre = h.programa.plantillas.find { it.id == s.plantillaId }?.nombre ?.let { Periodizacion.nombre(it, s.semana) } ?: "un día"
         Fila {
             Texto("Salteaste $nombre.", Tipo.chico, tenue = true)
             Boton("Deshacer", { e.hacer { deshacerSalto(s) } }, Variante.PLANO, chico = true, icono = Iconos.Deshacer)

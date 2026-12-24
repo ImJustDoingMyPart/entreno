@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.collectAsState
 import entreno.nucleo.Escritura
+import entreno.nucleo.Periodizacion
 import entreno.nucleo.Posturas
 import entreno.nucleo.Plantilla
 import entreno.nucleo.Programa
@@ -26,6 +27,7 @@ import entreno.ui.piezas.Icono
 import entreno.ui.piezas.Insignia
 import entreno.ui.piezas.Pestanas
 import entreno.ui.piezas.Portada
+import entreno.ui.piezas.Seccion
 import entreno.ui.piezas.Texto
 import entreno.ui.piezas.Variante
 import entreno.ui.tema.Iconos
@@ -52,6 +54,17 @@ internal fun Programa.conDia(id: String, f: (Plantilla) -> Plantilla) = copy(pla
 internal fun Programa.conSlot(dia: String, slot: String, f: (Slot) -> Slot) =
     conDia(dia) { d -> d.copy(slots = d.slots.map { if (it.id == slot) f(it) else it }) }
 
+/** Escribe la prescripción de un slot en la semana que se está editando (o la única). */
+internal fun Programa.conPrescripcion(d: Destino.Slot, semana: Int?, v: String) =
+    conSlot(d.dia, d.slot) { Periodizacion.escribir(it, semana, semanas, v) }
+
+/** Las semanas del ciclo: la elegida es la que se ve y se edita. */
+@Composable
+internal fun ElegirSemana(e: Estado, p: Programa) {
+    val semana = e.semanaDe(p) ?: return
+    Seccion("Semana") { Pestanas((1..p.semanas!!).map { "$it" }, semana - 1, { e.semana = it + 1 }) }
+}
+
 internal fun <T> List<T>.movido(i: Int, d: Int): List<T> {
     val j = i + d
     if (i !in indices || j !in indices) return this
@@ -77,9 +90,12 @@ fun Programa(e: Estado) {
         return
     }
     Pestanas(p.plantillas.map { it.nombre }, i, { e.dia = it })
+    ElegirSemana(e, p)
+    val semana = e.semanaDe(p)
     if (dia.slots.isNotEmpty()) Grupo(dia.slots) { s ->
         val abrir = { e.ir(Destino.Slot(dia.id, s.id)) }
-        FilaLista(ejercicios[s.ejercicioId]?.nombre ?: "?", Escritura.enPalabras(s.prescripcion), alTocar = abrir) {
+        val linea = Periodizacion.de(s, semana)
+        FilaLista(ejercicios[s.ejercicioId]?.nombre ?: "?", if (linea.isBlank()) "esta semana no se hace" else Escritura.enPalabras(linea), alTocar = abrir) {
             if (s.superserie) Insignia("superserie")
             if (s.opcional == true) Insignia("salteable", contorno = true)
             Icono(Iconos.Siguiente, tenue = true)
@@ -117,6 +133,15 @@ internal fun MenuPrograma(e: Estado) {
     Rotulado("nombre del bloque") {
         var t by remember(p.id) { mutableStateOf(p.nombre) }
         CampoTexto(t, { v -> t = v; e.cambiarPrograma { it.copy(nombre = v) } })
+    }
+    val juntado = remember(p) { Periodizacion.juntar(p) }
+    if (juntado != null) {
+        JuntarSemanas(juntado) { e.hoja = null; e.juntarSemanas(juntado) }
+    } else {
+        Numero("semanas del ciclo", (p.semanas ?: 1).toDouble(), 1.0) { v ->
+            v?.toInt()?.takeIf { it in 1..Periodizacion.MAX_SEMANAS }?.let { n -> e.cambiarPrograma { it.copy(semanas = n.takeIf { n > 1 }) } }
+        }
+        Texto(if (p.semanas == null) "Con más de una, las series de cada ejercicio pueden cambiar semana a semana." else "Una semana es una vuelta a todos los días. Después de la última se vuelve a la primera.", Tipo.chico, tenue = true)
     }
     if (dia != null) {
         Rotulado("nombre del día") {

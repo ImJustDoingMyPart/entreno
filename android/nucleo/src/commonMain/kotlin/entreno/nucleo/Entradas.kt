@@ -26,7 +26,7 @@ object Entradas {
 
         val sugerencia = if (serie.tipo == null) {
             (Notacion.interpretar(item.prescripcion) as? Resultado.Ok)?.valor?.grupos?.getOrNull(serie.grupo)?.let { g ->
-                val d = DatosSugerencia(suya, item.slotId, item.prescripcion, s.id, sesiones, bw, ajustes.incremento, Variantes.referencia(suya, ejercicios + (suya.id to suya)))
+                val d = DatosSugerencia(suya, item.slotId, item.prescripcion, s.id, sesiones, bw, ajustes.incremento, Variantes.referencia(suya, ejercicios + (suya.id to suya)), periodo = Periodo.de(s))
                 Sugerencias.sugerir(d, serie.grupo, g, item.series.filter { it.ejercicioId == serie.ejercicioId })
             }
         } else null

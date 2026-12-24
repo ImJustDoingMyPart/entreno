@@ -16,6 +16,7 @@ import entreno.nucleo.Clase
 import entreno.nucleo.Escritura
 import entreno.nucleo.Extra
 import entreno.nucleo.Grupo
+import entreno.nucleo.Periodizacion
 import entreno.nucleo.Rango
 import entreno.nucleo.Variantes
 import entreno.nucleo.fmt
@@ -41,7 +42,7 @@ private enum class Parte { GRUPO, CUENTA, PESO, TECNICA, VARIANTES }
  * día si el valor cambia por otro lado.
  */
 @Composable
-private fun Numero(rotulo: String, valor: Double?, paso: Double, modifier: Modifier = Modifier, alCambiar: (Double?) -> Unit) {
+internal fun Numero(rotulo: String, valor: Double?, paso: Double, modifier: Modifier = Modifier, alCambiar: (Double?) -> Unit) {
     var t by remember { mutableStateOf(valor?.let(::fmt) ?: "") }
     LaunchedEffect(valor) { if (numero(t) != valor) t = valor?.let(::fmt) ?: "" }
     CampoNumero(rotulo, t, { v ->
@@ -56,20 +57,21 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int) {
     val p = e.programaEnEdicion()
     val o by e.opciones.collectAsState()
     val ejercicios by e.ejercicios.collectAsState()
-    val s = p?.plantillas?.find { it.id == d.dia }?.slots?.find { it.id == d.slot } ?: return
+    val semana = e.semanaDe(p)
+    val s = p?.plantillas?.find { it.id == d.dia }?.slots?.find { it.id == d.slot }?.let { it.copy(prescripcion = Periodizacion.de(it, semana)) } ?: return
     val (pres, g) = grupoDe(s.prescripcion, i) ?: return
     val ej = ejercicios[s.ejercicioId]
     val sostenida = g.segundos == true
     var parte by remember { mutableStateOf(Parte.GRUPO) }
 
     fun guardar(x: Grupo) = e.cambiarPrograma { pr ->
-        pr.conSlot(d.dia, d.slot) { y -> y.copy(prescripcion = Escritura.escribir(pres.copy(grupos = pres.grupos.mapIndexed { j, z -> if (j == i) x else z }))) }
+        pr.conPrescripcion(d, semana, Escritura.escribir(pres.copy(grupos = pres.grupos.mapIndexed { j, z -> if (j == i) x else z })))
     }
 
     when (parte) {
         Parte.GRUPO -> {
             Column {
-                Texto(ej?.nombre ?: "?", Tipo.chico, tenue = true)
+                Texto((ej?.nombre ?: "?") + (semana?.let { " · semana $it" } ?: ""), Tipo.chico, tenue = true)
                 Texto(Escritura.cuantas(g), Tipo.titulo)
                 Texto(Escritura.peso(g.carga)?.replaceFirstChar(Char::uppercase) ?: if (sostenida) "Sosteniendo la posición." else "La app calcula el peso.", Tipo.chico, tenue = true)
             }
@@ -111,7 +113,7 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int) {
             Acciones {
                 if (pres.grupos.size > 1) Boton("Quitar", {
                     e.hoja = null
-                    e.cambiarPrograma { pr -> pr.conSlot(d.dia, d.slot) { y -> y.copy(prescripcion = Escritura.escribir(pres.copy(grupos = pres.grupos.filterIndexed { j, _ -> j != i }))) } }
+                    e.cambiarPrograma { pr -> pr.conPrescripcion(d, semana, Escritura.escribir(pres.copy(grupos = pres.grupos.filterIndexed { j, _ -> j != i }))) }
                 }, Variante.PELIGRO, icono = Iconos.Cerrar) else Texto("")
                 Boton("Listo", { e.hoja = null }, Variante.PRIMARIO, icono = Iconos.Hecho)
             }
@@ -208,7 +210,7 @@ private fun tecnica(x: Extra?) = when (x) {
 }
 
 /** Una opción de una elección: el nombre, qué hace y la marca en la elegida. */
-internal data class Eleccion(val titulo: String, val detalle: String, val elegida: Boolean, val alTocar: () -> Unit)
+internal data class Eleccion(val titulo: String, val detalle: String?, val elegida: Boolean, val alTocar: () -> Unit)
 
 @Composable
 internal fun Opcion(o: Eleccion) =

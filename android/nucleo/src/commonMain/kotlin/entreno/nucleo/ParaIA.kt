@@ -223,12 +223,18 @@ object ParaIA {
             "# Programa vigente: ${prog.nombre}",
             "Rotación por secuencia, no por calendario: se hace el día que sigue (Día 1 → 2 → 3 → 1…) cuando se puede entrenar.",
         )
+        val semanas = prog.semanas
+        if (semanas != null) lineas += "Ciclo de $semanas semanas: cada vuelta completa a la rotación es una semana, y después de la última se vuelve a la primera."
         for (pl in prog.plantillas) {
             lineas += listOf("", "## ${pl.nombre}")
             pl.slots.forEachIndexed { i, slot ->
                 val ej = ejercicios[slot.ejercicioId]
                 val ss = if (slot.superserie && i > 0) " (en superserie con ${ejercicios[pl.slots[i - 1].ejercicioId]?.nombre ?: "el anterior"})" else ""
-                lineas += "- ${ej?.nombre ?: "?"} (${ej?.let { nivel(it.nivel) } ?: "?"})$ss: ${prescripcionEnPalabras(slot.prescripcion, ej?.corporal == true)}"
+                lineas += "- ${ej?.nombre ?: "?"} (${ej?.let { nivel(it.nivel) } ?: "?"})$ss: ${if (semanas != null && slot.semanas != null) "" else prescripcionEnPalabras(slot.prescripcion, ej?.corporal == true)}".trimEnd()
+                if (semanas != null && slot.semanas != null) for (n in 1..semanas) {
+                    val linea = Periodizacion.de(slot, n)
+                    lineas += "  - Semana $n: ${if (linea.isBlank()) "no se hace" else prescripcionEnPalabras(linea, ej?.corporal == true)}"
+                }
             }
         }
         val refs = ejercicios.values.filter { it.archivado != true && it.e1rmRef != null }

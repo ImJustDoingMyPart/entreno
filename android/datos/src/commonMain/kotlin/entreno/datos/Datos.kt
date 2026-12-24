@@ -78,6 +78,15 @@ class Datos(val room: BaseRoom) {
     suspend fun guardarOpciones(o: OpcionesPrograma) = t.poner(FilaAjuste("opcionesPrograma", json.encodeToString(OpcionesPrograma.serializer(), o)))
     suspend fun guardar(p: Programa) = t.ponerProgramas(listOf(filaPrograma(p)))
 
+    /** El programa junto con lo que cambia con él, en una sola transacción. */
+    suspend fun guardarCambioDePrograma(p: Programa, ejercicios: List<Ejercicio> = emptyList(), sesiones: List<Sesion> = emptyList(), saltos: List<Salto>? = null) =
+        room.withWriteTransaction {
+            t.ponerProgramas(listOf(filaPrograma(p)))
+            if (ejercicios.isNotEmpty()) t.ponerEjercicios(ejercicios.map(::filaEjercicio))
+            if (sesiones.isNotEmpty()) t.ponerSesiones(sesiones.map(::filaSesion))
+            if (saltos != null) guardarSaltos(saltos)
+        }
+
     private suspend fun <T> leerLista(clave: String, de: KSerializer<T>): List<T> =
         t.ajuste(clave)?.let { json.decodeFromString(ListSerializer(de), it.valor) } ?: emptyList()
     suspend fun leerGuiones(): List<Guion> = leerLista("guiones", Guion.serializer())

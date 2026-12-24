@@ -1,7 +1,13 @@
 package entreno.datos
 
+import entreno.nucleo.Ejercicio
+import entreno.nucleo.Nivel
+import entreno.nucleo.Periodizacion
+import entreno.nucleo.Plantilla
+import entreno.nucleo.Programa
 import entreno.nucleo.Respaldo
 import entreno.nucleo.Sesiones
+import entreno.nucleo.Slot
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.TimeZone
 import java.io.File
@@ -61,6 +67,52 @@ class AccionesTest {
             assertNull(d.sesionAbierta())
             assertNull(d.leerDescanso())
             assertTrue(d.todasLasSesiones().any { it.id == s.id && it.fin != null })
+        } finally {
+            d.cerrar(); f.delete()
+        }
+    }
+
+    @Test
+    fun unProgramaConSemanas() = runTest {
+        val f = File.createTempFile("entreno", ".db").also { it.delete() }
+        val d = abrirBase(f.absolutePath)
+        var reloj = 1_800_000_000_000L
+        var n = 0
+        val a = Acciones(d, { reloj }, { "s${++n}" }, { TimeZone.of("America/Argentina/Buenos_Aires") })
+        suspend fun entrenar() {
+            val h = a.hoy()!!
+            val s = a.empezar(h.plantilla, true)!!
+            for (p in Sesiones.orden(s)) a.registrar(p, 60.0, 5, 7.0)
+            a.terminar()
+            reloj += 86_400_000
+        }
+        suspend fun toca() = a.hoy()!!.let { "${it.plantilla.nombre} s${it.semana} c${it.ciclo}" }
+        try {
+            fun dia(w: Int, k: Int, x: String) = Plantilla("$w$k", "$w.$k", listOf(Slot("$w$k-a", if (k == 1) "sq" else "bp", x, false)))
+            val viejo = Programa("p", "P", true, listOf(dia(1, 1, "2x5 60kg"), dia(1, 2, "2x5@7"), dia(2, 1, "3x5 60kg"), dia(2, 2, "3x5@7")))
+            fun ej(id: String) = Ejercicio(id, id, Nivel.BASICO, null, emptyList(), false, emptyMap(), null)
+            d.guardarEjercicios(listOf(ej("sq"), ej("bp")))
+            d.guardar(viejo)
+            entrenar()
+            a.juntarSemanas(Periodizacion.juntar(viejo)!!)
+            assertEquals("Día 2 s1 c1", toca())
+            assertEquals("Día 1 · semana 1", d.todasLasSesiones().single().nombre)
+            entrenar()
+            assertEquals("Día 1 s2 c1", toca())
+            assertEquals(3, a.previa(a.hoy()!!.plantilla, true)!!.items[0].series.size)
+            // Elegir otra semana mueve la rotación; saltear también avanza.
+            a.saltear(a.hoy()!!.programa, a.hoy()!!.plantilla, 1)
+            assertEquals("Día 2 s1 c1", toca())
+            a.deshacerSalto(a.hoy()!!.salto!!)
+            entrenar(); entrenar()
+            assertEquals("Día 1 s1 c2", toca())
+            val h = a.hoy()!!
+            assertEquals(listOf("sq"), h.subidas!!.map { it.ejercicioId })
+            a.revisarCiclo(h.programa, h.ciclo!!, h.subidas)
+            assertNull(a.hoy()!!.subidas)
+            assertEquals(62.5, a.previa(a.hoy()!!.plantilla, true)!!.items[0].series[0].objetivo.peso)
+            // Va y vuelve en el respaldo.
+            assertEquals(d.exportar("x"), Respaldo.leer(d.exportar("x").escribir()))
         } finally {
             d.cerrar(); f.delete()
         }

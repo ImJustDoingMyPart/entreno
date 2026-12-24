@@ -2,43 +2,62 @@ package entreno.nucleo
 
 /** La rotación, el armado de la sesión y el orden de las series (port de la parte pura de `src/lib/sesion.ts`). */
 object Sesiones {
-    data class Ultimo(val plantillaId: String, val salto: Salto?)
+    data class Ultimo(val plantillaId: String, val salto: Salto?, val semana: Int? = null, val ciclo: Int? = null)
+
+    /** Dónde está la rotación: el día y, si el programa tiene semanas, la semana y el ciclo. */
+    data class Posicion(val plantilla: Plantilla, val semana: Int?, val ciclo: Int?)
 
     /** Lo último que corrió la rotación del programa: una sesión cerrada o un salto, el más reciente. */
     fun ultimoPaso(programa: Programa, sesiones: List<Sesion>, saltos: List<Salto> = emptyList()): Ultimo? {
         val ses = sesiones.filter { it.programaId == programa.id && it.fin != null }.maxByOrNull { it.inicio }
         val sal = saltos.filter { it.programaId == programa.id }.maxByOrNull { it.ts }
-        if (sal != null && (ses == null || sal.ts > ses.inicio)) return Ultimo(sal.plantillaId, sal)
-        return ses?.let { Ultimo(it.plantillaId, null) }
+        if (sal != null && (ses == null || sal.ts > ses.inicio)) return Ultimo(sal.plantillaId, sal, sal.semana, sal.ciclo)
+        return ses?.let { Ultimo(it.plantillaId, null, it.semana, it.ciclo) }
     }
 
     /** La próxima plantilla de la rotación: la que sigue a la última sesión cerrada (o salteada) del programa. */
-    fun siguientePlantilla(programa: Programa, sesiones: List<Sesion>, saltos: List<Salto> = emptyList()): Plantilla? {
+    fun siguientePlantilla(programa: Programa, sesiones: List<Sesion>, saltos: List<Salto> = emptyList()): Plantilla? =
+        siguiente(programa, sesiones, saltos)?.plantilla
+
+    /** Lo mismo con la semana: cambia al dar la vuelta a la rotación, y después de la última empieza otro ciclo. */
+    fun siguiente(programa: Programa, sesiones: List<Sesion>, saltos: List<Salto> = emptyList()): Posicion? {
         val ps = programa.plantillas
         if (ps.isEmpty()) return null
-        val ultimo = ultimoPaso(programa, sesiones, saltos) ?: return ps[0]
+        val total = programa.semanas
+        val ultimo = ultimoPaso(programa, sesiones, saltos) ?: return Posicion(ps[0], total?.let { 1 }, total?.let { 1 })
         val i = ps.indexOfFirst { it.id == ultimo.plantillaId }
-        return ps[(i + 1) % ps.size]
+        val dia = ps[(i + 1) % ps.size]
+        if (total == null) return Posicion(dia, null, null)
+        // Lo de antes de tener semanas cuenta como la primera.
+        val semana = (ultimo.semana ?: 1).coerceIn(1, total)
+        val ciclo = ultimo.ciclo ?: 1
+        return when {
+            i != ps.lastIndex -> Posicion(dia, semana, ciclo)
+            semana < total -> Posicion(dia, semana + 1, ciclo)
+            else -> Posicion(dia, 1, ciclo + 1)
+        }
     }
 
     /**
      * La plantilla sin sus slots opcionales. Un slot que queda conserva la superserie solo si sigue
      * teniendo con quién alternar: sacar el primero de un bloque deja al segundo como cabeza.
      */
-    fun sinOpcionales(plantilla: Plantilla): Plantilla {
+    fun sinOpcionales(plantilla: Plantilla): Plantilla = sinSlots(plantilla) { it.opcional == true }
+
+    internal fun sinSlots(plantilla: Plantilla, afuera: (Slot) -> Boolean): Plantilla {
         val slots = mutableListOf<Slot>()
         var bloqueConAlguien = false
         for (s in plantilla.slots) {
             if (!s.superserie) bloqueConAlguien = false
-            if (s.opcional == true) continue
+            if (afuera(s)) continue
             slots += s.copy(superserie = s.superserie && bloqueConAlguien)
             bloqueConAlguien = true
         }
         return plantilla.copy(slots = slots)
     }
 
-    private fun contexto(ej: Ejercicio, sesiones: List<Sesion>, bw: Double, ajustes: Ajustes, excepto: String?): ContextoBase {
-        val (ref, ultimo) = Calculos.e1rmsBase(ej, sesiones, bw, excepto)
+    private fun contexto(ej: Ejercicio, sesiones: List<Sesion>, bw: Double, ajustes: Ajustes, excepto: String?, periodo: Periodo?): ContextoBase {
+        val (ref, ultimo) = Calculos.e1rmsDelPeriodo(ej, sesiones, bw, excepto, null, periodo)
         return ContextoBase(ref, ultimo, ej.corporal, bw, ajustes.incremento)
     }
 
@@ -62,7 +81,7 @@ object Sesiones {
     private fun cargar(p: Prescripcion, series: List<SerieRegistro>, ej: Ejercicio, ejercicios: Map<String, Ejercicio>, d: DatosSugerencia, ctx: ContextoBase): List<SerieRegistro> {
         val propios = { s: SerieRegistro ->
             val c = suya(s, ej, ejercicios)
-            Calculos.e1rmsBase(c, d.sesiones, d.pesoCorporal, d.sesionId, Variantes.referencia(c, ejercicios))
+            Calculos.e1rmsDelPeriodo(c, d.sesiones, d.pesoCorporal, d.sesionId, Variantes.referencia(c, ejercicios), d.periodo)
         }
         val conCargas = Cargas.asignarCargas(p, series, ctx, propios) { Calculos.e1rmDeSerie(it, ej, d.pesoCorporal) }
         return Sugerencias.aplicarSugerencia(conCargas, p.grupos, d) { s ->
@@ -81,7 +100,11 @@ object Sesiones {
         recortarBackoff: Boolean,
         id: String,
         inicio: Long,
+        /** La semana y el ciclo, si el programa los tiene. La plantilla ya viene con lo de esa semana. */
+        semana: Int? = null,
+        ciclo: Int? = null,
     ): Sesion {
+        val periodo = semana?.let { Periodo(programa.id, ciclo ?: 1) }
         val todos = ejercicios + combinacionesNuevas(plantilla, ejercicios).associateBy { it.id }
         val items = plantilla.slots.mapNotNull { slot ->
             val ej = ejercicios[slot.ejercicioId] ?: return@mapNotNull null
@@ -95,11 +118,11 @@ object Sesiones {
                 val c = Variantes.combinacion(ej, p.grupos[s.grupo], todos)
                 if (c.id != ej.id) s.copy(ejercicioId = c.id) else s
             }
-            val ctx = contexto(ej, sesiones, ajustes.pesoCorporal, ajustes, null)
-            val d = DatosSugerencia(ej, slot.id, slot.prescripcion, null, sesiones, ajustes.pesoCorporal, ajustes.incremento)
+            val ctx = contexto(ej, sesiones, ajustes.pesoCorporal, ajustes, null, periodo)
+            val d = DatosSugerencia(ej, slot.id, slot.prescripcion, null, sesiones, ajustes.pesoCorporal, ajustes.incremento, periodo = periodo)
             ItemSesion(slot.id, ej.id, slot.prescripcion, slot.superserie, cargar(p, series, ej, todos, d, ctx))
         }
-        return Sesion(id, programa.id, plantilla.id, plantilla.nombre, inicio, null, ajustes.pesoCorporal, "", items)
+        return Sesion(id, programa.id, plantilla.id, Periodizacion.nombre(plantilla.nombre, semana), inicio, null, ajustes.pesoCorporal, "", items, semana, semana?.let { ciclo ?: 1 })
     }
 
     /** Recalcula los objetivos pendientes de un ítem con lo registrado hasta ahora (top → e1RM del día). */
@@ -116,8 +139,8 @@ object Sesiones {
         val bw = sesion.pesoCorporal ?: ajustes.pesoCorporal
         // Si la sesión recortó back-offs, el registro tiene menos series que la prescripción. No importa:
         // cada serie busca su grupo por índice.
-        val ctx = contexto(ej, sesiones, bw, ajustes, sesion.id)
-        val d = DatosSugerencia(ej, item.slotId, item.prescripcion, sesion.id, sesiones, bw, ajustes.incremento)
+        val ctx = contexto(ej, sesiones, bw, ajustes, sesion.id, Periodo.de(sesion))
+        val d = DatosSugerencia(ej, item.slotId, item.prescripcion, sesion.id, sesiones, bw, ajustes.incremento, periodo = Periodo.de(sesion))
         val nuevo = item.copy(series = cargar(p, item.series, ej, ejercicios, d, ctx))
         return sesion.copy(items = sesion.items.toMutableList().also { it[i] = nuevo })
     }

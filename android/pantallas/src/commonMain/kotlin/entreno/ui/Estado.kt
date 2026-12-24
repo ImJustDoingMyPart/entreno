@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import entreno.nucleo.OpcionesPrograma
+import entreno.nucleo.Periodizacion
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import androidx.compose.runtime.mutableStateListOf
@@ -129,6 +130,12 @@ class Estado(
     /** El día a la vista en Programa. */
     var dia by mutableStateOf(0)
 
+    /** La semana que se mira en Programa, desde 1. */
+    var semana by mutableStateOf(1)
+
+    /** La semana en edición, o null si el programa no tiene semanas. */
+    fun semanaDe(p: Programa?): Int? = p?.semanas?.let { semana.coerceIn(1, it) }
+
     /** El programa como lo dejó el último cambio, sin esperar a que vuelva de la base. */
     private var editado by mutableStateOf<Programa?>(null)
     private val escritura = Mutex()
@@ -147,6 +154,16 @@ class Estado(
     fun guardarPrograma(p: Programa) {
         editado = p
         scope.launch { escritura.withLock { datos.guardar(p) } }
+    }
+
+    /** Contesta el cierre de un ciclo: sube lo propuesto, o nada. */
+    fun revisarCiclo(p: Programa, ciclo: Int, l: List<Periodizacion.Subida>) = hacer { editado = revisarCiclo(p, ciclo, l) }
+
+    fun juntarSemanas(j: Periodizacion.Juntado) {
+        editado = j.programa
+        dia = 0
+        semana = 1
+        hacer { escritura.withLock { juntarSemanas(j) } }
     }
 
     fun guardarEjercicio(x: Ejercicio) = scope.launch { datos.guardarEjercicios(listOf(x)) }

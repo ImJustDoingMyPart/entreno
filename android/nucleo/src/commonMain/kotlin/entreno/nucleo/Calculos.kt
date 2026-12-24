@@ -84,6 +84,15 @@ object Calculos {
         return (ej.e1rmRef ?: ultimo) to (ultimo ?: ej.e1rmRef)
     }
 
+    /** Como [e1rmsBase], pero en un programa con semanas lo último es lo mejor del período, si hay algo. */
+    fun e1rmsDelPeriodo(ej: Ejercicio, sesiones: List<Sesion>, pesoCorporal: Double, excepto: String?, referencia: Ejercicio?, periodo: Periodo?): Pair<Double?, Double?> {
+        val base = e1rmsBase(ej, sesiones, pesoCorporal, excepto, referencia)
+        val mejor = periodo?.let { p ->
+            apariciones(ej.id, sesiones.filter(p::incluye), excepto).mapNotNull { mejorE1rm(it.item, ej, it.sesion.pesoCorporal ?: pesoCorporal) }.maxOrNull()
+        } ?: return base
+        return (ej.e1rmRef ?: mejor) to mejor
+    }
+
     data class PuntoE1rm(val fecha: Long, val e1rm: Double)
 
     fun serieE1rm(ej: Ejercicio, sesiones: List<Sesion>, pesoCorporal: Double): List<PuntoE1rm> =

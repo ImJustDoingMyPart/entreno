@@ -5,12 +5,14 @@ import android.app.AlarmManager
 import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.IntentCompat
 import android.media.AudioAttributes
 import android.media.SoundPool
 import android.os.VibrationEffect
@@ -70,7 +72,7 @@ class Principal : ComponentActivity() {
     /** Zepp comparte el FIT con "Compartir": llega como ACTION_SEND o ACTION_VIEW. */
     private fun recibir(intent: Intent?) {
         val uri = when (intent?.action) {
-            Intent.ACTION_SEND -> intent.getParcelableExtra(Intent.EXTRA_STREAM, android.net.Uri::class.java)
+            Intent.ACTION_SEND -> IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, android.net.Uri::class.java)
             Intent.ACTION_VIEW -> intent.data
             else -> null
         } ?: return
@@ -92,10 +94,14 @@ class Principal : ComponentActivity() {
         enableEdgeToEdge()
         entreno.plataforma.actividad = this
         // Sin este permiso no hay aviso del descanso: se pide al abrir, no a mitad de la primera sesión.
-        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+        // Hasta Android 12 no existe: las notificaciones vienen prendidas.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             permiso.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
-        setContent { Raiz(entreno.estado) }
+        // Se toma antes de componer: `EntrenoApp` también lo usa desde el hilo de fondo, y si se crea a mitad de la
+        // primera composición, Compose no puede leerlo y la app se cae al abrir con una sesión en curso.
+        val estado = entreno.estado
+        setContent { Raiz(estado) }
         if (savedInstanceState == null) recibir(intent)
     }
 
@@ -199,21 +205,27 @@ class PlataformaAndroid(private val app: EntrenoApp) : Plataforma {
 
     override fun pedirPermisos() {
         val a = actividad ?: return
-        if (a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            a.permiso.launch(Manifest.permission.POST_NOTIFICATIONS)
-            return
-        }
-        val nm = a.getSystemService(NotificationManager::class.java)
-        if (!nm.canPostPromotedNotifications()) {
-            a.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName))
+        when {
+            !notificaciones() ->
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) a.permiso.launch(Manifest.permission.POST_NOTIFICATIONS)
+                else a.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName))
+            // Solo puede faltar en Android 12: desde el 13, `USE_EXACT_ALARM` no se puede apagar.
+            !alarmasExactas() ->
+                a.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, android.net.Uri.fromParts("package", a.packageName, null)))
+            liveUpdatesApagadas(a) ->
+                a.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName))
         }
     }
 
+    private fun notificaciones() = app.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
+
+    private fun alarmasExactas() = app.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
+
     override fun faltantes(): List<String> {
         val out = mutableListOf<String>()
-        if (app.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) out += "Falta el permiso de notificaciones."
-        if (!app.getSystemService(NotificationManager::class.java).canPostPromotedNotifications()) out += "Las Live Updates están apagadas para Entreno."
-        if (!app.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()) out += "Android no deja programar alarmas exactas."
+        if (!notificaciones()) out += "Falta el permiso de notificaciones."
+        if (liveUpdatesApagadas(app)) out += "Las Live Updates están apagadas para Entreno."
+        if (!alarmasExactas()) out += "Android no deja programar alarmas exactas."
         if (app.faltaVoz) out += "No hay una voz en español que ande sin internet para la guía de Cardio."
         return out
     }

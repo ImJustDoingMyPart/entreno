@@ -18,8 +18,8 @@ android {
     buildToolsVersion = "37.0.0"
     defaultConfig {
         applicationId = "ar.entreno"
-        // Android 16, desde donde existen las Live Updates: la app es para un solo teléfono.
-        minSdk = 36
+        // Android 12. Lo que es de versiones más nuevas (Live Updates, permisos) se decide en `Versiones.kt` y `Principal.kt`.
+        minSdk = 31
         targetSdk = 37
         versionCode = 3
         versionName = "0.3"

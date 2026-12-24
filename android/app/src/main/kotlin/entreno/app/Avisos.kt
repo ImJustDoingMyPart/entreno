@@ -11,7 +11,6 @@ import android.content.Intent
 import android.graphics.drawable.Icon
 import android.media.AudioAttributes
 import android.net.Uri
-import android.os.Build
 import android.os.PowerManager
 import entreno.nucleo.Aviso
 import entreno.nucleo.DescansoEnCurso
@@ -22,11 +21,11 @@ import entreno.nucleo.Sesiones
  * El temporizador de descanso y las notificaciones (PLAN-nativo.md, "Temporizador de descanso"):
  *
  * 1. El fin del descanso ya está en la base cuando se llama a `actualizar`.
- * 2. `setAlarmClock()` para ese fin, con `USE_EXACT_ALARM`; `FinDescanso` suena (el triple pitido de la
+ * 2. `setAlarmClock()` para ese fin, con `USE_EXACT_ALARM` (en Android 12, `SCHEDULE_EXACT_ALARM`); `FinDescanso` suena (el triple pitido de la
  *    app) y vibra en el canal "Fin del descanso".
  * 3. La notificación de la sesión muestra la cuenta regresiva con el cronómetro del sistema.
  * 4. Pide promoción a Live Update con `ProgressStyle`: un tramo por ejercicio, en blanco y negro como la
- *    app, y el avance serie por serie.
+ *    app, y el avance serie por serie. Antes de Android 16, la barra común (`Versiones.kt`).
  * 5. Lleva la próxima serie y el calentamiento que va antes; tocarla abre el play.
  * 6. Controla la sesión con hasta tres acciones (las que Android muestra), según el momento:
  *    - descansando: "+30 s", "Listo" y "Deshacer" si la serie se anotó desde acá;
@@ -161,12 +160,6 @@ class Avisos(private val app: EntrenoApp) {
         val resueltas = { x: entreno.nucleo.SerieRegistro -> x.hecho != null || x.saltada == true }
         val hechas = pasos.count { resueltas(Sesiones.serie(s, it)) }
 
-        // Un tramo por ejercicio, en el orden de la sesión, todos del mismo color; lo hecho va pleno y lo que
-        // falta, apagado. El avance cuenta las series resueltas (hechas o saltadas).
-        val estilo = Notification.ProgressStyle().setStyledByProgress(true)
-        for (it in s.items) estilo.addProgressSegment(Notification.ProgressStyle.Segment(maxOf(1, it.series.size)).setColor(TRAMO))
-        estilo.setProgress(s.items.sumOf { it.series.count(resueltas) })
-
         val titulo = texto?.titulo?.removePrefix("Pendiente: ") ?: "${s.nombre}: sin series pendientes"
         val calentando = texto?.titulo?.startsWith("Calentamiento") == true
         val corporal = texto?.let { ejercicios[s.items[it.paso.item].ejercicioId]?.corporal } ?: false
@@ -178,8 +171,8 @@ class Avisos(private val app: EntrenoApp) {
         val b = Notification.Builder(app, CANAL_SESION)
             .setSmallIcon(R.drawable.icono)
             .setContentTitle(titulo)
-            .setContentText(cuerpo)
-            .setStyle(estilo)
+            // Un tramo por ejercicio, en el orden de la sesión; el avance cuenta las series resueltas (hechas o saltadas).
+            .conAvance(cuerpo, s.items.map { maxOf(1, it.series.size) }, s.items.sumOf { it.series.count(resueltas) })
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
@@ -187,13 +180,11 @@ class Avisos(private val app: EntrenoApp) {
             .setColor(ACENTO)
             .setContentIntent(abrirPlay())
 
-        // La promoción a Live Update se pide desde Android 16 QPR2 (36.1); antes la notificación queda común.
-        if (Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.BAKLAVA_1) b.setRequestPromotedOngoing(true)
         if (corriendo && descanso != null) {
             b.setUsesChronometer(true).setChronometerCountDown(true).setWhen(descanso.fin).setShowWhen(true)
             b.setSubText("${descanso.motivo} · $hechas/${pasos.size}")
         } else {
-            b.setShowWhen(false).setSubText("${s.nombre} · $hechas/${pasos.size} series").setShortCriticalText("$hechas/${pasos.size}")
+            b.setShowWhen(false).setSubText("${s.nombre} · $hechas/${pasos.size} series").conTextoCorto("$hechas/${pasos.size}")
         }
         val deshacer = anotada?.let { (p, _) -> boton("Deshacer", accion(DESHACER, p, 3)) }
         val acciones = when {
@@ -208,7 +199,7 @@ class Avisos(private val app: EntrenoApp) {
     private fun boton(texto: String, intento: PendingIntent) = Notification.Action.Builder(null, texto, intento).build()
 
     private fun programar(descanso: DescansoEnCurso) {
-        // Con USE_EXACT_ALARM siempre se puede; el chequeo queda por si el sistema lo negara.
+        // Con USE_EXACT_ALARM (Android 13) siempre se puede; en Android 12 es un permiso que se puede apagar.
         if (!alarmas.canScheduleExactAlarms()) {
             app.registro.anotar("sin-alarma", "fin" to descanso.fin)
             return
@@ -271,8 +262,6 @@ class Avisos(private val app: EntrenoApp) {
         const val SALTAR = "entreno.SALTAR"
         const val CERRAR = "entreno.CERRAR"
 
-        /** Los tramos de la barra: `primario` del oscuro de la app (`Escala.kt`). */
-        private const val TRAMO = 0xFFE5E5E5.toInt()
         /** El círculo del ícono: `apagado` del oscuro de la app, para que la mancuerna blanca se vea. */
         private const val ACENTO = 0xFF232323.toInt()
     }

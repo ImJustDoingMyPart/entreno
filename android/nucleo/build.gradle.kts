@@ -11,7 +11,7 @@ kotlin {
     android {
         namespace = "entreno.nucleo"
         compileSdk { version = release(37) { minorApiLevel = 2 } }
-        minSdk = 36
+        minSdk = 31
         buildToolsVersion = "37.0.0"
     }
     jvm()

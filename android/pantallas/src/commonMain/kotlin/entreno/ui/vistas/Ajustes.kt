@@ -51,7 +51,7 @@ fun Ajustes(e: Estado) {
     Caja {
         Texto("Aviso del descanso", Tipo.rotulo, tenue = true)
         val faltan = e.plataforma.faltantes()
-        if (faltan.isEmpty()) Texto("Notificaciones, alarma exacta y Live Updates: listos.", Tipo.chico)
+        if (faltan.isEmpty()) Texto("Están todos los permisos que usa el aviso.", Tipo.chico)
         else {
             for (f in faltan) AvisoCaja(f)
             Boton("Pedir permisos", { e.plataforma.pedirPermisos() })

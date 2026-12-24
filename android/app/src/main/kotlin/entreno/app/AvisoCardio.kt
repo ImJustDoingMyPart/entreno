@@ -7,7 +7,6 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import entreno.nucleo.Cardio
 import entreno.nucleo.MarchaEnCurso
 import entreno.nucleo.PasoPlano
@@ -57,24 +56,23 @@ class AvisoCardio(private val ctx: Context) {
 
     fun mientras(m: MarchaEnCurso, pasos: List<PasoPlano>, pos: Posicion, ahora: Long, muda: Boolean): Notification {
         val p = pasos[pos.paso]
-        val estilo = Notification.ProgressStyle().setStyledByProgress(true)
-        for (x in pasos) estilo.addProgressSegment(Notification.ProgressStyle.Segment(maxOf(1, x.segundos ?: 1)).setColor(TRAMO))
-        estilo.setProgress(pasos.take(pos.paso).sumOf { it.segundos ?: 1 } + pos.transcurrido)
         val enGuion = !pos.extra && !pos.terminada
 
         val detalle = Cardio.detalle(p.paso, conDuracion = false).ifEmpty { null }
         val b = Notification.Builder(ctx, CANAL)
             .setSmallIcon(R.drawable.icono)
             .setContentTitle((if (pos.terminada) "Terminado" else if (pos.extra) "Extra" else Cardio.titulo(p)) + if (pos.enPausa) " · en pausa" else "")
-            .setContentText(if (muda) "Abrí la app para que vuelva la voz" else listOfNotNull(if (!enGuion) "El guion ya terminó" else if (p.llegada) "Cambiá la velocidad" else detalle, m.guion.nombre).joinToString(" · "))
-            .setStyle(estilo)
+            .conAvance(
+                if (muda) "Abrí la app para que vuelva la voz" else listOfNotNull(if (!enGuion) "El guion ya terminó" else if (p.llegada) "Cambiá la velocidad" else detalle, m.guion.nombre).joinToString(" · "),
+                pasos.map { maxOf(1, it.segundos ?: 1) },
+                pasos.take(pos.paso).sumOf { it.segundos ?: 1 } + pos.transcurrido,
+            )
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setCategory(Notification.CATEGORY_WORKOUT)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setColor(ACENTO)
             .setContentIntent(abrir())
-        if (Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.BAKLAVA_1) b.setRequestPromotedOngoing(true)
         val d = p.segundos
         if (pos.extra && !pos.enPausa && !pos.terminada) {
             // De extra el cronómetro cuenta para arriba.
@@ -82,7 +80,7 @@ class AvisoCardio(private val ctx: Context) {
         } else if (enGuion && d != null && !pos.enPausa) {
             b.setUsesChronometer(true).setChronometerCountDown(true).setWhen(ahora + (d * 1000L - pos.msEnPaso)).setShowWhen(true)
         } else {
-            b.setShowWhen(false).setShortCriticalText(if (pos.enPausa) "pausa" else if (enGuion) Cardio.titulo(p) else "fin")
+            b.setShowWhen(false).conTextoCorto(if (pos.enPausa) "pausa" else if (enGuion) Cardio.titulo(p) else "fin")
         }
         val deshacer = puedeDeshacer(m.eventos, ahora)
         if (!pos.terminada) b.addAction(if (pos.enPausa) accion("Seguir", SEGUIR, 21) else accion("Pausar", PAUSAR, 22))
@@ -126,8 +124,7 @@ class AvisoCardio(private val ctx: Context) {
         const val DESHACER = "entreno.cardio.DESHACER"
         const val TERMINAR = "entreno.cardio.TERMINAR"
 
-        /** Los colores de la notificación de fuerza (`Avisos`): blanco y negro como la app. */
-        private const val TRAMO = 0xFFE5E5E5.toInt()
+        /** El de la notificación de fuerza (`Avisos`): blanco y negro como la app. */
         private const val ACENTO = 0xFF232323.toInt()
     }
 }

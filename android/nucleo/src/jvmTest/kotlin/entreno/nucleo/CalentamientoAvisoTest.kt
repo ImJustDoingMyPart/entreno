@@ -58,8 +58,8 @@ class AvisoTest {
     @Test
     fun laPrimeraSinRegistrar() {
         val t = texto(con(s(true), s(false, 102.5), s(false)))!!
-        assertEquals("Pendiente: Sentadilla, serie 2 de 3", t.titulo)
-        assertTrue("102,5" in t.cuerpo)
+        assertEquals("Sentadilla", t.titulo)
+        assertEquals("serie 2 de 3 · 5 @8 → 102,5 kg", t.cuerpo)
     }
 
     @Test
@@ -68,14 +68,15 @@ class AvisoTest {
     @Test
     fun elCalentamientoQueFalta() {
         val t = texto(con(s(false, 120.0), s(false, 120.0)), mapOf("a" to 1))!!
-        assertEquals("Calentamiento: Sentadilla, 2 de 4", t.titulo)
-        assertEquals("60 kg × 5 · 80 kg × 3 · 100 kg × 2\nDespués: 5 @8 → 120 kg", t.cuerpo)
+        assertEquals("Sentadilla", t.titulo)
+        assertTrue(t.calentamiento)
+        assertEquals("Calentamiento 2 de 4 · 60 kg × 5 · 80 kg × 3 · 100 kg × 2\nDespués: 5 @8 → 120 kg", t.cuerpo)
     }
 
     @Test
     fun apagadoOCompletoVaDirecto() {
-        val directo = "Pendiente: Sentadilla, serie 1 de 1"
-        assertEquals(directo, texto(con(s(false, 120.0)), aviso = false)?.titulo)
-        assertEquals(directo, texto(con(s(false, 120.0)), mapOf("a" to 4))?.titulo)
+        val directo = "serie 1 de 1 · 5 @8 → 120 kg"
+        assertEquals(directo, texto(con(s(false, 120.0)), aviso = false)?.cuerpo)
+        assertEquals(directo, texto(con(s(false, 120.0)), mapOf("a" to 4))?.cuerpo)
     }
 }

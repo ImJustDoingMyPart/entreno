@@ -160,14 +160,17 @@ class Avisos(private val app: EntrenoApp) {
         val resueltas = { x: entreno.nucleo.SerieRegistro -> x.hecho != null || x.saltada == true }
         val hechas = pasos.count { resueltas(Sesiones.serie(s, it)) }
 
-        val titulo = texto?.titulo?.removePrefix("Pendiente: ") ?: "${s.nombre}: sin series pendientes"
-        val calentando = texto?.titulo?.startsWith("Calentamiento") == true
+        val titulo = texto?.titulo ?: "${s.nombre}: sin series pendientes"
+        val calentando = texto?.calentamiento == true
         val corporal = texto?.let { ejercicios[s.items[it.paso.item].ejercicioId]?.corporal } ?: false
         val instruccion = if (texto != null && !calentando && !corriendo) queSeAnota(texto, corporal) else null
-        val cuerpo = error?.let { "No se anotó: $it" }
-            ?: anotada?.takeIf { corriendo }?.let { "Anotado: ${it.second}" }
-            ?: texto?.let { listOfNotNull(it.cuerpo, instruccion).joinToString("\n") }
-            ?: "Tocá para cerrar la sesión."
+        // Android 16 muestra dos renglones de cuerpo. El error va primero, para que se vea plegada; lo anotado va en el
+        // segundo y, si ese ya está ocupado, en el renglón chico, en lugar del motivo del descanso.
+        val fallo = error?.let { "No se anotó: $it" }
+        val anotado = anotada?.takeIf { corriendo && fallo == null }?.let { "Anotado: ${it.second}" }
+        val base = texto?.cuerpo ?: "Tocá para cerrar la sesión."
+        val anotadoArriba = anotado?.takeIf { '\n' in base }
+        val cuerpo = listOfNotNull(fallo, base, anotado.takeIf { anotadoArriba == null }, instruccion.takeIf { fallo == null }).joinToString("\n")
         val b = Notification.Builder(app, CANAL_SESION)
             .setSmallIcon(R.drawable.icono)
             .setContentTitle(titulo)
@@ -182,7 +185,7 @@ class Avisos(private val app: EntrenoApp) {
 
         if (corriendo && descanso != null) {
             b.setUsesChronometer(true).setChronometerCountDown(true).setWhen(descanso.fin).setShowWhen(true)
-            b.setSubText("${descanso.motivo} · $hechas/${pasos.size}")
+            b.setSubText("${anotadoArriba ?: descanso.motivo} · $hechas/${pasos.size}")
         } else {
             b.setShowWhen(false).setSubText("${s.nombre} · $hechas/${pasos.size} series").conTextoCorto("$hechas/${pasos.size}")
         }
@@ -226,17 +229,19 @@ class Avisos(private val app: EntrenoApp) {
         val d = app.datos
         val s = d.sesionAbierta() ?: return
         val texto = Aviso.pendiente(s, d.todosLosEjercicios(), d.leerAjustes(), app.estado.calentadas.toMap())
+        val sigue = texto?.let { "${it.titulo}\n${it.cuerpo}" } ?: "Sin series pendientes"
         val b = Notification.Builder(app, CANAL_FIN)
             .setSmallIcon(R.drawable.icono)
             .setContentTitle("Fin del descanso")
-            .setContentText(texto?.let { "${it.titulo.removePrefix("Pendiente: ")} · ${it.cuerpo.substringAfterLast("Después: ").replace("\n", " · ")}" } ?: "Sin series pendientes")
+            .setContentText(sigue.replace("\n", " · "))
+            .setStyle(Notification.BigTextStyle().bigText(sigue))
             .setCategory(Notification.CATEGORY_ALARM)
             .setColor(ACENTO)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setContentIntent(abrirPlay())
             .setAutoCancel(true)
             .setTimeoutAfter(120_000)
-        texto?.let { accionesSerie(it, it.titulo.startsWith("Calentamiento")).forEach(b::addAction) }
+        texto?.let { accionesSerie(it, it.calentamiento).forEach(b::addAction) }
         nm.notify(ID_FIN, b.build())
     }
 

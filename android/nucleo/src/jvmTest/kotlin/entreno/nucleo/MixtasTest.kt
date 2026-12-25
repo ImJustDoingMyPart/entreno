@@ -36,9 +36,11 @@ class MixtasTest {
         assertEquals(listOf(false, true, false, true), turnos.map { it.cambia })
         assertEquals("serie 2/4", Mixtas.etiqueta(s, Sesiones.Paso(0, 1), todos))
         val a = Aviso.pendiente(s, todos, Ajustes(avisoCalentamiento = false), emptyMap())!!
-        assertEquals("Pendiente: Sentadilla CON PAUSA, serie 1 de 4", a.titulo)
+        assertEquals("Sentadilla", a.titulo)
+        assertEquals("CON PAUSA · serie 1 de 4 · 5 @8", a.cuerpo)
         val b = Aviso.pendiente(s.conHecho(0, 0, SerieHecha(100.0, 5, 8.0, 0)), todos, Ajustes(avisoCalentamiento = false), emptyMap())!!
-        assertEquals("Pendiente: Sentadilla SIN PAUSA, serie 2 de 4", b.titulo)
+        assertEquals("Sentadilla", b.titulo)
+        assertEquals("SIN PAUSA · serie 2 de 4 · 5 @8", b.cuerpo.lines().first())
         assertEquals("Cambia: la anterior fue con pausa", b.cuerpo.lines().last())
     }
 

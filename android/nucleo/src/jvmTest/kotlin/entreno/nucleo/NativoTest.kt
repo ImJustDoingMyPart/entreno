@@ -54,10 +54,11 @@ class NativoTest {
     fun avisoConCalentamientoYDespues() {
         val a = Aviso.pendiente(sesion, ejercicios, Ajustes(), emptyMap())!!
         // Top de 100: 50 % y 70 % redondean a 60 y 80 con discos de 10; el 85 % cae en 80 y se funde.
-        assertEquals("Calentamiento: sq, 1 de 3", a.titulo)
-        assertEquals("barra × 8 · 60 kg × 5 · 80 kg × 3\nDespués: 5 @8 → 100 kg", a.cuerpo)
+        assertEquals("sq", a.titulo)
+        assertEquals("Calentamiento 1 de 3 · barra × 8 · 60 kg × 5 · 80 kg × 3\nDespués: 5 @8 → 100 kg", a.cuerpo)
         val sinCal = Aviso.pendiente(sesion, ejercicios, Ajustes(avisoCalentamiento = false), emptyMap())!!
-        assertEquals("Pendiente: sq, serie 1 de 2", sinCal.titulo)
+        assertEquals("sq", sinCal.titulo)
+        assertEquals("serie 1 de 2 · 5 @8 → 100 kg", sinCal.cuerpo)
     }
 
     @Test
@@ -65,7 +66,7 @@ class NativoTest {
         val s = sesion.copy(items = sesion.items.toMutableList().also {
             it[0] = it[0].copy(series = it[0].series.mapIndexed { i, x -> if (i == 0) x.copy(hecho = SerieHecha(100.0, 5, 8.0, 1)) else x })
         })
-        assertEquals("Pendiente: sq, serie 2 de 2", Aviso.pendiente(s, ejercicios, Ajustes(), emptyMap())!!.titulo)
+        assertEquals("serie 2 de 2", Aviso.pendiente(s, ejercicios, Ajustes(), emptyMap())!!.cuerpo.substringBefore(" · "))
     }
 
     @Test

@@ -2,11 +2,12 @@ package entreno.nucleo
 
 /**
  * El texto de la notificación de la sesión: la próxima serie sin registrar y, si toca, el calentamiento que
- * va antes (port de `textoPendiente` de `src/lib/aviso.ts`).
+ * va antes (de `textoPendiente` de `src/lib/aviso.ts`, con otro reparto). Android corta el título en un renglón:
+ * ahí va solo el ejercicio, y el primer renglón del cuerpo dice qué serie es, porque plegada se ve hasta ese.
  */
 object Aviso {
     /** `paso` es la serie a la que apunta (en el calentamiento, la del ejercicio que se calienta). */
-    data class Texto(val titulo: String, val cuerpo: String, val paso: Sesiones.Paso, val tanda: Sesiones.Tanda)
+    data class Texto(val titulo: String, val cuerpo: String, val paso: Sesiones.Paso, val tanda: Sesiones.Tanda, val calentamiento: Boolean = false)
 
     /** Título y cuerpo para la primera tanda sin registrar, o null si no queda ninguna. */
     fun pendiente(s: Sesion, ejercicios: Map<String, Ejercicio>, ajustes: Ajustes, calentadas: Map<String, Int>): Texto? {
@@ -30,9 +31,9 @@ object Aviso {
                 fun serieCal(k: SerieCalentamiento) =
                     "${if (k.porLado != 0.0) Formato.kg(k.peso) + " kg" else "barra"} × ${k.reps}${if (k.cinto) " (cinturón)" else ""}"
                 return Texto(
-                    "Calentamiento: ${nombre(p)}, ${hechas + 1} de ${cal.size}",
-                    "${faltan.joinToString(" · ") { k -> serieCal(k) }}\nDespués: ${trabajo(p)}",
-                    p, tanda,
+                    nombre(p),
+                    "Calentamiento ${hechas + 1} de ${cal.size} · ${faltan.joinToString(" · ") { k -> serieCal(k) }}\nDespués: ${trabajo(p)}",
+                    p, tanda, calentamiento = true,
                 )
             }
         }
@@ -52,11 +53,8 @@ object Aviso {
                 val comunes = series.count { it.tipo == null }
                 val antes = series.take(primero.serie).count { it.tipo == null }
                 val turno = Mixtas.turno(s, primero, ejercicios)
-                if (turno == null) Texto("Pendiente: $nombres, serie ${antes + 1} de $comunes", trabajo(primero), primero, tanda)
-                else Texto(
-                    "Pendiente: ${turno.nombre} ${turno.lleva.uppercase()}, serie ${antes + 1} de $comunes",
-                    trabajo(primero) + (turno.antes?.let { "\nCambia: la anterior fue $it" } ?: ""), primero, tanda,
-                )
+                val renglon = listOfNotNull(turno?.lleva?.uppercase(), "serie ${antes + 1} de $comunes", trabajo(primero)).joinToString(" · ")
+                Texto(turno?.nombre ?: nombres, renglon + (turno?.antes?.let { "\nCambia: la anterior fue $it" } ?: ""), primero, tanda)
             }
         }
     }

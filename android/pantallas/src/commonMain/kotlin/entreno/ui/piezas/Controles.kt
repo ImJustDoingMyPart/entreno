@@ -63,15 +63,15 @@ fun GrupoBotones(botones: List<Pair<String, () -> Unit>>, modifier: Modifier = M
     }
 }
 
-/** Insignia: un dato corto en una píldora ("básico", "semana 49"). */
+/** Insignia: un dato corto en una píldora ("básico", "semana 49"). `fuerte` la rellena: algo que no se puede pasar por alto. */
 @Composable
-fun Insignia(texto: String, modifier: Modifier = Modifier, contorno: Boolean = false, glifo: ImageVector? = null) {
+fun Insignia(texto: String, modifier: Modifier = Modifier, contorno: Boolean = false, glifo: ImageVector? = null, fuerte: Boolean = false) {
     val c = Tema.c
     var m = modifier.clip(Radio.lleno)
-    m = if (contorno) m.border(Alto.borde, c.borde, Radio.lleno) else m.background(c.apagado)
+    m = if (contorno) m.border(Alto.borde, c.borde, Radio.lleno) else m.background(if (fuerte) c.primario else c.apagado)
     Row(m.padding(horizontal = Esp.x2, vertical = Alto.borde * 2), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Esp.x1)) {
         if (glifo != null) Icono(glifo, tamano = TamIcono.chico)
-        Texto(texto, Tipo.rotulo)
+        Texto(texto, Tipo.rotulo, color = if (fuerte) c.textoPrimario else null)
     }
 }
 

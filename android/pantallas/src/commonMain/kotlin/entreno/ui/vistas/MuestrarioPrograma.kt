@@ -180,6 +180,8 @@ fun PNivel() {
             Interruptor("Superseries", true, {})
             Interruptor("Salteables", true, {})
             Interruptor("Variantes", true, {})
+            Interruptor("Series mixtas", true, {})
+            Texto("Un ejercicio con variantes distintas en sus series: una con pausa y otra sin.", Tipo.chico, tenue = true)
             Interruptor("Escribir como texto", false, {})
         }
     }

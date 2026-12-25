@@ -12,6 +12,8 @@ import androidx.compose.ui.Modifier
 import entreno.nucleo.Ejercicio
 import entreno.nucleo.Escritura
 import entreno.nucleo.Grupo
+import entreno.nucleo.Mixtas
+import entreno.nucleo.Clase
 import entreno.nucleo.Nivel
 import entreno.nucleo.Notacion
 import entreno.nucleo.Periodizacion
@@ -43,8 +45,9 @@ import entreno.ui.tema.Tipo
 private val ORDINALES = listOf("primer", "segundo", "tercer", "cuarto", "quinto", "sexto", "séptimo", "octavo")
 
 /** El título de un grupo de series en la lista: "Principal: 1 serie de 1 a 3". */
-private fun tituloGrupo(p: Prescripcion, i: Int): String {
+private fun tituloGrupo(p: Prescripcion, i: Int, mezcla: Mixtas.Mezcla?): String {
     val cuantas = Escritura.cuantas(p.grupos[i])
+    mezcla?.porGrupo?.get(i)?.let { return "${it.replaceFirstChar(Char::uppercase)}: $cuantas" }
     return when (Notacion.rol(p, i)) {
         Rol.TOP -> "Principal: $cuantas"
         Rol.BACKOFF -> "Después: $cuantas"
@@ -123,10 +126,11 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
         (Notacion.interpretar(borrador) as? Resultado.Error)?.let { AvisoCaja("${it.error.replaceFirstChar(Char::uppercase)}. Queda guardado lo último que se entendió.", alto = true) }
         Lista(listOf(0)) { Entrar("Notación", "cómo se escribe cada cosa") { e.ir(Destino.Notacion) } }
     } else if (pres != null) {
-        Seccion("Series") {
+        val mezcla = ej?.let { Mixtas.de(it, s.prescripcion, ejercicios) }
+        Seccion(if (mezcla != null) "Series mixtas" else "Series") {
             Lista(pres.grupos.indices.toList()) { g ->
                 val kilos = previa?.series?.firstOrNull { it.grupo == g && it.tipo == null }?.objetivo?.peso
-                Entrar(tituloGrupo(pres, g), detalleGrupo(pres.grupos[g], kilos, ej?.corporal ?: false)) { e.hoja = { HojaGrupo(e, d, g) } }
+                Entrar(tituloGrupo(pres, g, mezcla), detalleGrupo(pres.grupos[g], kilos, ej?.corporal ?: false)) { e.hoja = { HojaGrupo(e, d, g) } }
             }
         }
         Boton("Agregar otras series", {
@@ -134,6 +138,12 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
             val nuevo = pres.grupos.last().copy(extra = null, carga = null)
             e.cambiarPrograma { it.conPrescripcion(d, semana, Escritura.escribir(pres.copy(grupos = pres.grupos + nuevo))) }
             e.hoja = { HojaGrupo(e, d, pres.grupos.size) }
+        }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
+        // Mismas repeticiones y esfuerzo que la última, y la hoja abierta en lo que cambia.
+        if ((o.mixtas || mezcla != null) && ej?.clase != Clase.YOGA) Boton("Agregar series con otra variante", {
+            val nuevo = pres.grupos.last().copy(series = 1, extra = null, carga = null, variantes = null, sin = null)
+            e.cambiarPrograma { it.conPrescripcion(d, semana, Escritura.escribir(pres.copy(grupos = pres.grupos + nuevo))) }
+            e.hoja = { HojaGrupo(e, d, pres.grupos.size, porVariantes = true) }
         }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
     }
 

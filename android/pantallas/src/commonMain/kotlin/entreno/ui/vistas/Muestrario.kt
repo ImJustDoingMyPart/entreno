@@ -84,6 +84,7 @@ val laminas = listOf(
     Lamina("34-semanas") { PSemanas() },
     Lamina("35-avance") { PAvance() },
     Lamina("36-cierre-de-ciclo") { PCierreCiclo() },
+    Lamina("37-series-mixtas") { PMixtas() },
 )
 
 @Composable

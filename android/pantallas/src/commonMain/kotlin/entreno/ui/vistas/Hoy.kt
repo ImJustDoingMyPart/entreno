@@ -1,7 +1,9 @@
 package entreno.ui.vistas
 
 import entreno.ui.piezas.Acciones
+import entreno.ui.piezas.Insignia
 import entreno.ui.piezas.Item
+import androidx.compose.ui.Modifier
 import entreno.ui.tema.Iconos
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -13,6 +15,7 @@ import androidx.compose.runtime.setValue
 import entreno.datos.Acciones
 import entreno.nucleo.Estres
 import entreno.nucleo.Formato
+import entreno.nucleo.Mixtas
 import entreno.nucleo.Periodizacion
 import entreno.nucleo.Sesion
 import entreno.nucleo.Sesiones
@@ -129,5 +132,16 @@ private fun Previa(it: ItemSesion, ejercicios: Map<String, Ejercicio>) {
         it.series.any { s -> s.tipo == TipoSerie.MYO } -> " · myo-reps"
         else -> ""
     }
-    Item(ej?.nombre ?: "?", objetivo + extra)
+    val mezcla = Mixtas.de(it, ejercicios)
+    if (mezcla == null) Item(ej?.nombre ?: "?", objetivo + extra)
+    else Atado {
+        Fila {
+            Texto(mezcla.nombre, modifier = Modifier.weight(1f))
+            Insignia("series mixtas", fuerte = true)
+        }
+        for ((g, lleva) in mezcla.porGrupo) {
+            val series = it.series.filter { s -> s.grupo == g && s.tipo == null }
+            Texto("${series.size} $lleva · ${Formato.objetivo(series.first().objetivo, ej?.corporal ?: false)}", Tipo.chico, tenue = true)
+        }
+    }
 }

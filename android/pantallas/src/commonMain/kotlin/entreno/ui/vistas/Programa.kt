@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.collectAsState
 import entreno.nucleo.Escritura
+import entreno.nucleo.Mixtas
 import entreno.nucleo.Periodizacion
 import entreno.nucleo.Posturas
 import entreno.nucleo.Plantilla
@@ -96,6 +97,7 @@ fun Programa(e: Estado) {
         val abrir = { e.ir(Destino.Slot(dia.id, s.id)) }
         val linea = Periodizacion.de(s, semana)
         FilaLista(ejercicios[s.ejercicioId]?.nombre ?: "?", if (linea.isBlank()) "esta semana no se hace" else Escritura.enPalabras(linea), alTocar = abrir) {
+            if (ejercicios[s.ejercicioId]?.let { Mixtas.de(it, linea, ejercicios) } != null) Insignia("mixtas", fuerte = true)
             if (s.superserie) Insignia("superserie")
             if (s.opcional == true) Insignia("salteable", contorno = true)
             Icono(Iconos.Siguiente, tenue = true)

@@ -191,7 +191,7 @@ fun PantallaOpciones(e: Estado) {
             Triple(NivelPrograma.AVANZADO, "Avanzado", "Todo"),
             Triple(NivelPrograma.PERSONALIZADO, "Personalizado", "Lo que prendas abajo"),
         ),
-    ) { (n, t, det) -> Opcion(Eleccion(t, det, o.nivel == n) { n.opciones?.let(e::guardarOpciones) }) }
+    ) { (n, t, det) -> Opcion(Eleccion(t, det, o.nivel == n) { n.opciones?.let { e.guardarOpciones(it.copy(mixtas = o.mixtas)) } }) }
     fun poner(x: OpcionesPrograma) = e.guardarOpciones(x)
     Seccion("Series") {
         Column {
@@ -207,6 +207,8 @@ fun PantallaOpciones(e: Estado) {
             Interruptor("Superseries", o.superseries, { poner(o.copy(superseries = it)) })
             Interruptor("Salteables", o.salteables, { poner(o.copy(salteables = it)) })
             Interruptor("Variantes", o.variantes, { poner(o.copy(variantes = it)) })
+            Interruptor("Series mixtas", o.mixtas, { poner(o.copy(mixtas = it)) })
+            Texto("Un ejercicio con variantes distintas en sus series: una con pausa y otra sin.", Tipo.chico, tenue = true)
             Interruptor("Escribir como texto", o.texto, { poner(o.copy(texto = it)) })
         }
     }

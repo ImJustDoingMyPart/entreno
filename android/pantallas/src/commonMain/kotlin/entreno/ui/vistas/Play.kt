@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import entreno.nucleo.Calentamiento
 import entreno.nucleo.Entradas
 import entreno.nucleo.Formato
+import entreno.nucleo.Mixtas
 import entreno.nucleo.Sesiones
 import entreno.nucleo.fmt
 import entreno.ui.Estado
@@ -31,7 +32,9 @@ import entreno.ui.piezas.Atado
 import entreno.nucleo.TipoSerie
 import entreno.nucleo.Sesion
 import entreno.nucleo.Ejercicio
+import entreno.ui.piezas.AvisoCaja
 import entreno.ui.piezas.Barra
+import entreno.ui.piezas.Insignia
 import entreno.ui.piezas.Boton
 import entreno.ui.piezas.CampoNumero
 import entreno.ui.piezas.Caja
@@ -141,6 +144,7 @@ fun Play(e: Estado) {
                 Boton("Listo", { e.hacer { terminarDescanso() } }, Variante.PRIMARIO, chico = true, icono = Iconos.Saltar)
             }
             pendiente?.let { Sesiones.tandaDe(s, it) }?.takeIf { it.cadena != Sesiones.Cadena.SERIE }?.let { Sigue(e, s, it) }
+                ?: pendiente?.let { Mixtas.turno(s, it, ejercicios) }?.let { SigueMixta(it) }
         }
     }
 
@@ -153,8 +157,23 @@ fun Play(e: Estado) {
     }
 
     // ─── Todas las series, en orden ───
-    for (t in Sesiones.tandas(s)) {
-        if (t.cadena == Sesiones.Cadena.SERIE) FilasSeries(s, t, ejercicios, paso) { cursor = it }
+    var enMezcla = -1
+    val tandas = Sesiones.tandas(s)
+    for (t in tandas) {
+        // Las series mixtas de un ejercicio van juntas, con un solo nombre.
+        val unico = t.pasos.map { it.item }.distinct().singleOrNull()?.takeIf { !Sesiones.enSuperserie(s, it) }
+        val mezcla = unico?.let { Mixtas.de(s.items[it], ejercicios) }
+        if (mezcla != null) {
+            if (unico == enMezcla) continue
+            enMezcla = unico
+            Atado {
+                Fila {
+                    Texto(mezcla.nombre, Tipo.rotulo, modifier = Modifier.weight(1f))
+                    Insignia("series mixtas", fuerte = true)
+                }
+                for (x in tandas) if (x.pasos.all { it.item == unico }) FilasSeries(s, x, ejercicios, paso, conNombre = false) { cursor = it }
+            }
+        } else if (t.cadena == Sesiones.Cadena.SERIE) FilasSeries(s, t, ejercicios, paso) { cursor = it }
         else Atado {
             Texto(listOfNotNull(nombreCadena(t.cadena), if (t.rondas > 1) "${t.ronda} de ${t.rondas}" else null).joinToString(" · "), Tipo.rotulo)
             FilasSeries(s, t, ejercicios, paso) { cursor = it }
@@ -171,13 +190,13 @@ private fun nombreCadena(c: Sesiones.Cadena) = when (c) {
 
 /** Los renglones de una tanda en la lista, cada ejercicio con su nombre arriba. */
 @Composable
-private fun FilasSeries(s: Sesion, t: Sesiones.Tanda, ejercicios: Map<String, Ejercicio>, paso: Sesiones.Paso?, alTocar: (Sesiones.Paso) -> Unit) {
+private fun FilasSeries(s: Sesion, t: Sesiones.Tanda, ejercicios: Map<String, Ejercicio>, paso: Sesiones.Paso?, conNombre: Boolean = true, alTocar: (Sesiones.Paso) -> Unit) {
     var anterior = -1
     for (p in t.pasos) {
         val item = s.items[p.item]
         val x = item.series[p.serie]
         val ej = ejercicios[item.ejercicioId]
-        if (p.item != anterior) {
+        if (conNombre && p.item != anterior) {
             Texto(ej?.nombre ?: "?", Tipo.rotulo, tenue = true)
             anterior = p.item
         }
@@ -192,8 +211,10 @@ private fun FilasSeries(s: Sesion, t: Sesiones.Tanda, ejercicios: Map<String, Ej
                 tenue = x.hecho == null && p != paso,
                 color = if (x.hecho != null) Tema.c.bien else null,
             )
-            val otra = x.ejercicioId?.let { ejercicios[it]?.nombre }
-            Texto(listOfNotNull(Entradas.etiqueta(s, p), otra).joinToString(" · "), Tipo.chico, tenue = true, modifier = Modifier.weight(1f))
+            val turno = Mixtas.turno(s, p, ejercicios)
+            val otra = x.ejercicioId?.takeIf { turno == null }?.let { ejercicios[it]?.nombre }
+            turno?.let { Insignia(it.lleva, contorno = p != paso, fuerte = p == paso) }
+            Texto(listOfNotNull(Mixtas.etiqueta(s, p, ejercicios), otra).joinToString(" · "), Tipo.chico, tenue = true, modifier = Modifier.weight(1f))
             val h = x.hecho
             Texto(
                 when {
@@ -214,6 +235,24 @@ private fun Sigue(e: Estado, s: Sesion, t: Sesiones.Tanda) {
     Separador()
     Texto("Sigue: ${nombreCadena(t.cadena).lowercase()}", Tipo.rotulo, tenue = true)
     Resumen(e, s, t)
+}
+
+/** En series mixtas, lo que lleva la próxima: durante el descanso todavía hay tiempo de preparar los pines o el cinturón. */
+@Composable
+private fun SigueMixta(t: Mixtas.Turno) {
+    Separador()
+    Fila {
+        Texto("Sigue", Tipo.rotulo, tenue = true)
+        Texto(t.lleva.replaceFirstChar(Char::uppercase), Tipo.fuerte)
+    }
+}
+
+/** Cómo va esta serie en unas series mixtas. El cambio respecto de la anterior va en una caja de aviso. */
+@Composable
+internal fun AvisoMixta(t: Mixtas.Turno) = Column(verticalArrangement = Arrangement.spacedBy(Esp.x2)) {
+    Insignia(t.lleva, fuerte = true)
+    if (t.cambia) AvisoCaja("Cambia: esta va ${t.lleva}. La anterior fue ${t.antes}.")
+    else if (t.primera) AvisoCaja("Son series mixtas: cambian de una a otra. Empezás ${t.lleva}.")
 }
 
 /** Los ejercicios de una tanda con sus kilos, de un vistazo. */
@@ -269,7 +308,7 @@ private fun TarjetaTanda(e: Estado, s: Sesion, t: Sesiones.Tanda, destacada: Boo
         val primero = t.pasos.first()
         val item = s.items[primero.item]
         if (suelta) {
-            Tramo(e, s, primero, "${Entradas.etiqueta(s, primero)} · ${item.prescripcion}", null, campos[0], iniciales[0].sugerencia?.motivo, conRpe = true)
+            Tramo(e, s, primero, "${Mixtas.etiqueta(s, primero, ejercicios)} · ${item.prescripcion}", null, campos[0], iniciales[0].sugerencia?.motivo, conRpe = true)
         } else {
             val cual = if (t.cadena == Sesiones.Cadena.SUPERSERIE) "ronda ${t.ronda} de ${t.rondas}"
             else "serie ${t.ronda} de ${t.rondas} · ${ejercicios.getValue(item.ejercicioId).nombre}"
@@ -352,7 +391,9 @@ private fun Tramo(
     Column(verticalArrangement = Arrangement.spacedBy(Esp.x2)) {
         rotulo?.let { Texto(it, Tipo.rotulo, tenue = true) }
         // En una tanda suelta el nombre es el título de la caja; atado, es un renglón fuerte.
-        Texto(titulo ?: suya.nombre, if (rotulo != null) Tipo.titulo else Tipo.fuerte)
+        val turno = Mixtas.turno(s, p, ejercicios)?.takeIf { serie.tipo == null }
+        Texto(titulo ?: turno?.nombre ?: suya.nombre, if (rotulo != null) Tipo.titulo else Tipo.fuerte)
+        turno?.let { AvisoMixta(it) }
         // Una bajada no pide nada: el título ya dice que es al fallo.
         if (serie.tipo != TipoSerie.DROP) Texto(Formato.objetivo(serie.objetivo, ej.corporal), if (rotulo != null) Tipo.cuerpo else Tipo.chico, tenue = rotulo == null)
         motivo?.let { Texto(it, Tipo.chico, tenue = true) }

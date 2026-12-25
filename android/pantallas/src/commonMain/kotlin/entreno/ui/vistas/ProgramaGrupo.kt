@@ -53,7 +53,7 @@ internal fun Numero(rotulo: String, valor: Double?, paso: Double, modifier: Modi
 
 /** La hoja de un grupo de series: lo básico a la vista y lo demás en filas que dicen qué está elegido. */
 @Composable
-internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int) {
+internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int, porVariantes: Boolean = false) {
     val p = e.programaEnEdicion()
     val o by e.opciones.collectAsState()
     val ejercicios by e.ejercicios.collectAsState()
@@ -62,7 +62,7 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int) {
     val (pres, g) = grupoDe(s.prescripcion, i) ?: return
     val ej = ejercicios[s.ejercicioId]
     val sostenida = g.segundos == true
-    var parte by remember { mutableStateOf(Parte.GRUPO) }
+    var parte by remember { mutableStateOf(if (porVariantes) Parte.VARIANTES else Parte.GRUPO) }
 
     fun guardar(x: Grupo) = e.cambiarPrograma { pr ->
         pr.conPrescripcion(d, semana, Escritura.escribir(pres.copy(grupos = pres.grupos.mapIndexed { j, z -> if (j == i) x else z })))
@@ -107,7 +107,7 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int) {
                 if (o.fallo || sostenida || ej?.clase == Clase.YOGA || g.reps == null || g.alMenos || g.tiempo != null) add(Triple("Cómo se cuentan", cuenta(g), Parte.CUENTA))
                 if (o.kilos || o.porcentajes || g.carga != null) add(Triple("Peso", Escritura.peso(g.carga) ?: if (sostenida) "Sin peso pedido" else "Lo calcula la app", Parte.PESO))
                 if ((o.tecnicas && !sostenida) || g.extra != null) add(Triple("Técnica", tecnica(g.extra), Parte.TECNICA))
-                if (o.variantes || g.variantes != null || g.sin != null) add(Triple("Variantes de estas series", Escritura.variantes(g) ?: "las del ejercicio", Parte.VARIANTES))
+                if (o.mixtas || g.variantes != null || g.sin != null) add(Triple("Variantes de estas series", Escritura.variantes(g) ?: "las del ejercicio", Parte.VARIANTES))
             }
             if (filas.isNotEmpty()) Lista(filas) { (t2, det, a) -> Entrar(t2, det) { parte = a } }
             Acciones {

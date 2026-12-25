@@ -105,8 +105,10 @@ data class OpcionesPrograma(
     val salteables: Boolean = false,
     val variantes: Boolean = false,
     val texto: Boolean = false,
+    /** Series con variantes distintas dentro de un ejercicio ([Mixtas]). Prenderla no cambia el nivel. */
+    val mixtas: Boolean = false,
 ) {
-    val nivel: NivelPrograma get() = NivelPrograma.entries.firstOrNull { it.opciones == this } ?: NivelPrograma.PERSONALIZADO
+    val nivel: NivelPrograma get() = NivelPrograma.entries.firstOrNull { it.opciones == copy(mixtas = false) } ?: NivelPrograma.PERSONALIZADO
 }
 
 enum class NivelPrograma(val opciones: OpcionesPrograma?) {

@@ -96,6 +96,26 @@ class PantallasProgramaTest {
         dibujar("39-hoja-menu-semanas") { CuerpoHoja { MenuPrograma(e) } }
         dibujar("40-hoy-semanas") { Hoy(e) }
 
+        // Series mixtas: una con pausa y dos sin.
+        d.guardarOpciones(NivelPrograma.AVANZADO.opciones!!.copy(mixtas = true))
+        e.opciones.first { it.mixtas }
+        val mixto = p.copy(semanas = null, plantillas = p.plantillas.take(1).map { t -> t.copy(slots = listOf(entreno.nucleo.Slot("mix", t.slots[0].ejercicioId, "1x5@8 pausa, 2x5@8", false))) })
+        d.guardar(mixto)
+        e.guardarPrograma(mixto)
+        e.programas.first { l -> l.any { it.plantillas.size == 1 } }
+        val lugarMixto = Destino.Slot(mixto.plantillas[0].id, "mix")
+        dibujar("41-programa-mixtas") { Programa(e) }
+        dibujar("42-ejercicio-mixtas") { EditorSlot(e, lugarMixto) }
+        dibujar("43-hoja-mixtas") { CuerpoHoja { HojaGrupo(e, lugarMixto, 1, porVariantes = true) } }
+        val sm = e.acciones.empezar(mixto.plantillas[0], true)!!
+        e.abierta.first { it?.items?.firstOrNull()?.slotId == "mix" }
+        e.ejercicios.first { m -> sm.items[0].series.all { it.ejercicioId == null || it.ejercicioId in m } }
+        dibujar("44-play-mixtas") { Play(e) }
+        e.acciones.registrar(entreno.nucleo.Sesiones.pendiente(sm)!!, 120.0, 5, 8.0)
+        e.abierta.first { it?.items?.first()?.series?.first()?.hecho != null }
+        e.descanso.first { it != null }
+        dibujar("45-play-mixtas-cambia") { Play(e) }
+
         d.cerrar(); f.delete(); Unit
     }
 }

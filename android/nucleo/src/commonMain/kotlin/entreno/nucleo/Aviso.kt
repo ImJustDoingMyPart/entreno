@@ -51,7 +51,12 @@ object Aviso {
                 val series = s.items[primero.item].series
                 val comunes = series.count { it.tipo == null }
                 val antes = series.take(primero.serie).count { it.tipo == null }
-                Texto("Pendiente: $nombres, serie ${antes + 1} de $comunes", trabajo(primero), primero, tanda)
+                val turno = Mixtas.turno(s, primero, ejercicios)
+                if (turno == null) Texto("Pendiente: $nombres, serie ${antes + 1} de $comunes", trabajo(primero), primero, tanda)
+                else Texto(
+                    "Pendiente: ${turno.nombre} ${turno.lleva.uppercase()}, serie ${antes + 1} de $comunes",
+                    trabajo(primero) + (turno.antes?.let { "\nCambia: la anterior fue $it" } ?: ""), primero, tanda,
+                )
             }
         }
     }

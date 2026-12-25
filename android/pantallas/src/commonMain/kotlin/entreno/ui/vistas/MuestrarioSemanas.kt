@@ -42,3 +42,19 @@ fun PCierreCiclo() {
     FormaCierre(2, listOf(Periodizacion.Subida("Sentadilla", null, 170.0, 175.0, 5.0), Periodizacion.Subida("Press militar", "s", null, null, 2.5)), ejs) {}
     FormaCierre(3, emptyList(), ejs) {}
 }
+
+/** Lo que distingue a unas series mixtas: la insignia rellena, el aviso del cambio y el riel que las junta. */
+@Composable
+fun PMixtas() {
+    Caja(destacada = true) {
+        Texto("serie 2/3 · 1x5@8 pausa, 2x5@8", entreno.ui.tema.Tipo.rotulo, tenue = true)
+        Texto("Sentadilla", entreno.ui.tema.Tipo.titulo)
+        AvisoMixta(entreno.nucleo.Mixtas.Turno("Sentadilla", "sin pausa", "con pausa", false))
+    }
+    Caja { AvisoMixta(entreno.nucleo.Mixtas.Turno("Sentadilla", "con pausa", null, true)) }
+    Atado {
+        Texto("Sentadilla", entreno.ui.tema.Tipo.rotulo)
+        Fila { Insignia("con pausa", contorno = true); Texto("serie 1/3", entreno.ui.tema.Tipo.chico, tenue = true) }
+        Fila { Insignia("sin pausa", fuerte = true); Texto("serie 2/3", entreno.ui.tema.Tipo.chico, tenue = true) }
+    }
+}

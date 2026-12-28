@@ -28,6 +28,7 @@ No te va a servir si buscás una rutina ya hecha, videos de cada ejercicio o una
 
 - **Catálogo de ejercicios.** En Android, 30 de fuerza con barra o con el cuerpo, 37 posturas de yoga y 18 estiramientos, con buscador por nombre o músculo. Podés sumar los tuyos, por ejemplo drills de jiu-jitsu.
 - **Sugerencia de carga.** Sube, repite o baja según lo que anotaste la vez anterior en ese mismo lugar del programa. Usa la tabla de RPE de RTS (Mike Tuchscherer) y la regla de progresión de *Train Smarter, Not Longer*.
+- **Volumen por fatiga** (Android). Después de la serie principal el peso baja un porcentaje y se agregan series de a una hasta que la fuerza estimada cae ese porcentaje (*load drop* de RTS).
 - **Sesión.** Serie actual, descanso y calentamiento sugerido antes de la primera serie de trabajo.
 - **Series especiales.** AMRAP, clusters, drop sets, myo-reps, superseries y posiciones sostenidas por tiempo.
 - **Progreso.** e1RM por ejercicio, en curva y en tabla.

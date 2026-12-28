@@ -149,7 +149,7 @@ data class Rango(val min: Double, val max: Double) {
 data class SerieHecha(val peso: Double?, val reps: Int, val rpe: Double?, val ts: Long)
 
 @Serializable
-enum class TipoSerie { @SerialName("myo") MYO, @SerialName("drop") DROP }
+enum class TipoSerie { @SerialName("myo") MYO, @SerialName("drop") DROP, @SerialName("fatiga") FATIGA }
 
 /** Fotografía del objetivo al momento de prescribirlo. `peso` es el lastre en un corporal. */
 @Serializable
@@ -187,6 +187,8 @@ data class ItemSesion(
     val prescripcion: String,
     val superserie: Boolean,
     val series: List<SerieRegistro>,
+    /** El máximo de series por fatiga, recortado ese día; sin esto, el de la prescripción. */
+    val topeFatiga: Int? = null,
 )
 
 @Serializable

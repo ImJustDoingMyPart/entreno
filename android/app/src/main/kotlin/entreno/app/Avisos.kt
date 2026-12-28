@@ -96,20 +96,25 @@ class Avisos(private val app: EntrenoApp) {
         // En una tanda con RPE en más de un ejercicio no hay un solo RPE que elegir: "Hecha" anota el sugerido de cada uno.
         if (texto.tanda.pasos.size > 1) {
             val vs = texto.tanda.pasos.map { valores(it) }
-            val conRpe = texto.tanda.pasos.indices.filter { vs[it]?.rpe != null }
+            val conRpe = texto.tanda.pasos.indices.filter { vs[it]?.rpe != null || vs[it]?.meta != null }
             val saltarTanda = boton("Saltar", accion(SALTAR, p, 6))
             if (vs.any { it?.reps == null }) return listOf(saltarTanda)
-            val opciones = if (conRpe.size == 1) entreno.nucleo.Entradas.opcionesRpe(vs[conRpe[0]]!!.rpe) else emptyList()
+            val opciones = if (conRpe.size == 1) opciones(vs[conRpe[0]]!!) else emptyList()
+            // Por fatiga no se anota sin RPE: si no hay un solo RPE que elegir, se anota en la app.
+            if (opciones.isEmpty() && vs.any { it?.meta != null }) return listOf(saltarTanda)
             if (opciones.isEmpty()) return listOf(boton("Hecha", accion(HECHA, p, 8)), saltarTanda)
             return opciones.mapIndexed { i, rpe -> boton("@${Formato.kg(rpe)}", accionRpe(p, rpe, 8 + i)) }
         }
         val v = valores(p) ?: return listOf(boton("Saltar", accion(SALTAR, p, 6)))
         val saltar = boton("Saltar", accion(SALTAR, p, 6))
         if (v.reps == null) return listOf(saltar)
-        val opciones = entreno.nucleo.Entradas.opcionesRpe(v.rpe)
+        val opciones = opciones(v)
         if (opciones.isEmpty()) return listOf(boton("Hecha", accion(HECHA, p, 8)), saltar)
         return opciones.mapIndexed { i, rpe -> boton("@${Formato.kg(rpe)}", accionRpe(p, rpe, 8 + i)) }
     }
+
+    private fun opciones(v: entreno.nucleo.Entradas.Valores) =
+        v.meta?.let { entreno.nucleo.Entradas.opcionesFatiga(it) } ?: entreno.nucleo.Entradas.opcionesRpe(v.rpe)
 
     private fun accionRpe(p: Sesiones.Paso, rpe: Double, codigo: Int): PendingIntent = PendingIntent.getBroadcast(
         app, codigo,
@@ -133,7 +138,7 @@ class Avisos(private val app: EntrenoApp) {
         val s = app.datos.sesionAbierta() ?: return null
         val vs = texto.tanda.pasos.map { valores(it) ?: return null }
         val hecha = vs.mapIndexed { i, v -> hecha(v.peso, v.reps ?: return null, null, corporal, Sesiones.serie(s, texto.tanda.pasos[i]).sostenida) }.joinToString(" → ")
-        return if (vs.count { it.rpe != null } != 1) "Hecha anota $hecha" else "Tocá el RPE para anotar $hecha"
+        return if (vs.count { it.rpe != null || it.meta != null } != 1) "Hecha anota $hecha" else "Tocá el RPE para anotar $hecha"
     }
 
     /** Reprograma la alarma y redibuja la notificación a partir de la base. Se puede llamar de más. */

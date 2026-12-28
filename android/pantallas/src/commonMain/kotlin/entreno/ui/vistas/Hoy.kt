@@ -187,6 +187,7 @@ private fun Previa(it: ItemSesion, ejercicios: Map<String, Ejercicio>) {
     val extra = when {
         it.series.any { s -> s.tipo == TipoSerie.DROP } -> " · dropset"
         it.series.any { s -> s.tipo == TipoSerie.MYO } -> " · myo-reps"
+        it.series.any { s -> s.tipo == TipoSerie.FATIGA } -> " · más por fatiga"
         else -> ""
     }
     val mezcla = Mixtas.de(it, ejercicios)

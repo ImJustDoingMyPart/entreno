@@ -34,6 +34,7 @@ object Escritura {
             is Extra.Myo -> partes += "+myo ${x.series}x${x.reps}"
             is Extra.Drop -> partes += "+drop ${x.veces}x${fmt(x.pct)}%"
             is Extra.Cluster -> partes += "+cluster ${x.pausa}s"
+            is Extra.Fatiga -> partes += "+fatiga ${fmt(x.pct)}%" + if (x.max != Fatiga.MAX) " max ${x.max}" else ""
         }
         partes += g.variantes.orEmpty()
         partes += g.sin.orEmpty().map { "sin $it" }
@@ -74,6 +75,7 @@ object Escritura {
         is Extra.Myo -> "con myo-reps"
         is Extra.Drop -> "con dropset"
         is Extra.Cluster -> "en cluster"
+        is Extra.Fatiga -> "y más hasta ${fmt(x.pct)} % de fatiga"
     }
 
     fun variantes(g: Grupo): String? {

@@ -53,7 +53,8 @@ object Aviso {
                 val comunes = series.count { it.tipo == null }
                 val antes = series.take(primero.serie).count { it.tipo == null }
                 val turno = Mixtas.turno(s, primero, ejercicios)
-                val renglon = listOfNotNull(turno?.lleva?.uppercase(), "serie ${antes + 1} de $comunes", trabajo(primero)).joinToString(" · ")
+                val cual = if (series[primero.serie].tipo == TipoSerie.FATIGA) Entradas.etiqueta(s, primero) else "serie ${antes + 1} de $comunes"
+                val renglon = listOfNotNull(turno?.lleva?.uppercase(), cual, trabajo(primero)).joinToString(" · ")
                 Texto(turno?.nombre ?: nombres, renglon + (turno?.antes?.let { "\nCambia: la anterior fue $it" } ?: ""), primero, tanda)
             }
         }

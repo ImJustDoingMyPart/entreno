@@ -147,6 +147,8 @@ class Acciones(
     suspend fun saltar(pasos: List<Sesiones.Paso>): Sesion? {
         val abierta = d.sesionAbierta() ?: return null
         val s = pasos.filter { Sesiones.serie(abierta, it).hecho == null }.fold(abierta) { s, p -> conSerie(s, p) { it.copy(saltada = true) } }
+            // Saltear una serie por fatiga termina el ejercicio; saltear el top la deja sin referencia.
+            .let { pasos.map { p -> p.item }.distinct().fold(it) { x, item -> recalculada(x, item) } }
         d.guardar(s)
         return s
     }

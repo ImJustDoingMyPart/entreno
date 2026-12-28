@@ -22,6 +22,7 @@ object TextoPlano {
                     val tipo = when (x.tipo) {
                         TipoSerie.MYO -> "myo"
                         TipoSerie.DROP -> "drop"
+                        TipoSerie.FATIGA -> "fatiga"
                         null -> null
                     }
                     val aparte = listOfNotNull(tipo, x.ejercicioId?.let { id -> ejercicios[id]?.nombre ?: "?" }).joinToString(" · ")

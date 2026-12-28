@@ -78,16 +78,17 @@ object Sesiones {
     /** La combinación de una serie: la suya, o la del ítem. */
     fun suya(s: SerieRegistro, ej: Ejercicio, ejercicios: Map<String, Ejercicio>): Ejercicio = s.ejercicioId?.let { ejercicios[it] } ?: ej
 
-    private fun cargar(p: Prescripcion, series: List<SerieRegistro>, ej: Ejercicio, ejercicios: Map<String, Ejercicio>, d: DatosSugerencia, ctx: ContextoBase): List<SerieRegistro> {
+    private fun cargar(p: Prescripcion, series: List<SerieRegistro>, ej: Ejercicio, ejercicios: Map<String, Ejercicio>, d: DatosSugerencia, ctx: ContextoBase, tope: Int?): List<SerieRegistro> {
         val propios = { s: SerieRegistro ->
             val c = suya(s, ej, ejercicios)
             Calculos.e1rmsDelPeriodo(c, d.sesiones, d.pesoCorporal, d.sesionId, Variantes.referencia(c, ejercicios), d.periodo)
         }
         val conCargas = Cargas.asignarCargas(p, series, ctx, propios) { Calculos.e1rmDeSerie(it, ej, d.pesoCorporal) }
-        return Sugerencias.aplicarSugerencia(conCargas, p.grupos, d) { s ->
+        val sugeridas = Sugerencias.aplicarSugerencia(conCargas, p.grupos, d) { s ->
             val c = suya(s, ej, ejercicios)
             d.copy(ej = c, referencia = Variantes.referencia(c, ejercicios))
         }
+        return Fatiga.ajustar(p, sugeridas, { suya(it, ej, ejercicios) }, d.pesoCorporal, d.incremento, tope)
     }
 
     /** Arma la sesión a registrar a partir de una plantilla. */
@@ -110,7 +111,10 @@ object Sesiones {
             val ej = ejercicios[slot.ejercicioId] ?: return@mapNotNull null
             var p = (Notacion.interpretar(slot.prescripcion) as? Resultado.Ok)?.valor ?: return@mapNotNull null
             // Protocolo de guardia: una back-off menos (la última serie del último grupo de back-off).
-            if (recortarBackoff && p.grupos.size > 1) {
+            // Por fatiga, lo que se recorta es el máximo: las series las decide el rendimiento.
+            val fatiga = p.grupos.firstNotNullOfOrNull { it.extra as? Extra.Fatiga }
+            val tope = fatiga?.takeIf { recortarBackoff }?.let { maxOf(1, it.max - 1) }
+            if (recortarBackoff && fatiga == null && p.grupos.size > 1) {
                 val ult = p.grupos.last()
                 p = p.copy(grupos = if (ult.series > 1) p.grupos.dropLast(1) + ult.copy(series = ult.series - 1) else p.grupos.dropLast(1))
             }
@@ -120,7 +124,7 @@ object Sesiones {
             }
             val ctx = contexto(ej, sesiones, ajustes.pesoCorporal, ajustes, null, periodo)
             val d = DatosSugerencia(ej, slot.id, slot.prescripcion, null, sesiones, ajustes.pesoCorporal, ajustes.incremento, periodo = periodo)
-            ItemSesion(slot.id, ej.id, slot.prescripcion, slot.superserie, cargar(p, series, ej, todos, d, ctx))
+            ItemSesion(slot.id, ej.id, slot.prescripcion, slot.superserie, cargar(p, series, ej, todos, d, ctx, tope), tope)
         }
         return Sesion(id, programa.id, plantilla.id, Periodizacion.nombre(plantilla.nombre, semana), inicio, null, ajustes.pesoCorporal, "", items, semana, semana?.let { ciclo ?: 1 })
     }
@@ -141,9 +145,12 @@ object Sesiones {
         // cada serie busca su grupo por índice.
         val ctx = contexto(ej, sesiones, bw, ajustes, sesion.id, Periodo.de(sesion))
         val d = DatosSugerencia(ej, item.slotId, item.prescripcion, sesion.id, sesiones, bw, ajustes.incremento, periodo = Periodo.de(sesion))
-        val nuevo = item.copy(series = cargar(p, item.series, ej, ejercicios, d, ctx))
+        val nuevo = item.copy(series = cargar(p, item.series, ej, ejercicios, d, ctx, item.topeFatiga))
         return sesion.copy(items = sesion.items.toMutableList().also { it[i] = nuevo })
     }
+
+    /** Las miniseries y las bajadas van pegadas a su serie; las de fatiga se descansan como cualquiera. */
+    private fun pegada(t: TipoSerie?) = t == TipoSerie.MYO || t == TipoSerie.DROP
 
     data class Paso(val item: Int, val serie: Int)
 
@@ -169,7 +176,7 @@ object Sesiones {
             val rondas = b.map { i ->
                 val out = mutableListOf<MutableList<Int>>()
                 sesion.items[i].series.forEachIndexed { j, s ->
-                    if (s.tipo != null && out.isNotEmpty()) out.last() += j else out += mutableListOf(j)
+                    if (pegada(s.tipo) && out.isNotEmpty()) out.last() += j else out += mutableListOf(j)
                 }
                 out
             }
@@ -221,7 +228,7 @@ object Sesiones {
     fun segundosDescanso(s: Sesion, de: Paso, a: Paso?, ejercicios: Map<String, Ejercicio>, d: Descansos): Pausa {
         if (a != null) {
             val tipo = serie(s, a).tipo
-            if (tipo != null) return Pausa(20, if (tipo == TipoSerie.MYO) "pausa de myo-reps" else "bajada: sacá peso y seguí")
+            if (pegada(tipo)) return Pausa(20, if (tipo == TipoSerie.MYO) "pausa de myo-reps" else "bajada: sacá peso y seguí")
         }
         val b = bloque(s, de.item)
         if (a != null && a.item != de.item && a.item in b && a.item > de.item) return Pausa(d.superserie, "al otro ejercicio de la superserie")

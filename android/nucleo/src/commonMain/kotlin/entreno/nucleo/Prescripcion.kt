@@ -50,6 +50,10 @@ sealed interface Extra {
 
     @Serializable @SerialName("cluster")
     data class Cluster(val pausa: Int) : Extra
+
+    /** Series con la carga bajada un `pct` hasta perder ese porcentaje ([entreno.nucleo.Fatiga]). */
+    @Serializable @SerialName("fatiga")
+    data class Fatiga(val pct: Double, val max: Int = entreno.nucleo.Fatiga.MAX) : Extra
 }
 
 @Serializable
@@ -95,13 +99,14 @@ object Notacion {
     // La "s" de los segundos sostenidos; "5 sin cinto" no la tiene.
     private const val SEG = """(?:\s*(s)(?:eg)?(?![a-záéíóúñ]))?"""
 
-    private enum class Tipo { MYO, DROP, CLUSTER, SERIES, ARROBA, REL, PCT, KG, TIEMPO, AMRAP, NUMERO }
+    private enum class Tipo { MYO, DROP, CLUSTER, FATIGA, SERIES, ARROBA, REL, PCT, KG, TIEMPO, AMRAP, NUMERO }
 
     // Las alternativas se prueban en este orden en cada posición.
     private val REGLAS = listOf(
         Regex("""\+myo\s*(\d+)\s*x\s*(\d+)""", I) to Tipo.MYO,
         Regex("""\+drop\s*(\d+)\s*x\s*-?($D)\s*%""", I) to Tipo.DROP,
         Regex("""\+cluster\s*(\d+)\s*s?""", I) to Tipo.CLUSTER,
+        Regex("""\+fatiga\s*($D)\s*%(?:\s*max\s*(\d+))?""", I) to Tipo.FATIGA,
         Regex("""(\d+)?\s*x\s*(?:(amrap)|(\d+)(?:\s*-\s*(\d+)$NO_CARGA)?$SEG(\+)?)""", I) to Tipo.SERIES,
         Regex("""@""") to Tipo.ARROBA,
         Regex("""([+-])\s*($D)\s*%""") to Tipo.REL,
@@ -207,6 +212,7 @@ object Notacion {
                     Tipo.MYO -> g = g.copy(extra = Extra.Myo(m.g(1)!!.toInt(), m.g(2)!!.toInt()))
                     Tipo.DROP -> g = g.copy(extra = Extra.Drop(m.g(1)!!.toInt(), num(m.g(2)!!)))
                     Tipo.CLUSTER -> g = g.copy(extra = Extra.Cluster(m.g(1)!!.toInt()))
+                    Tipo.FATIGA -> g = g.copy(extra = Extra.Fatiga(num(m.g(1)!!), m.g(2)?.toInt() ?: Fatiga.MAX))
                     else -> {
                         val c = cargaDe(tipo, m) ?: return Paso.Mal("no sé qué es \"$todo\"")
                         if (g.carga != null) return Paso.Mal("dos cargas en \"$texto\"")
@@ -224,6 +230,11 @@ object Notacion {
         if (!tieneReps) return Paso.Mal("faltan las repeticiones en \"$texto\"")
         if (g.segundos == true && g.extra != null) return Paso.Mal("una serie en segundos no lleva técnica: \"$texto\"")
         if (g.segundos == true && g.carga is Carga.Pct) return Paso.Mal("una serie en segundos no tiene e1RM: la carga va en kilos en \"$texto\"")
+        val f = g.extra
+        if (f is Extra.Fatiga) {
+            if (g.reps == null || g.rpe == null) return Paso.Mal("por fatiga hacen falta repeticiones y RPE, como \"x5@8 +fatiga 5%\"")
+            if (f.pct <= 0 || f.pct > 30 || f.max < 1) return Paso.Mal("la fatiga va de 0 a 30 % y con al menos una serie en \"$texto\"")
+        }
         if (g.series < 1) return Paso.Mal("cero series en \"$texto\"")
         val r = g.reps
         if (r != null && r.min > r.max) return Paso.Mal("rango de reps al revés en \"$texto\"")
@@ -285,6 +296,7 @@ object Notacion {
             is Extra.Myo -> partes += "+ myo ${x.series} × ${x.reps}"
             is Extra.Drop -> partes += "+ ${x.veces} drops de −${fmt(x.pct)} %"
             is Extra.Cluster -> partes += "cluster, ${x.pausa} s"
+            is Extra.Fatiga -> partes += "+ fatiga ${fmt(x.pct)} % (máximo ${x.max})"
             null -> {}
         }
         partes += g.variantes.orEmpty()

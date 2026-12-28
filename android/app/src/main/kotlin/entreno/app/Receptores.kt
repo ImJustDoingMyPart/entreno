@@ -92,7 +92,7 @@ class DesdeNotificacion : BroadcastReceiver() {
         val valores = pendientes.map { it to app.avisos.valores(it) }
         val anotaciones = valores.mapNotNull { (p, v) ->
             val reps = v?.reps ?: return@mapNotNull null
-            Acciones.Anotacion(p, v.peso, reps, if (rpe != null && v.rpe != null) rpe else v.rpe)
+            Acciones.Anotacion(p, v.peso, reps, if (rpe != null && (v.rpe != null || v.meta != null)) rpe else v.rpe)
         }
         if (s == null || anotaciones.isEmpty() || anotaciones.size != valores.size) {
             app.avisos.error = "la serie ya no está pendiente"

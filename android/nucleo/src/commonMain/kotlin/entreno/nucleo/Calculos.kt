@@ -129,7 +129,7 @@ object Calculos {
             for (item in s.items) {
                 val ej = ejercicios[item.ejercicioId] ?: continue
                 // Las miniseries de myo-reps cuentan juntas como una serie más, no como una cada una.
-                val n = item.series.count { it.hecho != null && it.tipo == null } +
+                val n = item.series.count { it.hecho != null && (it.tipo == null || it.tipo == TipoSerie.FATIGA) } +
                     (if (item.series.any { it.tipo == TipoSerie.MYO && it.hecho != null }) 1 else 0)
                 for ((m, f) in ej.musculos) vol[m] = (vol[m] ?: 0.0) + n * f
             }

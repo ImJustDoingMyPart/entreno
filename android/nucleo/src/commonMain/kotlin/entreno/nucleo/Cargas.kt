@@ -79,6 +79,8 @@ object Cargas {
                     else -> {}
                 }
             }
+            // Una sola: las demás aparecen al anotar ([Fatiga.ajustar]).
+            if (g.extra is Extra.Fatiga) out += SerieRegistro(gi, TipoSerie.FATIGA, Objetivo(g.reps, false, rpe = g.rpe, peso = null), null)
         }
         return out
     }

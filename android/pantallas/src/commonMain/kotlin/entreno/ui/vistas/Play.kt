@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import entreno.nucleo.Calentamiento
 import entreno.nucleo.Clase
 import entreno.nucleo.Entradas
+import entreno.nucleo.Fatiga
 import entreno.nucleo.Formato
 import entreno.nucleo.Mixtas
 import entreno.nucleo.Sesiones
@@ -303,7 +304,8 @@ private fun TarjetaTanda(e: Estado, s: Sesion, t: Sesiones.Tanda, destacada: Boo
     }
     val suelta = t.cadena == Sesiones.Cadena.SERIE
     val hecha = series.all { it.hecho != null }
-    val completa = campos.all { it.reps.toIntOrNull() != null }
+    // Por fatiga, sin RPE no hay cómo saber si se termina.
+    val completa = campos.indices.all { campos[it].reps.toIntOrNull() != null && (series[it].tipo != TipoSerie.FATIGA || campos[it].numeroRpe() != null) }
 
     Caja(destacada = destacada) {
         val primero = t.pasos.first()
@@ -332,6 +334,7 @@ private fun TarjetaTanda(e: Estado, s: Sesion, t: Sesiones.Tanda, destacada: Boo
                     val titulo = when (x.tipo) {
                         TipoSerie.DROP -> "Bajás · al fallo"
                         TipoSerie.MYO -> "Miniserie"
+                        TipoSerie.FATIGA -> "Otra serie, por fatiga"
                         null -> if (t.cadena == Sesiones.Cadena.SUPERSERIE) null else "Arrancás"
                     }
                     // Cambiar los kilos de la primera serie de un dropset mueve las bajadas que sigan como estaban.
@@ -345,7 +348,7 @@ private fun TarjetaTanda(e: Estado, s: Sesion, t: Sesiones.Tanda, destacada: Boo
                             if (campos[j].peso == (previsto ?: "") || campos[j].peso == (iniciales[j].peso?.let(::fmt) ?: "")) campos[j].peso = fmt(d)
                         }
                     }
-                    Tramo(e, s, p, null, titulo, campos[i], iniciales[i].sugerencia?.motivo, conRpe = x.tipo == null, alPeso = alPeso)
+                    Tramo(e, s, p, null, titulo, campos[i], iniciales[i].sugerencia?.motivo, conRpe = x.tipo == null || x.tipo == TipoSerie.FATIGA, alPeso = alPeso)
                 }
             }
         }
@@ -397,7 +400,7 @@ private fun Tramo(
         turno?.let { AvisoMixta(it) }
         // Una bajada no pide nada: el título ya dice que es al fallo.
         if (serie.tipo != TipoSerie.DROP) Texto(Formato.objetivo(serie.objetivo, ej.corporal), if (rotulo != null) Tipo.cuerpo else Tipo.chico, tenue = rotulo == null)
-        motivo?.let { Texto(it, Tipo.chico, tenue = true) }
+        (motivo ?: Fatiga.motivo(item, serie, suya, s.pesoCorporal ?: ajustes.pesoCorporal))?.let { Texto(it, Tipo.chico, tenue = true) }
         suya.indicaciones?.let { Texto(it, Tipo.chico) }
 
         // Calentamiento antes del top de un ejercicio con barra, si todavía no se hizo ninguna serie.

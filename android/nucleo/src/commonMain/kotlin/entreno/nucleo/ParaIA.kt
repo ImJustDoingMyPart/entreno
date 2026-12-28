@@ -87,6 +87,7 @@ object ParaIA {
             is Extra.Myo -> partes += "seguida de ${x.series} miniseries de ${x.reps} reps con el mismo peso (myo-reps)"
             is Extra.Drop -> partes += "seguida de ${x.veces} bajadas de ${fmt(x.pct)} % del peso cada una, al fallo técnico (dropset)"
             is Extra.Cluster -> partes += "con pausas de ${x.pausa} s dentro de la serie (cluster)"
+            is Extra.Fatiga -> partes += "seguida de series con ${fmt(x.pct)} % menos de carga hasta que el e1RM caiga ${fmt(x.pct)} % (máximo ${x.max})"
             null -> {}
         }
         return partes.joinToString(" ")
@@ -130,6 +131,7 @@ object ParaIA {
         val etiqueta = when (s.tipo) {
             TipoSerie.MYO -> "miniserie de myo-reps"
             TipoSerie.DROP -> "bajada de dropset"
+            TipoSerie.FATIGA -> "por fatiga"
             null -> papel
         }
         val cabeza = "- Serie $n${if (etiqueta.isNotEmpty()) " · $etiqueta" else ""} · pedido: ${pedido(s.objetivo, ej.corporal, pc)}"

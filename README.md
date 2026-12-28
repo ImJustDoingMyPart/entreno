@@ -28,6 +28,7 @@ It isn't for you if you want a ready-made routine, videos of each exercise or a 
 
 - **Exercise catalog.** On Android, 30 barbell and bodyweight lifts, 37 yoga poses and 18 stretches, searchable by name or muscle. You can add your own, such as jiu-jitsu drills.
 - **Load suggestion.** It goes up, stays or goes down according to what you logged last time in that same slot. It uses the RTS RPE table (Mike Tuchscherer) and the progression rule from *Train Smarter, Not Longer*.
+- **Volume by fatigue** (Android). After the top set the load drops by a percentage and sets are added one at a time until your estimated strength has fallen by that percentage (RTS load drop).
 - **Session.** Current set, rest timer and suggested warm-up before the first working set.
 - **Special sets.** AMRAP, clusters, drop sets, myo-reps, supersets and timed holds.
 - **Progress.** e1RM per exercise, as a chart and a table.

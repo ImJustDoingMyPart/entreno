@@ -7,7 +7,7 @@ import kotlin.math.max
  * `rpeSugerido`). Lo usan el play y la acción "Anotar" de la notificación, así los dos proponen lo mismo.
  */
 object Entradas {
-    data class Valores(val peso: Double?, val reps: Int?, val rpe: Double?, val sugerencia: Sugerencia?)
+    data class Valores(val peso: Double?, val reps: Int?, val rpe: Double?, val sugerencia: Sugerencia?, /** En una serie por fatiga, el RPE que la termina: se ofrece, no se precarga. */ val meta: Double? = null)
 
     /** `ej` es el del ítem; con `ejercicios`, cada serie se calcula con su combinación. */
     fun iniciales(s: Sesion, p: Sesiones.Paso, ej: Ejercicio, sesiones: List<Sesion>, ajustes: Ajustes, ejercicios: Map<String, Ejercicio> = emptyMap()): Valores {
@@ -45,6 +45,8 @@ object Entradas {
             ?: bajadaAnterior
             ?: o.reps?.let { (if (o.alMenos) it.min else it.max).toInt() }
             ?: if (o.tiempo != null) null else (anteriorGrupo.getOrNull(idx)?.hecho?.reps ?: 10)
+        // Por fatiga el RPE decide cuándo se termina: no se precarga, para no confirmar el de la meta sin pensarlo.
+        if (serie.tipo == TipoSerie.FATIGA) return Valores(peso, reps, null, null, o.rpe?.min)
         val rpe = o.rpe?.min ?: rpeSugerido(s, p, ej, anteriorGrupo.getOrNull(idx)?.hecho?.rpe, peso, reps, bw)
         return Valores(peso, reps, rpe, sugerencia)
     }
@@ -101,11 +103,19 @@ object Entradas {
         return (0..6).map { desde + it * 0.5 }
     }
 
+    /** En la notificación, por fatiga: la meta y los dos medios puntos de abajo, que son los que hacen seguir. */
+    fun opcionesFatiga(meta: Double): List<Double> = listOf(meta - 1, meta - 0.5, meta).map { maxOf(5.0, it) }.distinct()
+
     /** "top", "back-off 2/3", "serie", "myo-rep" o "drop". */
     fun etiqueta(s: Sesion, p: Sesiones.Paso): String {
         val item = s.items[p.item]
         val serie = item.series[p.serie]
-        serie.tipo?.let { return if (it == TipoSerie.MYO) "myo-rep" else "drop" }
+        when (serie.tipo) {
+            TipoSerie.MYO -> return "myo-rep"
+            TipoSerie.DROP -> return "drop"
+            TipoSerie.FATIGA -> return "fatiga ${item.series.take(p.serie + 1).count { it.grupo == serie.grupo && it.tipo == TipoSerie.FATIGA }}"
+            null -> {}
+        }
         val presc = (Notacion.interpretar(item.prescripcion) as? Resultado.Ok)?.valor ?: return ""
         val r = Notacion.rol(presc, serie.grupo)
         val delGrupo = item.series.count { it.grupo == serie.grupo && it.tipo == null }

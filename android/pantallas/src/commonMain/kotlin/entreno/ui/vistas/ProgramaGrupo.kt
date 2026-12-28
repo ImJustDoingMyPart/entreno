@@ -68,6 +68,8 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int, porVariantes: Boolean
     var parte by remember { mutableStateOf(if (porVariantes) Parte.VARIANTES else Parte.GRUPO) }
 
     fun guardar(x: Grupo) = e.cambiarPrograma { pr ->
+        // Por fatiga hacen falta los dos: sin RPE o sin repeticiones la línea no se entendería.
+        if (x.extra is Extra.Fatiga && (x.rpe == null || x.reps == null)) return@cambiarPrograma pr
         pr.conPrescripcion(d, semana, Escritura.escribir(pres.copy(grupos = pres.grupos.mapIndexed { j, z -> if (j == i) x else z })))
     }
 
@@ -152,6 +154,9 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int, porVariantes: Boolean
                     Eleccion("Dropset", "Sin descansar, bajás el peso y seguís", x is Extra.Drop) { guardar(g.copy(extra = Extra.Drop(2, 20.0))) },
                     Eleccion("Myo-reps", "Una serie larga y varias cortas casi sin pausa", x is Extra.Myo) { guardar(g.copy(extra = Extra.Myo(4, 5))) },
                     Eleccion("Cluster", "Pausas cortas dentro de la misma serie", x is Extra.Cluster) { guardar(g.copy(extra = Extra.Cluster(20))) },
+                    Eleccion("Por fatiga", "Con menos peso, hasta que te cueste como la primera", x is Extra.Fatiga) {
+                        if (x !is Extra.Fatiga) guardar(g.copy(extra = Extra.Fatiga(5.0), reps = g.reps ?: Rango(5.0), rpe = g.rpe ?: Rango(8.0), tiempo = null, alMenos = false))
+                    },
                 ),
             ) { Opcion(it) }
             when (x) {
@@ -164,6 +169,13 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int, porVariantes: Boolean
                     Numero("repeticiones", x.reps.toDouble(), 1.0, Modifier.weight(1f)) { v -> v?.toInt()?.takeIf { it >= 1 }?.let { guardar(g.copy(extra = x.copy(reps = it))) } }
                 }
                 is Extra.Cluster -> Numero("segundos de pausa", x.pausa.toDouble(), 5.0) { v -> v?.toInt()?.takeIf { it >= 1 }?.let { guardar(g.copy(extra = Extra.Cluster(it))) } }
+                is Extra.Fatiga -> {
+                    Fila {
+                        Numero("% de fatiga", x.pct, 2.5, Modifier.weight(1f)) { v -> v?.takeIf { it > 0 && it <= 30 }?.let { guardar(g.copy(extra = x.copy(pct = it))) } }
+                        Numero("máximo de series", x.max.toDouble(), 1.0, Modifier.weight(1f)) { v -> v?.toInt()?.takeIf { it >= 1 }?.let { guardar(g.copy(extra = x.copy(max = it))) } }
+                    }
+                    Texto("Se agregan con un ${fmt(x.pct)} % menos de peso, de a una, hasta que la fuerza estimada caiga ese porcentaje.", Tipo.chico, tenue = true)
+                }
                 null -> {}
             }
             Volver { parte = Parte.GRUPO }
@@ -206,6 +218,7 @@ private fun tecnica(x: Extra?) = when (x) {
     is Extra.Drop -> "Dropset: ${x.veces} bajadas del ${fmt(x.pct)} %"
     is Extra.Myo -> "Myo-reps: ${x.series} miniseries de ${x.reps}"
     is Extra.Cluster -> "Cluster: pausas de ${x.pausa} s"
+    is Extra.Fatiga -> "Por fatiga: ${fmt(x.pct)} %, máximo ${x.max}"
 }
 
 /** Una opción de una elección: el nombre, qué hace y la marca en la elegida. */

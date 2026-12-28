@@ -1,45 +1,74 @@
 # Entreno
 
-Progressive web app for strength programming and logging, built around RPE. It suggests the load for the next set from your history, keeps everything on the device (IndexedDB, no server, no account) and works offline.
+**English** · [Español](README.es.md)
 
-App de programación y registro de fuerza por RPE. Sugiere la carga de la próxima serie a partir de tu historial, guarda todo en el dispositivo (IndexedDB, sin servidor ni cuenta) y funciona sin conexión.
+Strength programming and logging by RPE, offline and without an account. Android app and PWA.
 
-## Qué hace
+You write the program the way you would in a spreadsheet, and the app reads it:
 
-- **Programa** con prescripciones por rango de repeticiones y RPE máximo: series rectas, AMRAP, clusters, drop sets y myo-reps, con variantes de cada ejercicio (cada combinación tiene su propio e1RM e historial).
-- **Sugerencia de carga** por slot: sube, repite o baja según el registro anterior, con la tabla RPE de RTS (Mike Tuchscherer) y la regla de progresión de *Train Smarter, Not Longer*.
-- **Play de sesión**: serie actual, descanso y calentamiento sugerido antes de la primera serie de trabajo.
-- **Progreso**: e1RM por ejercicio, curva y tabla.
-- **Carreras**: plan de carrera e importación desde el reloj en formato FIT (probado con un export real de un Amazfit).
-- **Respaldo** completo en JSON y exportación a texto plano; la exportación "para IA" arma un registro en Markdown listo para pegar en un chat.
-- **PWA instalable** con service worker propio, sin Workbox.
+```
+1x3@8, 3x5 -10%        a triple at RPE 8, then three sets of five with 10% less
+2x8@8, 2x8@70%         two sets at RPE 8 and two at 70% of the day's e1RM
+3x12-20@8 # slow       a rep range, a maximum RPE and a note
+```
 
-## Stack
+## Why it exists
 
-Svelte 5 (runes) · TypeScript · Vite · Dexie (IndexedDB) · Vitest · `@garmin/fitsdk`.
+I used to program my training in an Excel file with one tab per day. Filling it in became a chore, and I found no app that covered what the spreadsheet did: rep ranges, back-offs relative to the top set, percentages of e1RM and variants of the main lifts. The ones I knew also treated every exercise the same, as if a heavy squat and a leg extension deserved the same detail.
 
-La lógica de negocio (cálculos, progresión, prescripción, migraciones) vive en `src/lib` como funciones puras con sus tests al lado. Las migraciones del esquema de IndexedDB también están probadas.
+Entreno starts from three decisions:
 
-## Correr
+- **The next session is the one that's due.** The program is a rotation, with no fixed weekdays. If you miss a day, the order doesn't change.
+- **Each variant has its own history.** A squat with a pause and one with a belt belong to the same family, but each keeps its own e1RM (the estimated one-rep max).
+- **The data stays on the device.** There is no server, and the APK doesn't request the internet permission.
+
+It isn't for you if you want a ready-made routine, videos of each exercise or a social feed. You need to know how to program, or have someone who does it for you.
+
+## What it does
+
+- **Load suggestion.** It goes up, stays or goes down according to what you logged last time in that same slot. It uses the RTS RPE table (Mike Tuchscherer) and the progression rule from *Train Smarter, Not Longer*.
+- **Session.** Current set, rest timer and suggested warm-up before the first working set.
+- **Special sets.** AMRAP, clusters, drop sets, myo-reps, supersets and timed holds.
+- **Progress.** e1RM per exercise, as a chart and a table.
+- **Running.** Imports FIT files from a watch (tested with a real Amazfit export). The running plan it includes is mine. On Android you can also build your own runs, step by step.
+- **Backup.** Everything in one JSON file, which the Android app and the PWA can both read. There is also a Markdown export to paste into an AI chat.
+
+## Android or PWA
+
+| | Android | PWA |
+|---|---|---|
+| Rest alert with the phone locked | Exact, with the next set in the notification | Depends on the browser |
+| Programs with weeks and deloads | Yes | No |
+| Voice guide for cardio, yoga pose catalog | Yes | No |
+| Automatic backup to a folder | Yes | No, exported by hand |
+| Starts with | An empty program | My own routine, as an example |
+
+The Android app is the one I use and the one that gets the new features. The interface is only in Spanish in both.
+
+## Install
+
+**Android.** You need Android 12 or later and an arm64 phone. Download the APK from the [latest release](https://github.com/ImJustDoingMyPart/entreno/releases/latest), or add this repo to [Obtainium](https://github.com/ImranR98/Obtainium) to get updates.
+
+**PWA.** There is no public instance. Build it and serve `dist/` from any static server over HTTPS:
 
 ```sh
 npm ci
-npm run dev      # servidor de desarrollo
-npm test         # 158 tests
-npm run check    # svelte-check
-npm run build    # build de producción en dist/
+npm run build
 ```
 
-## App nativa (en desarrollo)
-
-`android/` contiene un port a Kotlin con Compose Multiplatform y Room, pensado para lo que el navegador no permite: avisos exactos al terminar el descanso con el teléfono bloqueado. El módulo `:nucleo` replica las reglas de `src/lib` y se controla contra vectores dorados que genera `scripts/vectores.test.ts`: si una regla cambia en la PWA, el vector cambia y los tests de Kotlin fallan hasta que el port la siga.
+## Development
 
 ```sh
+npm run dev      # development server
+npm test         # logic and migrations
+npm run check    # types
 cd android && ./gradlew :nucleo:jvmTest :datos:jvmTest
 ```
 
-Está en construcción: todavía no se probó en un dispositivo real.
+The PWA uses Svelte 5, TypeScript and Dexie. The Android app uses Kotlin, Compose Multiplatform and Room.
 
-## Licencia
+The calculations live in `src/lib` as pure functions, and `android/nucleo` repeats them in Kotlin. To keep the two from drifting apart, `scripts/vectores.test.ts` generates cases with the PWA's results and the Kotlin tests compare against them. Code and comments are in Spanish.
 
-MIT
+## License
+
+[MIT](LICENSE)

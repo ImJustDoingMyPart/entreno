@@ -18,7 +18,7 @@ I used to program my training in an Excel file with one tab per day. Filling it 
 
 Entreno starts from three decisions:
 
-- **The next session is the one that's due.** The program is a rotation, with no fixed weekdays. If you miss a day, the order doesn't change.
+- **The next session is the one that's due.** The program is a rotation. If you miss a day, the order doesn't change. On Android you can switch it to fixed weekdays.
 - **Each variant has its own history.** A squat with a pause and one with a belt belong to the same family, but each keeps its own e1RM (the estimated one-rep max).
 - **The data stays on the device.** There is no server, and the APK doesn't request the internet permission.
 
@@ -26,6 +26,7 @@ It isn't for you if you want a ready-made routine, videos of each exercise or a 
 
 ## What it does
 
+- **Exercise catalog.** On Android, 30 barbell and bodyweight lifts, 37 yoga poses and 18 stretches, searchable by name or muscle. You can add your own, such as jiu-jitsu drills.
 - **Load suggestion.** It goes up, stays or goes down according to what you logged last time in that same slot. It uses the RTS RPE table (Mike Tuchscherer) and the progression rule from *Train Smarter, Not Longer*.
 - **Session.** Current set, rest timer and suggested warm-up before the first working set.
 - **Special sets.** AMRAP, clusters, drop sets, myo-reps, supersets and timed holds.
@@ -39,7 +40,8 @@ It isn't for you if you want a ready-made routine, videos of each exercise or a 
 |---|---|---|
 | Rest alert with the phone locked | Exact, with the next set in the notification | Depends on the browser |
 | Programs with weeks and deloads | Yes | No |
-| Voice guide for cardio, yoga pose catalog | Yes | No |
+| Exercise catalog, fixed weekdays | Yes | No |
+| Voice guide for cardio | Yes | No |
 | Automatic backup to a folder | Yes | No, exported by hand |
 | Starts with | An empty program | My own routine, as an example |
 

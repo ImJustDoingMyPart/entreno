@@ -82,9 +82,9 @@ fun Boton(texto: String, alTocar: () -> Unit, variante: Variante = Variante.NORM
     if (texto.isEmpty()) m = m.widthIn(min = alto)
     Row(
         m.clip(Radio.md)
+            .alpha(if (activo) 1f else Opacidad.apagado)
             .background(fondo)
             .clickable(enabled = activo, onClick = alTocar)
-            .alpha(if (activo) 1f else Opacidad.apagado)
             .padding(horizontal = if (texto.isEmpty()) Esp.x2 else if (chico) Esp.x3 else Esp.x4),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Esp.x2, Alignment.CenterHorizontally),

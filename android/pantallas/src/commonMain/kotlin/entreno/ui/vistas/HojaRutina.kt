@@ -37,7 +37,7 @@ internal fun HojaRutina(s: Rutina.Suma, alCancelar: () -> Unit, alSumar: () -> U
             "Tu historial no se toca.",
             s.ejercicios.size.takeIf { it > 0 }?.let { "Se ${if (it == 1) "agrega" else "agregan"} ${n(it, "ejercicio", "ejercicios")}." },
             s.conocidos.takeIf { it > 0 }?.let { if (it == 1) "1 ya lo tenés y queda como está." else "$it ya los tenés y quedan como están." },
-            s.anterior?.let { "«${it.nombre}» queda guardada: se vuelve a ella desde el menú de Programa." },
+            s.anterior?.let { "«${it.nombre}» queda guardada: para volver, tocá el nombre de la rutina en Programa." },
         ).joinToString(" "),
         Tipo.chico, tenue = true,
     )

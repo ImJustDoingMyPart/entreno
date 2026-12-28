@@ -138,7 +138,7 @@ internal fun FormaEjercicio(x: Ejercicio, descansos: Descansos, abierto: Boolean
     }
     Rotulado("cómo se hace") { CampoTexto(x.indicaciones ?: "", { alCambiar(x.copy(indicaciones = it.ifEmpty { null })) }, largo = true, pista = "Se lee antes de cada serie") }
     if (x.pidePeso) {
-        Numero("máximo estimado", x.e1rmRef, 2.5) { v -> alCambiar(x.copy(e1rmRef = v?.takeIf { it > 0 })) }
+        Numero("máximo estimado (kg)", x.e1rmRef, 2.5) { v -> alCambiar(x.copy(e1rmRef = v?.takeIf { it > 0 })) }
         Texto(if (x.corporal) "Con el cuerpo incluido. Vacío, sale de lo que registres." else "Vacío, sale de lo que registres.", Tipo.chico, tenue = true)
     }
     if (x.anota == Medida.PESO && x.nivel != Nivel.ACCESORIO) Numero("calentar desde (kg)", x.calentarDesde, 2.5) { v -> alCambiar(x.copy(calentarDesde = v?.takeIf { it > 0 })) }

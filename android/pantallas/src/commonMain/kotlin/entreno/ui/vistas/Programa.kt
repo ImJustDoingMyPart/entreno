@@ -180,7 +180,7 @@ internal fun MenuDia(e: Estado, id: String) {
             e.cambiarPrograma { it.copy(plantillas = it.plantillas.toMutableList().apply { add(i + d, removeAt(i)) }) }
             e.dia = i + d
         }
-        Rotulado("${i + 1}º de ${p.plantillas.size} días") { GrupoBotones(listOf<Pair<String, () -> Unit>>("Mover antes" to { mover(-1) }, "Mover después" to { mover(1) })) }
+        Rotulado("${i + 1}º de ${p.plantillas.size} días") { GrupoBotones(listOf("Mover antes" to { mover(-1) }.takeIf { i > 0 }, "Mover después" to { mover(1) }.takeIf { i < p.plantillas.lastIndex })) }
     }
     Boton("Borrar día", {
         e.hoja = null

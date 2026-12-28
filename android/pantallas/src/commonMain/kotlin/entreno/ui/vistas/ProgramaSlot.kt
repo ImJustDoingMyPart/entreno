@@ -87,7 +87,7 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
 
     val cambiar = { e.ir(Destino.Elegir(d.dia, d.slot)) }
     val raiz = ej?.let { Variantes.raiz(it, ejercicios) }
-    val conVariantes = raiz != null && raiz.clase == null && (o.variantes || ej.variantes.isNotEmpty())
+    val conVariantes = raiz != null && raiz.clase == null
     val filas = buildList {
         add(Triple("Ejercicio", ej?.nombre ?: "?", cambiar))
         if (conVariantes) add(Triple("Variantes", ej!!.variantes.joinToString(", ", transform = Variantes::normal).ifEmpty { "ninguna" }, { e.hoja = { VariantesEjercicio(e, d) } }))
@@ -150,7 +150,7 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
     FilaDeshacer(e)
     fun mover(n: Int) = e.cambiarPrograma { pr -> pr.conDia(d.dia) { x -> x.copy(slots = Orden.mover(x.slots, i, i + n)) } }
     Acciones {
-        GrupoBotones(listOf<Pair<String, () -> Unit>>("Subir" to { mover(-1) }, "Bajar" to { mover(1) }))
+        GrupoBotones(listOf("Subir" to { mover(-1) }.takeIf { i > 0 }, "Bajar" to { mover(1) }.takeIf { i < dia.slots.lastIndex }))
         Boton("Quitar", {
             e.volver()
             e.quitar("Quitaste ${ej?.nombre ?: "el ejercicio"}.") { pr -> pr.conDia(d.dia) { x -> x.copy(slots = Orden.quitar(x.slots, d.slot)) } }

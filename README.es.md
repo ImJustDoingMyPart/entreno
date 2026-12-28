@@ -18,7 +18,7 @@ Programaba mis entrenamientos en un Excel con una pestaña por día. Llenarlo se
 
 Entreno parte de tres decisiones:
 
-- **La próxima sesión es la que toca.** El programa es una rotación, sin días fijos de la semana. Si faltás un día, el orden no cambia.
+- **La próxima sesión es la que toca.** El programa es una rotación. Si faltás un día, el orden no cambia. En Android se puede pasar a días fijos de la semana.
 - **Cada variante tiene su historial.** Una sentadilla con pausa y una con cinto son de la misma familia, pero cada una lleva su propio e1RM (el máximo estimado para una repetición).
 - **Los datos quedan en el dispositivo.** No hay servidor, y el APK no pide permiso de internet.
 
@@ -26,6 +26,7 @@ No te va a servir si buscás una rutina ya hecha, videos de cada ejercicio o una
 
 ## Qué hace
 
+- **Catálogo de ejercicios.** En Android, 30 de fuerza con barra o con el cuerpo, 37 posturas de yoga y 18 estiramientos, con buscador por nombre o músculo. Podés sumar los tuyos, por ejemplo drills de jiu-jitsu.
 - **Sugerencia de carga.** Sube, repite o baja según lo que anotaste la vez anterior en ese mismo lugar del programa. Usa la tabla de RPE de RTS (Mike Tuchscherer) y la regla de progresión de *Train Smarter, Not Longer*.
 - **Sesión.** Serie actual, descanso y calentamiento sugerido antes de la primera serie de trabajo.
 - **Series especiales.** AMRAP, clusters, drop sets, myo-reps, superseries y posiciones sostenidas por tiempo.
@@ -39,7 +40,8 @@ No te va a servir si buscás una rutina ya hecha, videos de cada ejercicio o una
 |---|---|---|
 | Aviso del descanso con el teléfono bloqueado | Exacto, con la serie que sigue en la notificación | Depende del navegador |
 | Programas con semanas y descargas | Sí | No |
-| Guía de voz para cardio, catálogo de posturas de yoga | Sí | No |
+| Catálogo de ejercicios, días fijos | Sí | No |
+| Guía de voz para cardio | Sí | No |
 | Respaldo automático en una carpeta | Sí | No, se exporta a mano |
 | Arranca con | Un programa vacío | Mi rutina, como ejemplo |
 

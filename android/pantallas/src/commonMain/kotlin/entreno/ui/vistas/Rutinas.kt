@@ -1,5 +1,6 @@
 package entreno.ui.vistas
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -27,6 +28,7 @@ import entreno.ui.piezas.ListaOrdenable
 import entreno.ui.piezas.Seccion
 import entreno.ui.piezas.Texto
 import entreno.ui.piezas.Variante
+import entreno.ui.tema.Esp
 import entreno.ui.tema.Iconos
 import entreno.ui.tema.Tipo
 
@@ -74,7 +76,7 @@ internal fun MenuRutina(e: Estado, id: String) {
     }
     val juntado = remember(p) { if (enUso) Periodizacion.juntar(p) else null }
     if (juntado != null) JuntarSemanas(juntado) { e.hoja = null; e.juntarSemanas(juntado) }
-    else Column {
+    else Column(verticalArrangement = Arrangement.spacedBy(Esp.x2)) {
         Numero("semanas del ciclo", (p.semanas ?: 1).toDouble(), 1.0) { v ->
             v?.toInt()?.takeIf { it in 1..Periodizacion.MAX_SEMANAS }?.let { n -> e.cambiarRutina(id) { it.copy(semanas = n.takeIf { n > 1 }) } }
         }

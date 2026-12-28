@@ -98,7 +98,7 @@ fun Hoy(e: Estado) {
     fun quedaron() {
         for (t in cal?.quedaron.orEmpty()) TurnoDelDia("quedó del ${Calendario.nombre(t.fecha)}", t.plantilla, ejercicios) {
             Boton("Hacerlo hoy", { empezar(t.plantilla) }, icono = Iconos.Empezar)
-            Boton("Dejarlo pasar", { e.hacer { saltear(h.programa, t.plantilla, semana, t.fecha.toString()) } }, Variante.PLANO)
+            Boton("Saltear", { e.hacer { saltear(h.programa, t.plantilla, semana, t.fecha.toString()) } }, Variante.PLANO, chico = true, icono = Iconos.Saltar)
         }
     }
     if (cal != null && cal.tocan.isEmpty() && elegida == null) {
@@ -139,7 +139,7 @@ fun Hoy(e: Estado) {
     // Si hoy tocan dos, el otro se ofrece aparte.
     for (t in cal?.tocan.orEmpty()) if (t.plantilla.id != plantilla.id) TurnoDelDia("también hoy", t.plantilla, ejercicios) {
         Boton("Ver", { elegida = t.plantilla.id })
-        Boton("Dejarlo pasar", { e.hacer { saltear(h.programa, t.plantilla, semana, t.fecha.toString()) } }, Variante.PLANO)
+        Boton("Saltear", { e.hacer { saltear(h.programa, t.plantilla, semana, t.fecha.toString()) } }, Variante.PLANO, chico = true, icono = Iconos.Saltar)
     }
     quedaron()
     Deshecho(e, h)
@@ -163,15 +163,15 @@ internal fun TurnoDelDia(cuando: String, p: Plantilla, ejercicios: Map<String, E
     Texto(cuando, Tipo.rotulo, tenue = true)
     Texto(p.nombre, Tipo.titulo)
     Texto(p.slots.joinToString(" · ") { ejercicios[it.ejercicioId]?.nombre ?: "?" }, Tipo.chico, tenue = true)
-    Fila { acciones() }
+    Acciones { acciones() }
 }
 
 /** Con días fijos, cuando hoy no queda nada: qué sigue y cómo viene la semana. */
 @Composable
-internal fun NadaHoy(cal: Calendario.Estado, alEntrenar: () -> Unit) = Caja(destacada = true) {
+internal fun NadaHoy(cal: Calendario.Estado, alEntrenar: () -> Unit) = Caja(destacada = cal.quedaron.isEmpty()) {
     val sigue = cal.proximos.firstOrNull()
     Texto("hoy no toca nada más".takeIf { cal.hechos > 0 } ?: "hoy no toca nada", Tipo.rotulo, tenue = true)
-    if (sigue == null) Texto("Ningún día de la rutina tiene día de la semana. Se eligen en Programa, en «Cuándo se entrena».")
+    if (sigue == null) Texto("Ningún día de la rutina tiene día de la semana. Para elegirlo, en Programa tocá los tres puntos del día.")
     else {
         Texto("El ${Calendario.nombre(sigue.fecha)}, ${cal.proximos.joinToString(" y ") { it.plantilla.nombre }}", Tipo.titulo)
         if (cal.total > 0) Texto("Esta semana hiciste ${cal.hechos} de ${cal.total}.", Tipo.chico, tenue = true)

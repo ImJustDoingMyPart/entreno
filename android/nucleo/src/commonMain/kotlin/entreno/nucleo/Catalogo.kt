@@ -144,6 +144,8 @@ object Catalogo {
         return Opcion(x, grupo(x, todos), detalle, llano((listOf(x.nombre) + e?.alias.orEmpty() + listOfNotNull(detalle, x.variantes.joinToString(" "))).joinToString(" ")))
     }
 
+    fun coincide(x: Ejercicio, todos: Map<String, Ejercicio>, texto: String) = opcion(x, todos).coincide(texto)
+
     /** Todo lo que se puede poner en un día: lo guardado sin archivar y lo del catálogo que todavía no se usó. */
     fun elegibles(guardados: Map<String, Ejercicio>): List<Opcion> {
         val ya = guardados.values.mapNotNull { entrada(it)?.ejercicio?.id }.toSet()

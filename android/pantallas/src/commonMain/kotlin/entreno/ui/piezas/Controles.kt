@@ -1,5 +1,7 @@
 package entreno.ui.piezas
 
+import entreno.ui.tema.Opacidad
+import androidx.compose.ui.draw.alpha
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -54,7 +56,7 @@ fun Pestanas(opciones: List<String>, elegida: Int, alElegir: (Int) -> Unit, modi
     val tira = rememberScrollState()
     val lugares = remember(opciones.size) { IntArray(opciones.size) }
     LaunchedEffect(elegida, opciones.size) { lugares.getOrNull(elegida)?.let { tira.animateScrollTo((it - lugares.first() * 2).coerceAtLeast(0)) } }
-    Row(modifier.fillMaxWidth().clip(Radio.lg).background(c.apagado).padding(Alto.borde * 3)) {
+    Row(modifier.fillMaxWidth().clip(Radio.lg).background(c.apagado).padding(Alto.borde * 3), verticalAlignment = Alignment.CenterVertically) {
         BoxWithConstraints(Modifier.weight(1f)) {
             val minimo = maxWidth / opciones.size.coerceAtLeast(1)
             Row(Modifier.horizontalScroll(tira)) {
@@ -115,14 +117,14 @@ fun DiasSemana(elegidos: List<Int>, alCambiar: (List<Int>) -> Unit) {
     }
 }
 
-/** Grupo de botones pegados, con borde: acciones hermanas ("+30 s", "Listo"). */
+/** Grupo de botones pegados, con borde: acciones hermanas ("+30 s", "Listo"). Sin acción, el botón queda apagado. */
 @Composable
-fun GrupoBotones(botones: List<Pair<String, () -> Unit>>, modifier: Modifier = Modifier) {
+fun GrupoBotones(botones: List<Pair<String, (() -> Unit)?>>, modifier: Modifier = Modifier) {
     val c = Tema.c
     Row(modifier.height(Alto.controlChico).clip(Radio.md).border(Alto.borde, c.borde, Radio.md), verticalAlignment = Alignment.CenterVertically) {
         botones.forEachIndexed { i, (texto, accion) ->
             if (i > 0) Box(Modifier.width(Alto.borde).fillMaxHeight().background(c.borde))
-            Box(Modifier.fillMaxHeight().clickable(onClick = accion).padding(horizontal = Esp.x3), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxHeight().clickable(enabled = accion != null) { accion?.invoke() }.alpha(if (accion == null) Opacidad.apagado else 1f).padding(horizontal = Esp.x3), contentAlignment = Alignment.Center) {
                 Texto(texto, Tipo.chico)
             }
         }

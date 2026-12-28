@@ -1,5 +1,6 @@
 package entreno.ui.vistas
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -38,19 +39,22 @@ import entreno.ui.tema.Tipo
 fun PantallaEjercicios(e: Estado) {
     val todos by e.ejercicios.collectAsState()
     Cabecera("Ejercicios", "los que ya usaste o creaste", { e.volver() })
-    ListaEjercicios(todos) { e.ir(Destino.EditarEjercicio(it)) }
+    var busca by rememberSaveable { mutableStateOf("") }
+    CampoTexto(busca, { busca = it }, pista = "Buscar por nombre o músculo")
     Boton("Ejercicio nuevo", { e.ir(Destino.EditarEjercicio(null)) }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
+    ListaEjercicios(todos, busca) { e.ir(Destino.EditarEjercicio(it)) }
 }
 
 @Composable
-internal fun ListaEjercicios(todos: Map<String, Ejercicio>, alTocar: (String) -> Unit) {
+internal fun ListaEjercicios(todos: Map<String, Ejercicio>, busca: String = "", alTocar: (String) -> Unit) {
     fun detalle(x: Ejercicio) = listOfNotNull(
         x.padreId?.let { todos[it] }?.let { "variante de ${it.nombre}" } ?: Catalogo.musculos(x) ?: Catalogo.entrada(x)?.estira,
         x.e1rmRef?.takeIf { x.pidePeso }?.let { "máximo\u00a0${fmt(it)}\u00a0kg" },
     ).joinToString(" · ").ifEmpty { null }
-    val (archivados, activos) = todos.values.partition { it.archivado == true }
+    val (archivados, activos) = todos.values.filter { busca.isBlank() || Catalogo.coincide(it, todos, busca) }.partition { it.archivado == true }
     val grupos = activos.groupBy { Catalogo.grupo(it, todos) }.entries.sortedBy { Catalogo.GRUPOS.indexOf(it.key) }.map { it.key to it.value } +
         listOf("Archivados" to archivados).filter { archivados.isNotEmpty() }
+    if (grupos.isEmpty()) Texto(if (busca.isBlank()) "Todavía no usaste ninguno." else "No hay ninguno con ese nombre.", Tipo.chico, tenue = true)
     // Cada variante va debajo de su raíz.
     for ((g, l) in grupos) Seccion(g) {
         Grupo(l.sortedWith(compareBy({ Catalogo.llano(Variantes.raiz(it, todos).nombre) }, { it.padreId != null }, { Catalogo.llano(it.nombre) }))) { x -> Entrar(x.nombre, detalle(x)) { alTocar(x.id) } }
@@ -91,7 +95,7 @@ fun PantallaOpciones(e: Estado) {
     Grupo(
         listOf(
             Triple(NivelPrograma.INICIAL, "Inicial", "Series, repeticiones y esfuerzo"),
-            Triple(NivelPrograma.INTERMEDIO, "Intermedio", "Suma rangos, kilos, superseries, salteables y variantes"),
+            Triple(NivelPrograma.INTERMEDIO, "Intermedio", "Suma rangos, kilos, superseries y salteables"),
             Triple(NivelPrograma.AVANZADO, "Avanzado", "Todo"),
             Triple(NivelPrograma.PERSONALIZADO, "Personalizado", "Lo que prendiste abajo"),
             // No se elige: sale de prender y apagar abajo.
@@ -111,7 +115,6 @@ fun PantallaOpciones(e: Estado) {
         Column {
             Interruptor("Superseries", o.superseries, { poner(o.copy(superseries = it)) })
             Interruptor("Salteables", o.salteables, { poner(o.copy(salteables = it)) })
-            Interruptor("Variantes", o.variantes, { poner(o.copy(variantes = it)) })
             Interruptor("Series mixtas", o.mixtas, { poner(o.copy(mixtas = it)) })
             Texto("Un ejercicio con variantes distintas en sus series: una con pausa y otra sin.", Tipo.chico, tenue = true)
             Interruptor("Escribir como texto", o.texto, { poner(o.copy(texto = it)) })

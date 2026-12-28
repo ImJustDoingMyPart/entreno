@@ -140,7 +140,7 @@ fun PEjercicio() {
     Seccion("Series") { Grupo(listOf(0)) { Abre("3 series de 8", "esfuerzo 8 · unos 120 kg") } }
     Boton("Agregar otras series", {}, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
     Acciones {
-        GrupoBotones(listOf<Pair<String, () -> Unit>>("Subir" to {}, "Bajar" to {}))
+        GrupoBotones(listOf<Pair<String, (() -> Unit)?>>("Subir" to {}, "Bajar" to null))
         Boton("Quitar", {}, Variante.PELIGRO, chico = true, icono = Iconos.Cerrar)
     }
 }
@@ -162,7 +162,7 @@ fun PEjercicioPro() {
         Interruptor("Se puede saltear", false, {})
     }
     Acciones {
-        GrupoBotones(listOf<Pair<String, () -> Unit>>("Subir" to {}, "Bajar" to {}))
+        GrupoBotones(listOf<Pair<String, (() -> Unit)?>>("Subir" to {}, "Bajar" to null))
         Boton("Quitar", {}, Variante.PELIGRO, chico = true, icono = Iconos.Cerrar)
     }
 }
@@ -260,7 +260,7 @@ fun PDiasFijos() {
     FormaCuando(Programa("p", "P", true, listOf(diaDeMuestra.copy(dias = listOf(1, 4)), yoga), fijos = true), deMuestra) {}
     TurnoDelDia("quedó del lunes", diaDeMuestra, deMuestra) {
         Boton("Hacerlo hoy", {}, icono = Iconos.Empezar)
-        Boton("Dejarlo pasar", {}, Variante.PLANO)
+        Boton("Saltear", {}, Variante.PLANO, chico = true, icono = Iconos.Saltar)
     }
     NadaHoy(Calendario.Estado(emptyList(), emptyList(), listOf(Calendario.Turno(yoga, kotlinx.datetime.LocalDate(2026, 12, 29))), 1, 3)) {}
 }

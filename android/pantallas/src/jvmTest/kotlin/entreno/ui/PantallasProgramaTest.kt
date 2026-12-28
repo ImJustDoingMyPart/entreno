@@ -1,5 +1,7 @@
 package entreno.ui
 
+import entreno.ui.vistas.HojaProblemas
+import entreno.ui.vistas.HojaIA
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Modifier
@@ -79,6 +81,8 @@ class PantallasProgramaTest {
         dibujar("29-hoja-variantes") { CuerpoHoja { VariantesEjercicio(e, slot) } }
         dibujar("30-hoja-dia") { CuerpoHoja { MenuDia(e, dia.id) } }
         dibujar("30-rutinas") { PantallaRutinas(e) }
+        dibujar("30-hoja-ia") { CuerpoHoja { HojaIA(e) } }
+        dibujar("30-hoja-problemas") { CuerpoHoja { HojaProblemas(listOf("Día A, Press banca, \"tres por cinco\": no entiendo \"tres\"."), {}, {}) } }
 
         // Una postura de yoga en el programa, en el play y con historial en Progreso.
         val silla = Posturas.CATALOGO.first()
@@ -138,7 +142,7 @@ class PantallasProgramaTest {
         e.acciones.descartar()
         val sesiones = d.todasLasSesiones()
         val suelta = Respaldo("entreno", 1, ejercicios = listOf(silla.copy(id = "nueva", nombre = "Otra postura")), programas = listOf(p.copy(id = "suelta", nombre = "Fuerza y yoga", plantillas = p.plantillas.take(2).map { t -> t.copy(slots = t.slots.take(1) + entreno.nucleo.Slot("n-${t.id}", "nueva", "3x20s@7", false)) })))
-        dibujar("46-hoja-rutina") { CuerpoHoja { HojaRutina(entreno.nucleo.Rutina.sumar(suelta, e.ejercicios.value, e.programas.value), {}, {}) } }
+        dibujar("46-hoja-rutina") { CuerpoHoja { HojaRutina(entreno.nucleo.Rutina.sumar(suelta, e.ejercicios.value, e.programas.value), listOf("Remo con mancuerna"), {}, {}) } }
         e.importar(suelta.escribir()).join()
         assertNotNull(e.hoja)
         assertEquals(sesiones, d.todasLasSesiones())

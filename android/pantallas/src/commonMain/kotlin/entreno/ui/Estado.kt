@@ -1,5 +1,16 @@
 package entreno.ui
 
+import kotlin.time.Instant
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.minus
+import kotlinx.datetime.toLocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.coroutines.flow.first
+import java.util.UUID
+import entreno.ui.vistas.HojaProblemas
+import entreno.nucleo.ParaIA
+import entreno.nucleo.PedidoIA
+import entreno.nucleo.RutinaIA
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -59,6 +70,9 @@ interface Plataforma {
     fun alCambiar()
     /** Abre el selector de archivos; lo elegido vuelve por `Estado.importar`. */
     fun elegirRespaldo()
+    fun copiar(texto: String)
+    /** El texto del portapapeles, si hay. */
+    fun pegar(): String?
     fun guardarRespaldo(nombre: String, contenido: String)
     /** El respaldo automático: dónde va y cómo salió el último. */
     val respaldoAuto: StateFlow<EstadoRespaldo>
@@ -110,6 +124,8 @@ sealed interface Destino {
 }
 
 /** El estado de la app: las tablas como flujos, la vista y las acciones. */
+private const val DIAS_DE_HISTORIAL = 56
+
 class Estado(
     val datos: Datos,
     val acciones: Acciones,
@@ -303,12 +319,9 @@ class Estado(
     /** Un archivo elegido: una rutina suelta se muestra antes de sumarla; un respaldo reemplaza todo. */
     fun importar(texto: String) = scope.launch {
         runCatching {
+            if (RutinaIA.es(texto)) return@launch mostrarRutinaIA(texto)
             val r = Respaldo.leer(texto)
-            if (Rutina.esRutina(r)) {
-                val suma = Rutina.sumar(r, datos.todosLosEjercicios(), datos.todosLosProgramas())
-                hoja = { HojaRutina(suma, { hoja = null }) { sumarRutina(r) } }
-                return@launch
-            }
+            if (Rutina.esRutina(r)) return@launch mostrarRutina(r)
             datos.importar(r)
             calentadas.clear()
             editado = null
@@ -317,6 +330,53 @@ class Estado(
             mensaje = "Respaldo importado."
         }.onFailure { mensaje = "No se pudo importar: ${it.message}" }
         plataforma.alCambiar()
+    }
+
+    private suspend fun mostrarRutina(r: Respaldo, nuevos: List<String> = emptyList()) {
+        val suma = Rutina.sumar(r, datos.todosLosEjercicios(), datos.todosLosProgramas())
+        hoja = { HojaRutina(suma, nuevos, { hoja = null }) { sumarRutina(r) } }
+    }
+
+    private suspend fun mostrarRutinaIA(texto: String) {
+        try {
+            val leida = RutinaIA.leer(texto, datos.todosLosEjercicios()) { UUID.randomUUID().toString() }
+            mostrarRutina(leida.respaldo, leida.nuevos)
+        } catch (x: RutinaIA.Problemas) {
+            hoja = { HojaProblemas(x.lista, { plataforma.copiar(PedidoIA.correccion(x.lista)); hoja = null }) { hoja = null } }
+        }
+    }
+
+    /** Lo que se copia para una IA: el pedido y, si se quiere, lo entrenado en las últimas semanas. */
+    fun copiarPedido(conHistorial: Boolean) = scope.launch {
+        val ejercicios = datos.todosLosEjercicios()
+        val registro = if (!conHistorial) null else {
+            val zona = TimeZone.currentSystemDefault()
+            val hoy = Instant.fromEpochMilliseconds(ahora()).toLocalDateTime(zona).date
+            ParaIA.exportarMarkdown(
+                ParaIA.Datos(
+                    datos.sesiones.first(), ejercicios, datos.carreras.first(), datos.estres.first(), datos.chequeos.first(),
+                    datos.todosLosProgramas().find { it.activo }, datos.leerAjustes().pesoCorporal,
+                    hoy.minus(DIAS_DE_HISTORIAL, DateTimeUnit.DAY).toString(), hoy, zona,
+                ),
+            )
+        }
+        plataforma.copiar(PedidoIA.texto(ejercicios, datos.opciones.first(), registro))
+        mensaje = "Pedido copiado. Pegalo en el chat de tu IA."
+    }
+
+    /** Lo que se pega es siempre una rutina: un respaldo entero reemplaza todo y solo entra por archivo. */
+    fun pegarRutina() = scope.launch {
+        val texto = plataforma.pegar()
+        if (texto.isNullOrBlank()) {
+            mensaje = "No hay texto copiado."
+            return@launch
+        }
+        runCatching {
+            if (RutinaIA.es(texto) || "\"formato\"" !in texto) return@launch mostrarRutinaIA(texto)
+            val r = Respaldo.leer(RutinaIA.recortar(texto))
+            require(Rutina.esRutina(r)) { "es un respaldo completo; se importa desde Ajustes, con el archivo" }
+            mostrarRutina(r)
+        }.onFailure { mensaje = "No se pudo pegar: ${it.message}" }
     }
 
     private fun sumarRutina(r: Respaldo) {

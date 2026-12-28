@@ -34,12 +34,13 @@ Entreno parte de cuatro decisiones:
 - **Cada variante tiene su historial.** Una sentadilla con pausa y una con cinto son de la misma familia, pero cada una lleva su propio e1RM (el máximo estimado para una repetición).
 - **Los datos quedan en el dispositivo.** No hay servidor, y el APK no pide permiso de internet.
 
-No te va a servir si buscás una rutina ya hecha, videos de cada ejercicio o una red social. Las rutinas las arma quien entrena o quien lo entrena.
+No te va a servir si buscás una rutina ya hecha, videos de cada ejercicio o una red social. No hace falta saber programar: la app arma un pedido para que una IA te haga la rutina, y después la pegás.
 
 ## Qué hace
 
 - **Semanas** (Android). La rutina puede repetir la misma semana o tener un ciclo de varias. En cada ejercicio se elige qué sube (series, repeticiones, RPE o peso) y si la última descarga, o se escribe cada semana a mano.
 - **Rutinas** (Android). Se pueden tener varias, duplicarlas e importar una desde un archivo sin tocar el historial.
+- **Armar con una IA** (Android). Copiás un pedido con la notación, tus ejercicios y, si querés, lo que entrenaste en las últimas ocho semanas. Lo pegás en el chat que uses y la respuesta se importa pegándola. Ofrece las opciones de tu nivel, y si algo no se entiende copiás la corrección para devolvérsela. La app sigue sin usar internet.
 - **Catálogo de ejercicios.** En Android, 30 de fuerza con barra o con el cuerpo, 37 posturas de yoga y 18 estiramientos, con buscador por nombre o músculo. Podés sumar los tuyos, por ejemplo drills de jiu-jitsu.
 - **Sugerencia de carga.** Si el ejercicio no tiene un peso escrito, sube, repite o baja según lo que anotaste la vez anterior en ese mismo lugar del programa. Usa la tabla de RPE de RTS (Mike Tuchscherer) y la regla de progresión de *Train Smarter, Not Longer*.
 - **Volumen por fatiga** (Android). Después de la serie principal el peso baja un porcentaje y se agregan series de a una hasta que la fuerza estimada cae ese porcentaje (*load drop* de RTS).
@@ -47,7 +48,7 @@ No te va a servir si buscás una rutina ya hecha, videos de cada ejercicio o una
 - **Series especiales.** AMRAP, clusters, drop sets, myo-reps, superseries y posiciones sostenidas por tiempo.
 - **Progreso.** e1RM por ejercicio, en curva y en tabla.
 - **Carrera.** Importa archivos FIT del reloj (probado con un export real de un Amazfit). El plan de carrera que trae es el mío. En Android también podés armar tus propias salidas, paso por paso.
-- **Respaldo.** Todo en un JSON que leen tanto la app de Android como la PWA. También exporta un registro en Markdown para pegar en un chat de IA.
+- **Respaldo.** Todo en un JSON que leen tanto la app de Android como la PWA. La PWA además exporta el registro en Markdown para pegar en un chat de IA.
 
 ## Android o PWA
 
@@ -55,6 +56,7 @@ No te va a servir si buscás una rutina ya hecha, videos de cada ejercicio o una
 |---|---|---|
 | Aviso del descanso con el teléfono bloqueado | Exacto, con la serie que sigue en la notificación | Depende del navegador |
 | Programar con botones y por niveles | Sí | No, solo texto |
+| Armar una rutina con una IA | Sí | No |
 | Programas con semanas y descargas | Sí | No |
 | Catálogo de ejercicios, días fijos | Sí | No |
 | Guía de voz para cardio | Sí | No |

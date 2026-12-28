@@ -1,5 +1,7 @@
 package entreno.app
 
+import android.content.ClipboardManager
+import android.content.ClipData
 import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationManager
@@ -188,6 +190,14 @@ class PlataformaAndroid(private val app: EntrenoApp) : Plataforma {
     override fun elegirRespaldo() {
         actividad?.abrir?.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
     }
+
+    private fun portapapeles() = app.getSystemService(ClipboardManager::class.java)
+
+    override fun copiar(texto: String) {
+        portapapeles().setPrimaryClip(ClipData.newPlainText("Entreno", texto))
+    }
+
+    override fun pegar(): String? = portapapeles().primaryClip?.getItemAt(0)?.coerceToText(app)?.toString()
 
     override fun guardarRespaldo(nombre: String, contenido: String) {
         actividad?.runOnUiThread { actividad?.guardar(nombre, contenido) }

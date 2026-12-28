@@ -34,12 +34,13 @@ Entreno starts from four decisions:
 - **Each variant has its own history.** A squat with a pause and one with a belt belong to the same family, but each keeps its own e1RM (the estimated one-rep max).
 - **The data stays on the device.** There is no server, and the APK doesn't request the internet permission.
 
-It isn't for you if you want a ready-made routine, videos of each exercise or a social feed. Routines are written by the lifter or by their coach.
+It isn't for you if you want a ready-made routine, videos of each exercise or a social feed. You don't need to know how to program: the app writes a prompt so that an AI builds your routine, and you paste it back.
 
 ## What it does
 
 - **Weeks** (Android). A routine can repeat the same week or run a cycle of several. For each exercise you choose what goes up (sets, reps, RPE or weight) and whether the last week is a deload, or you write each week by hand.
 - **Routines** (Android). You can keep several, duplicate them and import one from a file without touching your history.
+- **Build with an AI** (Android). You copy a prompt with the notation, your exercises and, if you want, what you trained in the last eight weeks. You paste it into whichever chat you use, and import the answer by pasting it. It offers the options of your level, and if something can't be read you copy a correction to send back. The app still uses no internet.
 - **Exercise catalog.** On Android, 30 barbell and bodyweight lifts, 37 yoga poses and 18 stretches, searchable by name or muscle. You can add your own, such as jiu-jitsu drills.
 - **Load suggestion.** If the exercise has no written weight, it goes up, stays or goes down according to what you logged last time in that same slot. It uses the RTS RPE table (Mike Tuchscherer) and the progression rule from *Train Smarter, Not Longer*.
 - **Volume by fatigue** (Android). After the top set the load drops by a percentage and sets are added one at a time until your estimated strength has fallen by that percentage (RTS load drop).
@@ -47,7 +48,7 @@ It isn't for you if you want a ready-made routine, videos of each exercise or a 
 - **Special sets.** AMRAP, clusters, drop sets, myo-reps, supersets and timed holds.
 - **Progress.** e1RM per exercise, as a chart and a table.
 - **Running.** Imports FIT files from a watch (tested with a real Amazfit export). The running plan it includes is mine. On Android you can also build your own runs, step by step.
-- **Backup.** Everything in one JSON file, which the Android app and the PWA can both read. There is also a Markdown export to paste into an AI chat.
+- **Backup.** Everything in one JSON file, which the Android app and the PWA can both read. The PWA also exports the log as Markdown to paste into an AI chat.
 
 ## Android or PWA
 
@@ -55,6 +56,7 @@ It isn't for you if you want a ready-made routine, videos of each exercise or a 
 |---|---|---|
 | Rest alert with the phone locked | Exact, with the next set in the notification | Depends on the browser |
 | Programming with buttons and by level | Yes | No, text only |
+| Building a routine with an AI | Yes | No |
 | Programs with weeks and deloads | Yes | No |
 | Exercise catalog, fixed weekdays | Yes | No |
 | Voice guide for cardio | Yes | No |

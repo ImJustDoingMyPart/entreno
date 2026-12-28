@@ -106,6 +106,13 @@ object Catalogo {
     private val porNombre = TODO.flatMap { e -> (listOf(e.ejercicio.nombre) + e.alias).map { (e.ejercicio.clase to llano(it)) to e } }
         .groupBy({ it.first }, { it.second }).filterValues { it.size == 1 }.mapValues { it.value.single() }
 
+    /** El del catálogo que se llama así, o tiene ese alias. Si con ese tipo no está, sirve el de otro cuando es uno solo. */
+    fun porNombre(nombre: String, clase: Clase?): Ejercicio? {
+        val n = llano(nombre)
+        porNombre[clase to n]?.let { return it.ejercicio }
+        return porNombre.filterKeys { it.second == n }.values.singleOrNull()?.ejercicio
+    }
+
     /** La entrada que corresponde a un ejercicio, sea del catálogo o uno propio que se llama igual. */
     fun entrada(x: Ejercicio): Entrada? = porId[x.id] ?: porNombre[x.clase to llano(x.nombre)]
 

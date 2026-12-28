@@ -52,6 +52,7 @@ fun PantallaRutinas(e: Estado) {
     if (otras.isNotEmpty()) Seccion("Guardadas") { Grupo(otras) { fila(it) } }
     Boton("Rutina nueva", { e.agregarRutina(rutinaNueva("Rutina nueva"), usar = true) }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
     Boton("Importar rutina", { e.plataforma.elegirRespaldo() }, icono = Iconos.Importar, modifier = Modifier.fillMaxWidth())
+    Boton("Armar con una IA", { e.hoja = { HojaIA(e) } }, icono = Iconos.Duplicar, modifier = Modifier.fillMaxWidth())
     Seccion("Para todas") {
         Grupo(
             listOf(

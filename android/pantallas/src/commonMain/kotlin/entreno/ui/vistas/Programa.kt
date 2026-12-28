@@ -104,6 +104,7 @@ fun Programa(e: Estado) {
         Texto("Todavía no hay ninguna rutina. Se puede armar acá o traer de un archivo.", tenue = true)
         Boton("Crear rutina", { e.guardarPrograma(rutinaNueva("Mi rutina")) }, Variante.PRIMARIO, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
         Boton("Importar rutina", { e.plataforma.elegirRespaldo() }, icono = Iconos.Importar, modifier = Modifier.fillMaxWidth())
+        Boton("Armar con una IA", { e.hoja = { HojaIA(e) } }, icono = Iconos.Duplicar, modifier = Modifier.fillMaxWidth())
         return
     }
     val i = e.dia.coerceIn(0, maxOf(0, p.plantillas.lastIndex))

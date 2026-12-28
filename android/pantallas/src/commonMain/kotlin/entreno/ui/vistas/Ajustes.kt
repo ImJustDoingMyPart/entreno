@@ -28,9 +28,9 @@ fun Ajustes(e: Estado) {
 
     Caja {
         Texto("Datos", Tipo.rotulo, tenue = true)
-        Texto("El respaldo es el mismo JSON de la PWA: se importa de una a la otra en los dos sentidos. Importar reemplaza todo.", Tipo.chico, tenue = true)
+        Texto("El respaldo es el mismo JSON de la PWA: se importa de una a la otra en los dos sentidos. Importar un respaldo reemplaza todo; una rutina suelta se suma y no toca el historial.", Tipo.chico, tenue = true)
         Fila {
-            Boton("Importar respaldo", { e.plataforma.elegirRespaldo() }, icono = Iconos.Importar)
+            Boton("Importar", { e.plataforma.elegirRespaldo() }, icono = Iconos.Importar)
             Boton("Exportar", { e.exportar("entreno-${fechaArchivo(e.ahora())}.json", isoUtc(e.ahora())) }, Variante.PLANO, icono = Iconos.Exportar)
         }
     }

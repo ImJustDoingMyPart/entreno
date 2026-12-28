@@ -47,6 +47,25 @@ class DatosTest {
         assertEquals(6, d.todasLasSesiones().size)
     }
 
+    @Test
+    fun unaRutinaSeSumaSinTocarElHistorial() = conBase { d ->
+        d.importar(Respaldo.leer(respaldo))
+        val antes = d.exportar("x")
+        val rutina = Respaldo.leer(
+            """{"formato":"entreno","version":1,
+            "ejercicios":[{"id":"nuevo","nombre":"Uno nuevo","nivel":"basico","variantes":[],"corporal":false,"musculos":{}}],
+            "programas":[{"id":"otra","nombre":"Otra","activo":true,"plantillas":[{"id":"o1","nombre":"Día 1","slots":[{"id":"o1a","ejercicioId":"nuevo","prescripcion":"3x5@8","superserie":false}]}]}]}""",
+        )
+        d.sumarRutina(rutina)
+        val con = d.exportar("x")
+        assertEquals(antes.copy(ejercicios = con.ejercicios, programas = con.programas), con)
+        assertEquals(antes.ejercicios.toSet(), con.ejercicios.filter { it.id != "nuevo" }.toSet())
+        assertEquals(listOf("otra"), con.programas.filter { it.activo }.map { it.id })
+        // Volver a la de antes deja los programas como estaban, más la rutina guardada.
+        d.usarPrograma(antes.programas.first { it.activo }.id)
+        assertEquals(antes.programas.toSet(), d.exportar("x").programas.filter { it.id != "otra" }.toSet())
+    }
+
     private suspend fun idaYVuelta(d: Datos, respaldo: String) {
         d.importar(Respaldo.leer(respaldo))
         val vuelta = json.parseToJsonElement(d.exportar("ahora").escribir()).jsonObject - "exportado"

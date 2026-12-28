@@ -17,6 +17,7 @@ import entreno.nucleo.OpcionesPrograma
 import entreno.nucleo.PreferenciasCardio
 import entreno.nucleo.Programa
 import entreno.nucleo.Respaldo
+import entreno.nucleo.Rutina
 import entreno.nucleo.Salto
 import entreno.nucleo.SaltoCarrera
 import entreno.nucleo.Sesion
@@ -105,6 +106,7 @@ class Datos(val room: BaseRoom) {
     suspend fun sesionAbierta(): Sesion? = t.sesionAbierta()?.let { json.decodeFromString(Sesion.serializer(), it.datos) }
     suspend fun todasLasSesiones(): List<Sesion> = t.todasSesiones().map { json.decodeFromString(Sesion.serializer(), it.datos) }
     suspend fun todosLosEjercicios(): Map<String, Ejercicio> = t.todosEjercicios().map { json.decodeFromString(Ejercicio.serializer(), it.datos) }.associateBy { it.id }
+    suspend fun todosLosProgramas(): List<Programa> = t.todosProgramas().map { json.decodeFromString(Programa.serializer(), it.datos) }
     suspend fun leerAjustes(): Ajustes = ajustesDe(t.ajuste("ajustes")?.let { json.parseToJsonElement(it.valor) })
     suspend fun leerDescanso(): DescansoEnCurso? = t.ajuste("descanso")?.let { runCatching { json.decodeFromString(DescansoEnCurso.serializer(), it.valor) }.getOrNull() }
 
@@ -136,6 +138,17 @@ class Datos(val room: BaseRoom) {
         t.ponerChequeos(r.chequeos.map(::filaChequeo))
         t.ponerAjustes(r.ajustes.map { FilaAjuste(it.clave, it.valor.toString()) })
     }
+
+    /** Suma una rutina suelta ([Rutina]) a lo que hay, en una sola transacción. */
+    suspend fun sumarRutina(r: Respaldo): Rutina.Suma = room.withWriteTransaction {
+        Rutina.sumar(r, todosLosEjercicios(), todosLosProgramas()).also {
+            t.ponerEjercicios(it.ejercicios.map(::filaEjercicio))
+            t.ponerProgramas(it.programas.map(::filaPrograma))
+        }
+    }
+
+    /** Pone en uso otro de los programas guardados. */
+    suspend fun usarPrograma(id: String) = room.withWriteTransaction { t.ponerProgramas(Rutina.usar(id, todosLosProgramas()).map(::filaPrograma)) }
 
     /** Respaldo completo: es lo que se vuelve a importar, en la app o en la PWA. Las siete tablas salen de una misma foto. */
     suspend fun exportar(exportado: String): Respaldo = room.withWriteTransaction { Respaldo(

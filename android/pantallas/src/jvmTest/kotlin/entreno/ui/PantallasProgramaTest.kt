@@ -11,6 +11,7 @@ import entreno.ui.vistas.EditorEjercicio
 import entreno.ui.vistas.ElegirEjercicio
 import entreno.ui.vistas.HojaAvance
 import entreno.ui.vistas.HojaGrupo
+import entreno.ui.vistas.HojaRutina
 import entreno.ui.vistas.Hoy
 import entreno.ui.vistas.MenuPrograma
 import entreno.ui.vistas.VariantesEjercicio
@@ -27,6 +28,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import java.io.File
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 /** Programa y Progreso sobre el respaldo de la simulación de los vectores, en `build/pantallas/`. */
 class PantallasProgramaTest {
@@ -115,6 +119,21 @@ class PantallasProgramaTest {
         e.abierta.first { it?.items?.first()?.series?.first()?.hecho != null }
         e.descanso.first { it != null }
         dibujar("45-play-mixtas-cambia") { Play(e) }
+
+        // Una rutina suelta: se muestra, se suma y queda en uso; el historial sigue y se puede volver.
+        e.acciones.descartar()
+        val sesiones = d.todasLasSesiones()
+        val suelta = Respaldo("entreno", 1, ejercicios = listOf(silla.copy(id = "nueva", nombre = "Otra postura")), programas = listOf(p.copy(id = "suelta", nombre = "Fuerza y yoga", plantillas = p.plantillas.take(2).map { t -> t.copy(slots = t.slots.take(1) + entreno.nucleo.Slot("n-${t.id}", "nueva", "3x20s@7", false)) })))
+        dibujar("46-hoja-rutina") { CuerpoHoja { HojaRutina(entreno.nucleo.Rutina.sumar(suelta, e.ejercicios.value, e.programas.value), {}, {}) } }
+        e.importar(suelta.escribir()).join()
+        assertNotNull(e.hoja)
+        assertEquals(sesiones, d.todasLasSesiones())
+        assertTrue(d.todosLosProgramas().none { it.id == "suelta" }, "nada se escribe antes de aceptar")
+        d.sumarRutina(suelta)
+        e.usarPrograma("suelta")
+        e.programas.first { l -> l.find { it.activo }?.id == "suelta" }
+        dibujar("47-hoja-menu-rutinas") { CuerpoHoja { MenuPrograma(e) } }
+        assertEquals(sesiones, d.todasLasSesiones())
 
         d.cerrar(); f.delete(); Unit
     }

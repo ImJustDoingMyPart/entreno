@@ -79,8 +79,9 @@ fun Programa(e: Estado) {
     val ejercicios by e.ejercicios.collectAsState()
     if (p == null) {
         Portada("Programa")
-        Texto("Todavía no hay ninguno. Se puede armar acá o traer un respaldo desde Ajustes.", tenue = true)
+        Texto("Todavía no hay ninguno. Se puede armar acá o traer de un archivo.", tenue = true)
         Boton("Crear programa", { e.guardarPrograma(Programa(nuevoId(), "Mi programa", true, listOf(Plantilla(nuevoId(), "Día 1", emptyList())))) }, Variante.PRIMARIO, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
+        Boton("Importar rutina", { e.plataforma.elegirRespaldo() }, icono = Iconos.Importar, modifier = Modifier.fillMaxWidth())
         return
     }
     val i = e.dia.coerceIn(0, maxOf(0, p.plantillas.lastIndex))
@@ -174,4 +175,9 @@ internal fun MenuPrograma(e: Estado) {
             Triple("Notación", "cómo se escribe cada cosa", Destino.Notacion),
         ),
     ) { (t, d, a) -> Entrar(t, d) { e.hoja = null; e.ir(a) } }
+    val todos by e.programas.collectAsState()
+    if (todos.size > 1) Rotulado("rutina en uso") {
+        Grupo(todos) { x -> Opcion(Eleccion(x.nombre, cuantosDias(x), x.id == p.id) { e.hoja = null; if (x.id != p.id) e.usarPrograma(x.id) }) }
+    }
+    Boton("Importar rutina", { e.hoja = null; e.plataforma.elegirRespaldo() }, icono = Iconos.Importar, modifier = Modifier.fillMaxWidth())
 }

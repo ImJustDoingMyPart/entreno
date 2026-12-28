@@ -31,6 +31,9 @@ import entreno.nucleo.DiaEstres
 import entreno.nucleo.Ejercicio
 import entreno.nucleo.MarchaEnCurso
 import entreno.nucleo.Programa
+import entreno.nucleo.Respaldo
+import entreno.nucleo.Rutina
+import entreno.ui.vistas.HojaRutina
 import entreno.nucleo.Salto
 import entreno.nucleo.SaltoCarrera
 import entreno.nucleo.Sesion
@@ -241,15 +244,44 @@ class Estado(
         }
     }
 
+    /** Un archivo elegido: una rutina suelta se muestra antes de sumarla; un respaldo reemplaza todo. */
     fun importar(texto: String) = scope.launch {
         runCatching {
-            datos.importar(entreno.nucleo.Respaldo.leer(texto))
+            val r = Respaldo.leer(texto)
+            if (Rutina.esRutina(r)) {
+                val suma = Rutina.sumar(r, datos.todosLosEjercicios(), datos.todosLosProgramas())
+                hoja = { HojaRutina(suma, { hoja = null }) { sumarRutina(r) } }
+                return@launch
+            }
+            datos.importar(r)
             calentadas.clear()
             editado = null
             dia = 0
             mensaje = "Respaldo importado."
         }.onFailure { mensaje = "No se pudo importar: ${it.message}" }
         plataforma.alCambiar()
+    }
+
+    private fun sumarRutina(r: Respaldo) {
+        hoja = null
+        cambiarDePrograma { datos.sumarRutina(r) }
+    }
+
+    fun usarPrograma(id: String) = cambiarDePrograma { datos.usarPrograma(id) }
+
+    /** Lo que cambia cuál es el programa en uso: espera a que se escriba la última edición y suelta la copia. */
+    private fun cambiarDePrograma(f: suspend () -> Unit) {
+        scope.launch {
+            runCatching {
+                escritura.withLock { f() }
+                val enUso = datos.todosLosProgramas().find { it.activo }
+                editado = enUso
+                dia = 0
+                semana = 1
+                vista = Vista.PROGRAMA
+            }.onFailure { mensaje = "No se pudo cambiar de rutina: ${it.message}" }
+            plataforma.alCambiar()
+        }
     }
 
     fun exportar(nombre: String, iso: String) = scope.launch {

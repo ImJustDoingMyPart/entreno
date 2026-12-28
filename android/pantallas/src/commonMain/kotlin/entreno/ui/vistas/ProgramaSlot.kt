@@ -98,7 +98,6 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
 
     ElegirSemana(e, p)
     if (semana != null) {
-        Lista(listOf(0)) { Entrar("Avance por semana", "armar todas las semanas desde la primera") { e.hoja = { HojaAvance(e, d) } } }
         Interruptor("Esta semana se hace", seHace, { v ->
             e.cambiarPrograma { it.conPrescripcion(d, semana, if (v) dia.slots[i].prescripcion else "") }
         })
@@ -139,6 +138,10 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
             e.cambiarPrograma { it.conPrescripcion(d, semana, Escritura.escribir(pres.copy(grupos = pres.grupos + nuevo))) }
             e.hoja = { HojaGrupo(e, d, pres.grupos.size, porVariantes = true) }
         }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
+    }
+
+    if (Notacion.interpretar(dia.slots[i].prescripcion) is Resultado.Ok) Lista(listOf(0)) {
+        Entrar("Progresión", progresion(dia.slots[i], p.semanas, ej, ajustes.incremento)) { e.hoja = { HojaProgresion(e, d) } }
     }
 
     Column {

@@ -77,10 +77,10 @@ fun EditorEjercicio(e: Estado, d: Destino.EditarEjercicio) {
 }
 
 private val MEDIDAS = listOf(
-    Triple(Medida.PESO, "Con peso", "Kilos y repeticiones. La app sugiere el peso."),
-    Triple(Medida.CUERPO, "Con el cuerpo", "Repeticiones, y el lastre si llevás."),
-    Triple(Medida.SEGUNDOS, "En segundos", "Cuánto dura cada serie, con cuenta regresiva."),
-    Triple(Medida.REPETICIONES, "Repeticiones", "Solo cuántas, sin peso."),
+    Triple(Medida.PESO, "Peso", "Kilos y repeticiones"),
+    Triple(Medida.CUERPO, "Peso corporal", "Repeticiones, con lastre o sin"),
+    Triple(Medida.SEGUNDOS, "Segundos", "Con cuenta regresiva"),
+    Triple(Medida.REPETICIONES, "Repeticiones", "Sin peso"),
 )
 
 private fun minutos(s: Int) = if (s % 60 == 0) "${s / 60} min" else "$s s"
@@ -90,7 +90,7 @@ private fun minutos(s: Int) = if (s % 60 == 0) "${s / 60} min" else "$s s"
 internal fun FormaEjercicio(x: Ejercicio, descansos: Descansos, abierto: Boolean, alCambiar: (Ejercicio) -> Unit) {
     val fuerza = x.clase == null
     var mas by remember(x.id) { mutableStateOf(abierto) }
-    Rotulado("nombre") { CampoTexto(x.nombre, { alCambiar(x.copy(nombre = it)) }, pista = "Cómo se llama") }
+    Rotulado("nombre") { CampoTexto(x.nombre, { alCambiar(x.copy(nombre = it)) }, pista = "Zancadas con mancuernas") }
     // Una variante es del mismo tipo y del mismo movimiento que su raíz.
     if (x.padreId == null) {
         Seccion("Tipo") {
@@ -107,10 +107,10 @@ internal fun FormaEjercicio(x: Ejercicio, descansos: Descansos, abierto: Boolean
             }
         }
     }
-    Seccion("Cómo se anota") {
+    Seccion("Registro") {
         Grupo(MEDIDAS) { (m, t, det) -> Opcion(Eleccion(t, det, x.anota == m) { alCambiar(x.anotando(m)) }) }
     }
-    if (fuerza) Seccion("Lugar en el programa") {
+    if (fuerza) Seccion("Nivel") {
         // El calentamiento es de los que llevan barra: ni los corporales ni los accesorios lo tienen.
         val calienta = x.anota == Medida.PESO
         Grupo(
@@ -133,17 +133,17 @@ internal fun FormaEjercicio(x: Ejercicio, descansos: Descansos, abierto: Boolean
         }
     }
     if (!mas) {
-        Grupo(listOf(0)) { Entrar("Más opciones", if (fuerza) "cómo se hace, variantes de siempre, máximo" else "cómo se hace") { mas = true } }
+        Grupo(listOf(0)) { Entrar("Más opciones", if (fuerza) "indicaciones, máximo estimado, variantes fijas" else "indicaciones") { mas = true } }
         return
     }
-    Rotulado("cómo se hace") { CampoTexto(x.indicaciones ?: "", { alCambiar(x.copy(indicaciones = it.ifEmpty { null })) }, largo = true, pista = "Se lee antes de cada serie") }
+    Rotulado("indicaciones") { CampoTexto(x.indicaciones ?: "", { alCambiar(x.copy(indicaciones = it.ifEmpty { null })) }, largo = true, pista = "Se lee antes de cada serie") }
     if (x.pidePeso) {
         Numero("máximo estimado (kg)", x.e1rmRef, 2.5) { v -> alCambiar(x.copy(e1rmRef = v?.takeIf { it > 0 })) }
         Texto(if (x.corporal) "Con el cuerpo incluido. Vacío, sale de lo que registres." else "Vacío, sale de lo que registres.", Tipo.chico, tenue = true)
     }
     if (x.anota == Medida.PESO && x.nivel != Nivel.ACCESORIO) Numero("calentar desde (kg)", x.calentarDesde, 2.5) { v -> alCambiar(x.copy(calentarDesde = v?.takeIf { it > 0 })) }
-    if (fuerza && x.padreId == null) Seccion("Lo hacés siempre con") {
+    if (fuerza && x.padreId == null) Seccion("Variantes fijas") {
         Column { Casillas(Variantes.ofrecidas(x, listOf(x)), x.variantes) { alCambiar(x.copy(variantes = it)) } }
-        Texto("Para una vez sola, la pausa o los pines se tildan en el ejercicio del día.", Tipo.chico, tenue = true)
+        Texto("Las que van siempre. Para un día puntual se tildan en el programa.", Tipo.chico, tenue = true)
     }
 }

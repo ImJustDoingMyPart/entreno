@@ -25,9 +25,12 @@ import entreno.ui.Estado
 import entreno.ui.piezas.Acciones
 import entreno.ui.piezas.Boton
 import entreno.ui.piezas.CampoNumero
+import entreno.ui.piezas.Ficha
+import entreno.ui.piezas.Fichas
 import entreno.ui.piezas.Fila
 import entreno.ui.piezas.FilaLista
 import entreno.ui.piezas.Grupo as Lista
+import entreno.ui.piezas.Marca
 import entreno.ui.piezas.Texto
 import entreno.ui.piezas.Variante
 import entreno.ui.tema.Esp
@@ -35,7 +38,7 @@ import entreno.ui.tema.Iconos
 import entreno.ui.tema.Tema
 import entreno.ui.tema.Tipo
 
-private enum class Parte { GRUPO, CUENTA, PESO, TECNICA, VARIANTES }
+private enum class Parte { GRUPO, PESO, TECNICA, VARIANTES }
 
 /**
  * Un campo numérico atado a un valor guardado: lo escrito se queda mientras no se entienda, y se pone al
@@ -73,8 +76,9 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int, porVariantes: Boolean
             Column {
                 Texto((ej?.nombre ?: "?") + (semana?.let { " · semana $it" } ?: ""), Tipo.chico, tenue = true)
                 Texto(Escritura.cuantas(g), Tipo.titulo)
-                Texto(Escritura.peso(g.carga)?.replaceFirstChar(Char::uppercase) ?: if (sostenida) "Cada serie dura ese tiempo." else if (ej?.pidePeso == false) "Sin peso." else "La app calcula el peso.", Tipo.chico, tenue = true)
+                Texto(Escritura.peso(g.carga)?.replaceFirstChar(Char::uppercase) ?: if (sostenida || ej?.pidePeso == false) "Sin peso" else "El peso lo calcula la app", Tipo.chico, tenue = true)
             }
+            if (o.fallo || sostenida || ej?.anota == Medida.SEGUNDOS || g.reps == null || g.alMenos || g.tiempo != null) ElegirObjetivo(g, ::guardar)
             if (g.tiempo == null) Numero("series", g.series.toDouble(), 1.0) { v ->
                 v?.toInt()?.takeIf { it >= 1 }?.let { guardar(g.copy(series = it)) }
             }
@@ -104,7 +108,6 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int, porVariantes: Boolean
                 else if (quedan != null) Texto("${fmt(r.min)} quiere decir que al terminar te quedaban ${fmt(quedan)} repeticiones.", Tipo.chico, tenue = true)
             }
             val filas = buildList {
-                if (o.fallo || sostenida || ej?.anota == Medida.SEGUNDOS || g.reps == null || g.alMenos || g.tiempo != null) add(Triple("Cómo se cuentan", cuenta(g), Parte.CUENTA))
                 if ((ej?.pidePeso != false && (o.kilos || o.porcentajes)) || g.carga != null) add(Triple("Peso", Escritura.peso(g.carga) ?: if (sostenida) "Sin peso pedido" else "Lo calcula la app", Parte.PESO))
                 if ((o.tecnicas && !sostenida) || g.extra != null) add(Triple("Técnica", tecnica(g.extra), Parte.TECNICA))
                 if ((o.mixtas && ej?.clase == null) || g.variantes != null || g.sin != null) add(Triple("Variantes de estas series", Escritura.variantes(g) ?: "las del ejercicio", Parte.VARIANTES))
@@ -117,23 +120,6 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int, porVariantes: Boolean
                 }, Variante.PELIGRO, icono = Iconos.Cerrar) else Texto("")
                 Boton("Listo", { e.hoja = null }, Variante.PRIMARIO, icono = Iconos.Hecho)
             }
-        }
-        Parte.CUENTA -> {
-            Texto("Cómo se cuentan", Tipo.titulo)
-            val reps = g.reps?.takeIf { !sostenida } ?: Rango(8.0)
-            Lista(
-                listOf(
-                    Eleccion("Por repeticiones", "Un número o un rango", g.reps != null && !g.alMenos && !sostenida) { guardar(g.copy(reps = reps, alMenos = false, tiempo = null, segundos = null)) },
-                    Eleccion("Al menos", "Ese número o las que salgan de más", g.alMenos && !sostenida) { guardar(g.copy(reps = reps, alMenos = true, tiempo = null, segundos = null)) },
-                    Eleccion("Al fallo", "Todas las que salgan", g.reps == null && g.tiempo == null) { guardar(g.copy(reps = null, alMenos = false, tiempo = null, segundos = null)) },
-                    // Sin técnica ni porcentajes, que no existen para una posición sostenida.
-                    Eleccion("En segundos", "Lo que dura la serie, sin repeticiones", sostenida) {
-                        if (!sostenida) guardar(g.copy(reps = Rango(30.0), alMenos = false, tiempo = null, segundos = true, extra = null, carga = g.carga.takeIf { it is Carga.Kg }))
-                    },
-                    Eleccion("Por tiempo", "Las que salgan en unos minutos", g.tiempo != null) { guardar(g.copy(series = 1, reps = null, alMenos = false, tiempo = g.tiempo ?: (7 * 60), segundos = null)) },
-                ),
-            ) { Opcion(it) }
-            Volver { parte = Parte.GRUPO }
         }
         Parte.PESO -> {
             Texto("Peso", Tipo.titulo)
@@ -194,12 +180,25 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int, porVariantes: Boolean
     }
 }
 
-private fun cuenta(g: Grupo) = when {
-    g.segundos == true -> if (g.alMenos) "En segundos, como mínimo" else "En segundos"
-    g.tiempo != null -> "Por tiempo"
-    g.reps == null -> "Al fallo"
-    g.alMenos -> "Al menos"
-    else -> "Por repeticiones"
+/** Hasta dónde va cada serie. Elegir uno cambia los números de abajo. */
+@Composable
+internal fun ElegirObjetivo(g: Grupo, alCambiar: (Grupo) -> Unit) {
+    val sostenida = g.segundos == true
+    val reps = g.reps?.takeIf { !sostenida } ?: Rango(8.0)
+    val opciones = listOf(
+        Eleccion("Repeticiones", null, g.reps != null && !g.alMenos && !sostenida) { alCambiar(g.copy(reps = reps, alMenos = false, tiempo = null, segundos = null)) },
+        Eleccion("Mínimo", "Esas repeticiones o más.", g.alMenos && !sostenida) { alCambiar(g.copy(reps = reps, alMenos = true, tiempo = null, segundos = null)) },
+        Eleccion("Al fallo", "Hasta que no salga otra.", g.reps == null && g.tiempo == null) { alCambiar(g.copy(reps = null, alMenos = false, tiempo = null, segundos = null)) },
+        // Sin técnica ni porcentajes, que no existen para una posición sostenida.
+        Eleccion("Segundos", null, sostenida) {
+            if (!sostenida) alCambiar(g.copy(reps = Rango(30.0), alMenos = false, tiempo = null, segundos = true, extra = null, carga = g.carga.takeIf { it is Carga.Kg }))
+        },
+        Eleccion("AMRAP", "Todas las repeticiones que salgan en ese tiempo.", g.tiempo != null) { alCambiar(g.copy(series = 1, reps = null, alMenos = false, tiempo = g.tiempo ?: (7 * 60), segundos = null)) },
+    )
+    Rotulado("objetivo") {
+        Fichas { for (x in opciones) Ficha(x.titulo, if (x.elegida) Marca.SI else Marca.NO, x.alTocar) }
+    }
+    opciones.find { it.elegida }?.detalle?.let { Texto(it, Tipo.chico, tenue = true) }
 }
 
 private fun tecnica(x: Extra?) = when (x) {

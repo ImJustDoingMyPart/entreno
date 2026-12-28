@@ -17,7 +17,7 @@ import entreno.ui.vistas.PantallaCuando
 import entreno.ui.vistas.PantallaElegir
 import entreno.ui.vistas.PantallaRutinas
 import entreno.ui.vistas.MenuRutina
-import entreno.ui.vistas.HojaAvance
+import entreno.ui.vistas.HojaProgresion
 import entreno.ui.vistas.HojaGrupo
 import entreno.ui.vistas.HojaRutina
 import entreno.ui.vistas.Hoy
@@ -72,6 +72,7 @@ class PantallasProgramaTest {
         // Las hojas, dentro del mismo cuerpo que les pone la app.
         val slot = Destino.Slot(dia.id, dia.slots.first().id)
         dibujar("27-hoja-grupo") { CuerpoHoja { HojaGrupo(e, slot, 0) } }
+        dibujar("27-hoja-progresion") { CuerpoHoja { HojaProgresion(e, slot) } }
         dibujar("28-elegir-varios") { Box(Modifier.height(Alto.muestra)) { PantallaElegir(e, Destino.Elegir(dia.id)) } }
         dibujar("28-cambiar-uno") { Box(Modifier.height(Alto.muestra)) { PantallaElegir(e, Destino.Elegir(dia.id, dia.slots.first().id)) } }
         dibujar("28-ejercicio-nuevo") { EditorEjercicio(e, Destino.EditarEjercicio(null, Destino.Elegir(dia.id))) }
@@ -109,7 +110,7 @@ class PantallasProgramaTest {
         dibujar("36-programa-semanas") { Programa(e) }
         val conSemanas = Destino.Slot("w11", "w11-a")
         dibujar("37-ejercicio-semana") { EditorSlot(e, conSemanas) }
-        dibujar("38-hoja-avance") { CuerpoHoja { HojaAvance(e, conSemanas) } }
+        dibujar("38-hoja-progresion") { CuerpoHoja { HojaProgresion(e, conSemanas) } }
         dibujar("39-hoja-menu-semanas") { CuerpoHoja { MenuRutina(e, e.programas.value.first { it.activo }.id) } }
         dibujar("40-hoy-semanas", espera = true) { Hoy(e) }
 

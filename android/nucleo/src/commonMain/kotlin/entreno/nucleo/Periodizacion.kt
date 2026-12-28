@@ -83,6 +83,62 @@ object Periodizacion {
         }
     }
 
+    private fun normal(linea: String) = (Notacion.interpretar(linea) as? Resultado.Ok)?.valor?.let(Escritura::escribir) ?: linea
+
+    private fun carga(p: Prescripcion): Double? = p.grupos.firstNotNullOfOrNull { g -> (g.carga as? Carga.Kg)?.valor ?: (g.carga as? Carga.Pct)?.valor }
+
+    /** El avance que da estas semanas, para mostrarlo sin guardarlo aparte. Todo en cero: son iguales. Null: escritas a mano. */
+    fun leer(semanas: List<String>, incremento: Double): Avance? {
+        val a = (semanas.firstOrNull()?.let(Notacion::interpretar) as? Resultado.Ok)?.valor ?: return null
+        val b = (semanas.getOrNull(1) ?: return Avance()).let { (Notacion.interpretar(it) as? Resultado.Ok)?.valor } ?: return null
+        val paso = Avance(
+            series = b.grupos.last().series - a.grupos.last().series,
+            reps = a.grupos.zip(b.grupos).firstNotNullOfOrNull { (x, y) -> x.reps?.let { r -> y.reps?.let { (it.max - r.max).toInt() } } } ?: 0,
+            rpe = a.grupos.zip(b.grupos).firstNotNullOfOrNull { (x, y) -> x.rpe?.let { r -> y.rpe?.let { it.min - r.min } } } ?: 0.0,
+            carga = (carga(b) ?: 0.0) - (carga(a) ?: 0.0),
+        )
+        val escritas = semanas.map(::normal)
+        return listOf(paso, paso.copy(descarga = true), Avance(descarga = true)).firstOrNull { generar(semanas[0], semanas.size, it, incremento).map(::normal) == escritas }
+    }
+
+    /** "+1 serie y +2,5 kg por semana, y descarga en la última". `linea` dice si son segundos o porcentajes. */
+    fun resumen(a: Avance, linea: String): String {
+        val gs = (Notacion.interpretar(linea) as? Resultado.Ok)?.valor?.grupos.orEmpty()
+        fun mas(n: Double, unidad: String) = if (n == 0.0) null else (if (n > 0) "+" else "−") + fmt(kotlin.math.abs(n)) + "\u00a0" + unidad
+        fun una(n: Int, si: String, no: String) = if (kotlin.math.abs(n) == 1) si else no
+        val partes = listOfNotNull(
+            mas(a.carga, if (gs.any { it.carga is Carga.Pct }) "%" else "kg"),
+            mas(a.series.toDouble(), una(a.series, "serie", "series")),
+            mas(a.reps.toDouble(), if (gs.any { it.segundos == true }) "segundos" else una(a.reps, "repetición", "repeticiones")),
+            mas(a.rpe, "de RPE"),
+        )
+        val sube = if (partes.isEmpty()) null else (if (partes.size == 1) partes[0] else partes.dropLast(1).joinToString(", ") + " y " + partes.last()) + " por semana"
+        return listOfNotNull(sube, "descarga en la última".takeIf { a.descarga }).joinToString(", ").replaceFirstChar(Char::uppercase)
+    }
+
+    /** Lo que progresa de una sesión a la otra sin que cambien las semanas: las reglas de [Sugerencias], dichas. */
+    fun automatica(ej: Ejercicio?, linea: String, incremento: Double): String {
+        val g = (Notacion.interpretar(linea) as? Resultado.Ok)?.valor?.grupos?.firstOrNull() ?: return ""
+        val r = g.reps
+        val sube = "${fmt(incremento)}\u00a0kg"
+        return when {
+            g.carga is Carga.Kg -> "Siempre ${fmt(g.carga.valor)}\u00a0kg"
+            g.carga is Carga.Pct -> if (g.carga.base == Carga.Base.DIA) "El peso sigue a tu máximo del día" else "El peso sigue a tu máximo estimado"
+            r == null -> "Una repetición más que la vez anterior"
+            g.segundos == true -> if (r.min < r.max) "5 segundos más por sesión, hasta ${fmt(r.max)}" else "Siempre ${fmt(r.max)} segundos"
+            ej?.cargaFija != null || ej?.pidePeso == false -> if (r.min < r.max) "Una repetición más por sesión, hasta ${fmt(r.max)}" else "Siempre ${fmt(r.max)} repeticiones"
+            r.min < r.max -> "Suben las repeticiones hasta ${fmt(r.max)} y ahí, $sube más"
+            else -> "$sube más cuando completás todas las series"
+        }
+    }
+
+    /** La línea con kilos escritos donde el peso lo calculaba la app: para sumar por semana hace falta de dónde partir. */
+    fun conKilos(linea: String, kilos: Map<Int, Double>, primero: Double): String {
+        val p = (Notacion.interpretar(linea) as? Resultado.Ok)?.valor ?: return linea
+        if (carga(p) != null) return linea
+        return Escritura.escribir(p.copy(grupos = p.grupos.mapIndexed { i, g -> if (g.carga != null) g else g.copy(carga = Carga.Kg(if (i == 0) primero else kilos[i] ?: primero)) }))
+    }
+
     /** ¿Piden el mismo esfuerzo, aunque cambie la cantidad de series? Entonces la carga sigue progresando. */
     fun mismoEsfuerzo(a: Grupo, b: Grupo) = a.copy(series = 1, texto = "") == b.copy(series = 1, texto = "")
 

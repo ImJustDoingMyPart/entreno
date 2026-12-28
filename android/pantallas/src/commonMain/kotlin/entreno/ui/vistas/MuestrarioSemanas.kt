@@ -26,9 +26,10 @@ fun PSemanas() {
 
 @Composable
 fun PAvance() {
-    var a by remember { mutableStateOf(Periodizacion.Avance(series = 1, carga = 2.5, descarga = true)) }
-    CuerpoHoja { FormaAvance("Sentadilla", "3x5@7 70%ref", 5, a, 2.5, { a = it }, {}) {} }
-    CuerpoHoja { FormaAvance("Remo", "3x8@8", 4, Periodizacion.Avance(series = 1, descarga = true), 2.5, {}, {}) {} }
+    val ej = Ejercicio("r", "Remo con barra", Nivel.SECUNDARIO, null, emptyList(), false, emptyMap(), null)
+    CuerpoHoja { ElegirObjetivo((entreno.nucleo.Notacion.interpretar("3x5+@8") as entreno.nucleo.Resultado.Ok).valor.grupos[0]) {} }
+    CuerpoHoja { FormaProgresion(ej, "3x6-8@8", null, Periodizacion.Avance(), mapOf(0 to 60.0), 2.5, {}) {} }
+    CuerpoHoja { FormaProgresion(ej, "3x8@8", null, Periodizacion.Avance(series = 1, carga = 2.5, descarga = true), mapOf(0 to 60.0), 2.5, {}) {} }
 }
 
 @Composable

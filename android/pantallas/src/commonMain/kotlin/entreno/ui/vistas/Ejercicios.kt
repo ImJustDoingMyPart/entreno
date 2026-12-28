@@ -105,7 +105,7 @@ fun PantallaOpciones(e: Estado) {
     Seccion("Series") {
         Column {
             Interruptor("Rangos (de 5 a 8)", o.rangos, { poner(o.copy(rangos = it)) })
-            Interruptor("Al fallo, mínimo, por tiempo o en segundos", o.fallo, { poner(o.copy(fallo = it)) })
+            Interruptor("Otros objetivos: mínimo, al fallo, segundos, AMRAP", o.fallo, { poner(o.copy(fallo = it)) })
             Interruptor("Elegir el peso en kilos", o.kilos, { poner(o.copy(kilos = it)) })
             Interruptor("Peso por porcentajes", o.porcentajes, { poner(o.copy(porcentajes = it)) })
             Interruptor("Técnicas (dropset y otras)", o.tecnicas, { poner(o.copy(tecnicas = it)) })

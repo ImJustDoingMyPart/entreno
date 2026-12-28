@@ -7,6 +7,26 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
 class PeriodizacionTest {
+    /** Lo generado se vuelve a leer igual: la fila Progresión sale de las semanas y no de un dato aparte. */
+    @Test
+    fun laProgresionSeLeeDeLasSemanas() {
+        for ((linea, a) in listOf(
+            "3x5@8" to Avance(series = 1, descarga = true), "3x5 100kg" to Avance(carga = 2.5), "3x5@7" to Avance(rpe = 0.5, descarga = true),
+            "4x8 65%ref" to Avance(reps = -2, carga = 5.0), "1x3@8, 2x5 -10%" to Avance(series = 1), "3x20s@7" to Avance(reps = 5), "3x5@8" to Avance(),
+            "3x5@8" to Avance(descarga = true),
+        )) assertEquals(a, Periodizacion.leer(gen(linea, 4, a), 2.5), linea)
+        assertEquals(null, Periodizacion.leer(listOf("3x5@8", "1x3@9", "5x5@6"), 2.5))
+        assertEquals(null, Periodizacion.leer(listOf("3x5@8", "", "5x5@8"), 2.5))
+        assertEquals("+2,5 kg y +1 serie por semana, descarga en la última", Periodizacion.resumen(Avance(series = 1, carga = 2.5, descarga = true), "3x5 100kg").replace('\u00a0', ' '))
+        assertEquals("−2 repeticiones por semana", Periodizacion.resumen(Avance(reps = -2), "3x8").replace('\u00a0', ' '))
+        assertEquals("1x3@8 100kg, 3x5@7 80kg", Periodizacion.conKilos("1x3@8, 3x5@7", mapOf(0 to 90.0, 1 to 80.0), 100.0))
+        assertEquals("1x3@8 0kg, 2x5 -10%", Periodizacion.conKilos("1x3@8, 2x5 -10%", emptyMap(), 0.0))
+        assertEquals(true, Notacion.interpretar("1x3@8 0kg") is Resultado.Ok)
+        fun auto(l: String) = Periodizacion.automatica(null, l, 2.5).replace('\u00a0', ' ')
+        assertEquals("Suben las repeticiones hasta 8 y ahí, 2,5 kg más", auto("3x6-8@8"))
+        assertEquals("2,5 kg más cuando completás todas las series", auto("3x5@8"))
+    }
+
     private fun gen(primera: String, semanas: Int, a: Avance) = Periodizacion.generar(primera, semanas, a, 2.5)
 
     @Test

@@ -84,7 +84,7 @@ fun PGrupoTecnica() {
             CampoNumero("esfuerzo, desde", "8", {}, 0.5, Modifier.weight(1f))
             CampoNumero("hasta", "9", {}, 0.5, Modifier.weight(1f))
         }
-        Grupo(listOf("Cómo se cuentan" to "Por repeticiones", "Peso" to "Kilos fijos: 15", "Técnica" to "Dropset: 2 bajadas del 20 %")) { (t, d) ->
+        Grupo(listOf("Peso" to "Kilos fijos: 15", "Técnica" to "Dropset: 2 bajadas del 20 %")) { (t, d) ->
             Abre(t, d)
         }
         Cierre()

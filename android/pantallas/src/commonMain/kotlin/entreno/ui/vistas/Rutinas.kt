@@ -81,13 +81,13 @@ internal fun MenuRutina(e: Estado, id: String) {
             v?.toInt()?.takeIf { it in 1..Periodizacion.MAX_SEMANAS }?.let { n -> e.cambiarRutina(id) { it.copy(semanas = n.takeIf { n > 1 }) } }
         }
         Texto(
-            if (p.semanas == null) "Con más de una, las series de cada ejercicio pueden cambiar semana a semana."
+            if (p.semanas == null) "Con más de una, las series de cada ejercicio pueden cambiar semana a semana. Qué sube se elige en cada ejercicio, en Progresión."
             else if (p.fijos == true) "Cambia los lunes, si en la última se entrenó. Después de la última se vuelve a la primera."
             else "Una semana es una vuelta a todos los días. Después de la última se vuelve a la primera.",
             Tipo.chico, tenue = true,
         )
     }
-    Grupo(listOf(0)) { Entrar("Cuándo se entrena", if (p.fijos == true) "en días fijos" else "en rotación") { e.hoja = null; e.ir(Destino.Cuando(id)) } }
+    Grupo(listOf(0)) { Entrar("Días de entrenamiento", if (p.fijos == true) "en días fijos" else "en rotación") { e.hoja = null; e.ir(Destino.Cuando(id)) } }
     if (!enUso) Boton("Usar esta rutina", { e.hoja = null; e.usarPrograma(id) }, Variante.PRIMARIO, icono = Iconos.Hecho, modifier = Modifier.fillMaxWidth())
     Boton("Duplicar", { e.hoja = null; e.agregarRutina(p.duplicada(), usar = false) }, icono = Iconos.Duplicar, modifier = Modifier.fillMaxWidth())
     if (!enUso) {
@@ -108,7 +108,7 @@ internal fun Programa.enDiasFijos(): Programa {
 fun PantallaCuando(e: Estado, d: Destino.Cuando) {
     val p = e.rutina(d.programa) ?: return
     val ejercicios by e.ejercicios.collectAsState()
-    Cabecera("Cuándo se entrena", p.nombre, { e.volver() })
+    Cabecera("Días de entrenamiento", p.nombre, { e.volver() })
     FormaCuando(p, ejercicios) { f -> e.cambiarRutina(p.id, f) }
 }
 

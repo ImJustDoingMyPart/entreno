@@ -78,7 +78,7 @@ override fun elegirFit() = Unit
 override fun escuchar(frases: List<String>) = Unit
 }
 
-internal fun dibujar(nombre: String, tope: Int = 3600, contenido: @Composable () -> Unit) {
+internal fun dibujar(nombre: String, tope: Int = 3600, espera: Boolean = false, contenido: @Composable () -> Unit) {
     val salida = File("build/pantallas").apply { mkdirs() }
     for (oscuro in listOf(false, true)) {
         var alto = 0
@@ -89,6 +89,8 @@ internal fun dibujar(nombre: String, tope: Int = 3600, contenido: @Composable ()
         }.use { escena ->
             // Dos cuadros: el primero junta los flujos, el segundo dibuja con ellos.
             escena.render(0)
+            // Lo que la pantalla lee de la base por su cuenta llega unos cuadros después.
+            if (espera) for (i in 1..15) { Thread.sleep(20); escena.render(i * 1_000_000L) }
             val imagen = escena.render(16_000_000)
             assertTrue(alto in 1 until tope, "$nombre: alto $alto")
             val recorte = Surface.makeRasterN32Premul(824, alto).apply { canvas.drawImage(imagen, 0f, 0f) }.makeImageSnapshot(IRect.makeWH(824, alto))!!

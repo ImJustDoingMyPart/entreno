@@ -91,7 +91,7 @@ private fun conEsfuerzo(linea: String): String = (Notacion.interpretar(linea) as
     listOfNotNull(
         Escritura.cuantas(g),
         Escritura.peso(g.carga),
-        g.rpe?.let { "esfuerzo " + if (it.min == it.max) fmt(it.min) else "${fmt(it.min)} a ${fmt(it.max)}" },
+        Escritura.rpe(g.rpe),
     ).joinToString(", ")
 } ?: linea
 

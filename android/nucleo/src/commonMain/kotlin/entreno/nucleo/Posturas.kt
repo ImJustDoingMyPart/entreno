@@ -96,24 +96,4 @@ object Posturas {
         postura("savasana", "Savasana", emptyMap(),
             "Boca arriba, brazos y piernas sueltos, sin hacer nada. Es el descanso del final."),
     )
-
-    /** Las guardadas sin archivar y, de las del catálogo, las que todavía no se usaron. */
-    fun elegibles(guardados: Map<String, Ejercicio>): List<Ejercicio> =
-        (guardados.values.filter { it.clase == Clase.YOGA && it.archivado != true } + CATALOGO.filter { it.id !in guardados }).sortedBy { it.nombre.replace('Á', 'A').replace('Í', 'I') }
-
-    private fun postura(id: String, guardados: Map<String, Ejercicio>) = (guardados[id] ?: CATALOGO.find { it.id == id })?.takeIf { it.clase == Clase.YOGA }
-
-    /** La prescripción con que entra un ejercicio nuevo en un día. */
-    fun inicial(id: String, guardados: Map<String, Ejercicio>): String {
-        val x = postura(id, guardados) ?: return "3x8@8"
-        return if (x.musculos.isEmpty()) PRESCRIPCION_SUAVE else PRESCRIPCION
-    }
-
-    /** Al cambiar el ejercicio de un lugar queda lo prescrito, salvo al pasar de repeticiones a una postura o al revés. */
-    fun alCambiar(slot: Slot, id: String, guardados: Map<String, Ejercicio>): String {
-        val enSegundos = (Notacion.interpretar(slot.prescripcion) as? Resultado.Ok)?.valor?.grupos?.all { it.segundos == true } == true
-        val aPostura = postura(id, guardados) != null
-        val cambia = if (aPostura) !enSegundos else enSegundos && postura(slot.ejercicioId, guardados) != null
-        return if (cambia) inicial(id, guardados) else slot.prescripcion
-    }
 }

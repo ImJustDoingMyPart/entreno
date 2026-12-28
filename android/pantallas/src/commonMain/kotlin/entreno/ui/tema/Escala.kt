@@ -54,6 +54,8 @@ object Alto {
     val grafico = 160.dp
     val trazo = 2.dp
     val punto = 3.dp
+    /** Una pantalla que se desliza por dentro, dibujada en el muestrario. */
+    val muestra = 760.dp
 }
 
 /** Duraciones en milisegundos. */

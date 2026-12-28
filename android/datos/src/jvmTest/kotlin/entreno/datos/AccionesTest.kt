@@ -117,4 +117,36 @@ class AccionesTest {
             d.cerrar(); f.delete()
         }
     }
+
+    /** 2027-01-15 es viernes: toca el del viernes, queda el del lunes, y dejarlo pasar se puede deshacer. */
+    @Test
+    fun diasFijos() = runTest {
+        val f = File.createTempFile("entreno", ".db").also { it.delete() }
+        val d = abrirBase(f.absolutePath)
+        var reloj = 1_800_000_000_000L
+        var n = 0
+        val a = Acciones(d, { reloj }, { "s${++n}" }, { TimeZone.of("America/Argentina/Buenos_Aires") })
+        try {
+            d.guardarEjercicios(listOf(Ejercicio("sq", "sq", Nivel.BASICO, null, emptyList(), false, emptyMap(), null)))
+            fun dia(id: String, vararg cuando: Int) = Plantilla(id, id, listOf(Slot("$id-a", "sq", "1x5@7", false)), cuando.toList())
+            d.guardar(Programa("p", "P", true, listOf(dia("lun", 1), dia("vie", 5)), semanas = 2, fijos = true))
+            fun ver(h: Acciones.Hoy) = "${h.plantilla.id} s${h.semana} toca=${h.calendario!!.tocan.map { it.plantilla.id }} quedo=${h.calendario!!.quedaron.map { it.plantilla.id }}"
+            assertEquals("vie s1 toca=[vie] quedo=[lun]", ver(a.hoy()!!))
+            val h = a.hoy()!!
+            a.saltear(h.programa, h.calendario!!.quedaron[0].plantilla, h.semana, h.calendario!!.quedaron[0].fecha.toString())
+            assertEquals("vie s1 toca=[vie] quedo=[]", ver(a.hoy()!!))
+            a.deshacerSalto(a.hoy()!!.salto!!)
+            assertEquals(1, a.hoy()!!.calendario!!.quedaron.size)
+            val s = a.empezar(a.hoy()!!.plantilla, true)!!
+            for (p in Sesiones.orden(s)) a.registrar(p, 60.0, 5, 7.0)
+            a.terminar()
+            assertEquals("lun s1 toca=[] quedo=[lun]", ver(a.hoy()!!))
+            // El lunes siguiente cambia la semana del ciclo, y en el respaldo va y vuelve igual.
+            reloj += 3 * 86_400_000L
+            assertEquals("lun s2 toca=[lun] quedo=[]", ver(a.hoy()!!))
+            assertEquals(d.exportar("x"), Respaldo.leer(d.exportar("x").escribir()))
+        } finally {
+            d.cerrar(); f.delete()
+        }
+    }
 }

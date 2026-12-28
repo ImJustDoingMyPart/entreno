@@ -13,10 +13,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import entreno.datos.Acciones
+import entreno.nucleo.Calendario
 import entreno.nucleo.Estres
 import entreno.nucleo.Formato
 import entreno.nucleo.Mixtas
 import entreno.nucleo.Periodizacion
+import entreno.nucleo.Plantilla
 import entreno.nucleo.Sesion
 import entreno.nucleo.Sesiones
 import entreno.nucleo.Ejercicio
@@ -29,6 +31,7 @@ import entreno.ui.piezas.AvisoCaja
 import entreno.ui.piezas.Boton
 import entreno.ui.piezas.Caja
 import entreno.ui.piezas.Fila
+import entreno.ui.piezas.Pestanas
 import entreno.ui.piezas.Texto
 import entreno.ui.piezas.Variante
 import entreno.ui.tema.Tipo
@@ -70,8 +73,11 @@ fun Hoy(e: Estado) {
 
     val h = hoy
     if (h == null || plantilla == null) {
-        Texto(if (programas.isEmpty()) "No hay programas. Importá un respaldo de la PWA desde Ajustes." else "El programa activo no tiene días.", tenue = true)
-        if (programas.isEmpty()) Boton("Ir a Ajustes", { e.vista = Vista.AJUSTES })
+        // Mientras se lee la base no hay nada para decir.
+        if (h == null && programas.any { it.plantillas.isNotEmpty() }) return
+        Texto(if (programas.isEmpty()) "Todavía no hay ninguna rutina." else "La rutina en uso no tiene días.", tenue = true)
+        Boton("Armar la rutina", { e.vista = Vista.PROGRAMA }, Variante.PRIMARIO, icono = Iconos.Programa)
+        if (programas.isEmpty()) Boton("Importar un respaldo", { e.plataforma.elegirRespaldo() }, icono = Iconos.Importar)
         return
     }
 
@@ -85,17 +91,33 @@ fun Hoy(e: Estado) {
 
     h.subidas?.let { CierreCiclo(e, h.programa, h.ciclo!!, it, ejercicios) }
 
-    Caja(destacada = true) {
-        Texto(h.programa.nombre, Tipo.rotulo, tenue = true)
-        Texto(plantilla.nombre, Tipo.titulo)
-        Fila {
-            for (p in h.programa.plantillas) Boton(p.nombre, { elegida = p.id }, if (p.id == plantilla.id) Variante.NORMAL else Variante.PLANO, chico = true)
+    val cal = h.calendario
+    val empezar = { p: Plantilla -> e.hacer { empezar(p, conOpcionales, semana) }; elegida = null; semanaElegida = null }
+    // Lo que quedó de otro día: debajo de lo de hoy, o primero si hoy no toca nada.
+    @Composable
+    fun quedaron() {
+        for (t in cal?.quedaron.orEmpty()) TurnoDelDia("quedó del ${Calendario.nombre(t.fecha)}", t.plantilla, ejercicios) {
+            Boton("Hacerlo hoy", { empezar(t.plantilla) }, icono = Iconos.Empezar)
+            Boton("Dejarlo pasar", { e.hacer { saltear(h.programa, t.plantilla, semana, t.fecha.toString()) } }, Variante.PLANO)
         }
+    }
+    if (cal != null && cal.tocan.isEmpty() && elegida == null) {
+        quedaron()
+        NadaHoy(cal) { elegida = plantilla.id }
+        Deshecho(e, h)
+        return
+    }
+
+    val turno = cal?.tocan?.find { it.plantilla.id == plantilla.id }
+    Caja(destacada = true) {
+        Texto(if (cal == null) h.programa.nombre else if (turno != null) "toca hoy" else "fuera de su día", Tipo.rotulo, tenue = true)
+        Texto(plantilla.nombre, Tipo.titulo)
+        if (h.programa.plantillas.size > 1) Pestanas(h.programa.plantillas.map { it.nombre }, h.programa.plantillas.indexOfFirst { it.id == plantilla.id }, { elegida = h.programa.plantillas[it].id })
         if (semana != null) Boton("Semana $semana de ${h.programa.semanas}", {
             e.hoja = { HojaSemana(h.programa.semanas!!, semana, h.semana!!) { semanaElegida = it; e.hoja = null } }
         }, Variante.PLANO, chico = true)
         if (plantilla.slots.any { it.opcional == true }) {
-            Boton(if (conOpcionales) "Con los opcionales" else "Sin los opcionales", { conOpcionales = !conOpcionales }, Variante.PLANO, chico = true)
+            Boton(if (conOpcionales) "Con los salteables" else "Sin los salteables", { conOpcionales = !conOpcionales }, Variante.PLANO, chico = true)
         }
         previa?.let { p ->
             for (i in p.items.indices) {
@@ -109,10 +131,23 @@ fun Hoy(e: Estado) {
             }
         }
         Acciones {
-            Boton("Empezar", { e.hacer { empezar(plantilla, conOpcionales, semana) }; semanaElegida = null }, Variante.PRIMARIO, icono = Iconos.Empezar)
-            Boton("Saltear ${plantilla.nombre}", { e.hacer { saltear(h.programa, plantilla, semana) }; elegida = null; semanaElegida = null }, Variante.PLANO, chico = true, icono = Iconos.Saltar)
+            Boton("Empezar", { empezar(plantilla) }, Variante.PRIMARIO, icono = Iconos.Empezar)
+            // Con días fijos solo se saltea lo que toca; lo demás no está pendiente.
+            if (cal == null || turno != null) Boton("Saltear ${plantilla.nombre}", { e.hacer { saltear(h.programa, plantilla, semana, turno?.fecha?.toString()) }; elegida = null; semanaElegida = null }, Variante.PLANO, chico = true, icono = Iconos.Saltar)
         }
     }
+    // Si hoy tocan dos, el otro se ofrece aparte.
+    for (t in cal?.tocan.orEmpty()) if (t.plantilla.id != plantilla.id) TurnoDelDia("también hoy", t.plantilla, ejercicios) {
+        Boton("Ver", { elegida = t.plantilla.id })
+        Boton("Dejarlo pasar", { e.hacer { saltear(h.programa, t.plantilla, semana, t.fecha.toString()) } }, Variante.PLANO)
+    }
+    quedaron()
+    Deshecho(e, h)
+}
+
+/** Lo último que se salteó, mientras sea lo último que pasó. */
+@Composable
+private fun Deshecho(e: Estado, h: Acciones.Hoy) {
     h.salto?.let { s ->
         val nombre = h.programa.plantillas.find { it.id == s.plantillaId }?.nombre ?.let { Periodizacion.nombre(it, s.semana) } ?: "un día"
         Fila {
@@ -120,6 +155,28 @@ fun Hoy(e: Estado) {
             Boton("Deshacer", { e.hacer { deshacerSalto(s) } }, Variante.PLANO, chico = true, icono = Iconos.Deshacer)
         }
     }
+}
+
+/** Un día fijo que se ofrece además del principal: cuál, qué lleva y qué hacer con él. */
+@Composable
+internal fun TurnoDelDia(cuando: String, p: Plantilla, ejercicios: Map<String, Ejercicio>, acciones: @Composable () -> Unit) = Caja {
+    Texto(cuando, Tipo.rotulo, tenue = true)
+    Texto(p.nombre, Tipo.titulo)
+    Texto(p.slots.joinToString(" · ") { ejercicios[it.ejercicioId]?.nombre ?: "?" }, Tipo.chico, tenue = true)
+    Fila { acciones() }
+}
+
+/** Con días fijos, cuando hoy no queda nada: qué sigue y cómo viene la semana. */
+@Composable
+internal fun NadaHoy(cal: Calendario.Estado, alEntrenar: () -> Unit) = Caja(destacada = true) {
+    val sigue = cal.proximos.firstOrNull()
+    Texto("hoy no toca nada más".takeIf { cal.hechos > 0 } ?: "hoy no toca nada", Tipo.rotulo, tenue = true)
+    if (sigue == null) Texto("Ningún día de la rutina tiene día de la semana. Se eligen en Programa, en «Cuándo se entrena».")
+    else {
+        Texto("El ${Calendario.nombre(sigue.fecha)}, ${cal.proximos.joinToString(" y ") { it.plantilla.nombre }}", Tipo.titulo)
+        if (cal.total > 0) Texto("Esta semana hiciste ${cal.hechos} de ${cal.total}.", Tipo.chico, tenue = true)
+    }
+    Boton("Entrenar igual", alEntrenar, icono = Iconos.Empezar)
 }
 
 @Composable

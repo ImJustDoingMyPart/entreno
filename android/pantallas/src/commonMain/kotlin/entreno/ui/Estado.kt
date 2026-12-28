@@ -96,8 +96,14 @@ sealed interface Destino {
     /** Un ejercicio de un día del programa. */
     data class Slot(val dia: String, val slot: String) : Destino
     data object Ejercicios : Destino
-    /** El editor de un ejercicio; `id` null es uno nuevo, y `para` el lugar del programa que lo va a usar. */
-    data class EditarEjercicio(val id: String?, val para: Slot? = null) : Destino
+    /** Elegir ejercicios para un día; con `slot`, el que reemplaza al de ese lugar. */
+    data class Elegir(val dia: String, val slot: String? = null) : Destino
+    /** Las rutinas guardadas y la que está en uso. */
+    data object Rutinas : Destino
+    /** En rotación o en días fijos. */
+    data class Cuando(val programa: String) : Destino
+    /** El editor de un ejercicio; `id` null es uno nuevo, y `para`, el día (o el lugar de un día) que lo va a usar. */
+    data class EditarEjercicio(val id: String?, val para: Elegir? = null) : Destino
     data object Notacion : Destino
     data object Opciones : Destino
     data object Progreso : Destino
@@ -149,10 +155,57 @@ class Estado(
         return editado ?: todos.find { it.activo } ?: todos.firstOrNull()
     }
 
+    private fun enUso(): Programa? = editado ?: programas.value.find { it.activo } ?: programas.value.firstOrNull()
+
     fun cambiarPrograma(f: (Programa) -> Programa) {
-        val actual = editado ?: programas.value.find { it.activo } ?: programas.value.firstOrNull() ?: return
-        guardarPrograma(f(actual))
+        guardarPrograma(f(enUso() ?: return))
+        deshacer = null
     }
+
+    /** Lo último que se quitó del programa, con cómo estaba antes. Otro cambio lo suelta. */
+    class Deshacer(val que: String, val antes: Programa, val dia: Int)
+    var deshacer by mutableStateOf<Deshacer?>(null)
+
+    /** Un cambio que saca algo: se hace sin preguntar y se puede volver. */
+    fun quitar(que: String, f: (Programa) -> Programa) {
+        val antes = enUso() ?: return
+        val d = dia
+        cambiarPrograma(f)
+        deshacer = Deshacer(que, antes, d)
+    }
+
+    fun volverAtras() {
+        val x = deshacer ?: return
+        guardarPrograma(x.antes)
+        dia = x.dia
+        deshacer = null
+    }
+
+    /** Una rutina por su id: la que está en uso, como quedó en el último cambio. */
+    @Composable
+    fun rutina(id: String): Programa? {
+        val todos by programas.collectAsState()
+        return programaEnEdicion()?.takeIf { it.id == id } ?: todos.find { it.id == id }
+    }
+
+    fun cambiarRutina(id: String, f: (Programa) -> Programa) {
+        if (enUso()?.id == id) return cambiarPrograma(f)
+        scope.launch { escritura.withLock { datos.todosLosProgramas().find { it.id == id }?.let { datos.guardar(f(it)) } } }
+    }
+
+    /** Suma una rutina; con `usar`, pasa a ser la que está en uso. */
+    fun agregarRutina(p: Programa, usar: Boolean) {
+        if (usar) cambiarDePrograma { datos.guardar(p.copy(activo = false)); datos.usarPrograma(p.id) }
+        else scope.launch { escritura.withLock { datos.guardar(p.copy(activo = false)) } }
+    }
+
+    fun borrarRutina(id: String) = scope.launch { escritura.withLock { datos.borrarPrograma(id) } }
+
+    /** Los marcados para un día que todavía no se agregaron: ir a crear uno no los pierde. */
+    var elegidos by mutableStateOf(emptyList<String>())
+
+    /** Un ejercicio nuevo a medio cargar: salir del editor no lo pierde. */
+    var borrador by mutableStateOf<Ejercicio?>(null)
 
     fun guardarPrograma(p: Programa) {
         editado = p
@@ -164,12 +217,15 @@ class Estado(
 
     fun juntarSemanas(j: Periodizacion.Juntado) {
         editado = j.programa
+        deshacer = null
         dia = 0
         semana = 1
         hacer { escritura.withLock { juntarSemanas(j) } }
     }
 
-    fun guardarEjercicio(x: Ejercicio) = scope.launch { datos.guardarEjercicios(listOf(x)) }
+    fun guardarEjercicio(x: Ejercicio) = guardarEjercicios(listOf(x))
+
+    fun guardarEjercicios(l: List<Ejercicio>) = scope.launch { escritura.withLock { datos.guardarEjercicios(l) } }
 
     fun guardarOpciones(o: OpcionesPrograma) = scope.launch { datos.guardarOpciones(o) }
 
@@ -256,6 +312,7 @@ class Estado(
             datos.importar(r)
             calentadas.clear()
             editado = null
+            deshacer = null
             dia = 0
             mensaje = "Respaldo importado."
         }.onFailure { mensaje = "No se pudo importar: ${it.message}" }
@@ -276,6 +333,7 @@ class Estado(
                 escritura.withLock { f() }
                 val enUso = datos.todosLosProgramas().find { it.activo }
                 editado = enUso
+                deshacer = null
                 dia = 0
                 semana = 1
                 vista = Vista.PROGRAMA

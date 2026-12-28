@@ -1,5 +1,8 @@
 package entreno.ui
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.Modifier
 import entreno.datos.Acciones
 import entreno.datos.AccionesCardio
 import entreno.datos.abrirBase
@@ -7,13 +10,18 @@ import entreno.nucleo.NivelPrograma
 import entreno.nucleo.Posturas
 import entreno.nucleo.Respaldo
 import entreno.ui.piezas.CuerpoHoja
+import entreno.ui.tema.Alto
 import entreno.ui.vistas.EditorEjercicio
-import entreno.ui.vistas.ElegirEjercicio
+import entreno.ui.vistas.agregarAlDia
+import entreno.ui.vistas.PantallaCuando
+import entreno.ui.vistas.PantallaElegir
+import entreno.ui.vistas.PantallaRutinas
+import entreno.ui.vistas.MenuRutina
 import entreno.ui.vistas.HojaAvance
 import entreno.ui.vistas.HojaGrupo
 import entreno.ui.vistas.HojaRutina
 import entreno.ui.vistas.Hoy
-import entreno.ui.vistas.MenuPrograma
+import entreno.ui.vistas.MenuDia
 import entreno.ui.vistas.VariantesEjercicio
 import entreno.ui.vistas.EditorSlot
 import entreno.ui.vistas.PantallaEjercicios
@@ -26,10 +34,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.toLocalDateTime
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** Programa y Progreso sobre el respaldo de la simulación de los vectores, en `build/pantallas/`. */
@@ -61,10 +72,12 @@ class PantallasProgramaTest {
         // Las hojas, dentro del mismo cuerpo que les pone la app.
         val slot = Destino.Slot(dia.id, dia.slots.first().id)
         dibujar("27-hoja-grupo") { CuerpoHoja { HojaGrupo(e, slot, 0) } }
-        dibujar("28-hoja-elegir") { CuerpoHoja { ElegirEjercicio(e, slot) {} } }
-        dibujar("28-hoja-elegir-postura", tope = 6000) { CuerpoHoja { ElegirEjercicio(e, slot, yoga = true) {} } }
+        dibujar("28-elegir-varios") { Box(Modifier.height(Alto.muestra)) { PantallaElegir(e, Destino.Elegir(dia.id)) } }
+        dibujar("28-cambiar-uno") { Box(Modifier.height(Alto.muestra)) { PantallaElegir(e, Destino.Elegir(dia.id, dia.slots.first().id)) } }
+        dibujar("28-ejercicio-nuevo") { EditorEjercicio(e, Destino.EditarEjercicio(null, Destino.Elegir(dia.id))) }
         dibujar("29-hoja-variantes") { CuerpoHoja { VariantesEjercicio(e, slot) } }
-        dibujar("30-hoja-menu") { CuerpoHoja { MenuPrograma(e) } }
+        dibujar("30-hoja-dia") { CuerpoHoja { MenuDia(e, dia.id) } }
+        dibujar("30-rutinas") { PantallaRutinas(e) }
 
         // Una postura de yoga en el programa, en el play y con historial en Progreso.
         val silla = Posturas.CATALOGO.first()
@@ -89,7 +102,7 @@ class PantallasProgramaTest {
         d.guardar(largo)
         e.guardarPrograma(largo)
         e.programas.first { l -> l.any { it.plantillas.size == 6 } }
-        dibujar("35-hoja-menu-juntar") { CuerpoHoja { MenuPrograma(e) } }
+        dibujar("35-hoja-menu-juntar") { CuerpoHoja { MenuRutina(e, e.programas.value.first { it.activo }.id) } }
         e.juntarSemanas(entreno.nucleo.Periodizacion.juntar(largo)!!)
         e.programas.first { l -> l.any { it.semanas == 3 } }
         e.semana = 2
@@ -97,8 +110,8 @@ class PantallasProgramaTest {
         val conSemanas = Destino.Slot("w11", "w11-a")
         dibujar("37-ejercicio-semana") { EditorSlot(e, conSemanas) }
         dibujar("38-hoja-avance") { CuerpoHoja { HojaAvance(e, conSemanas) } }
-        dibujar("39-hoja-menu-semanas") { CuerpoHoja { MenuPrograma(e) } }
-        dibujar("40-hoy-semanas") { Hoy(e) }
+        dibujar("39-hoja-menu-semanas") { CuerpoHoja { MenuRutina(e, e.programas.value.first { it.activo }.id) } }
+        dibujar("40-hoy-semanas", espera = true) { Hoy(e) }
 
         // Series mixtas: una con pausa y dos sin.
         d.guardarOpciones(NivelPrograma.AVANZADO.opciones!!.copy(mixtas = true))
@@ -132,8 +145,39 @@ class PantallasProgramaTest {
         d.sumarRutina(suelta)
         e.usarPrograma("suelta")
         e.programas.first { l -> l.find { it.activo }?.id == "suelta" }
-        dibujar("47-hoja-menu-rutinas") { CuerpoHoja { MenuPrograma(e) } }
+        dibujar("47-hoja-menu-rutinas") { CuerpoHoja { MenuRutina(e, e.programas.value.first { it.activo }.id) } }
         assertEquals(sesiones, d.todasLasSesiones())
+
+        // Quitar y volver, y no perder de vista a quién ata una superserie.
+        val suya = e.programas.value.first { it.activo }
+        val d0 = suya.plantillas[0]
+        e.quitar("Quitaste algo.") { it.copy(plantillas = it.plantillas.map { t -> if (t.id == d0.id) t.copy(slots = t.slots.drop(1)) else t }) }
+        dibujar("48-programa-deshacer") { Programa(e) }
+        e.volverAtras()
+        assertNull(e.deshacer)
+
+        // Un ejercicio del catálogo entra al día y queda guardado recién ahí.
+        assertTrue("estirar-pancake" !in e.ejercicios.value)
+        e.elegidos = listOf("estirar-pancake")
+        e.agregarAlDia(d0.id, e.elegidos, e.ejercicios.value)
+        assertTrue(e.elegidos.isEmpty())
+        e.ejercicios.first { "estirar-pancake" in it }
+        e.programas.first { l -> l.any { x -> x.plantillas.any { t -> t.slots.any { it.ejercicioId == "estirar-pancake" && it.prescripcion == "2x45s" } } } }
+
+        // Días fijos: hoy toca, quedó uno, o no toca nada.
+        val hoy = kotlin.time.Instant.fromEpochMilliseconds(ahora).toLocalDateTime(kotlinx.datetime.TimeZone.currentSystemDefault()).date.dayOfWeek.isoDayNumber
+        suspend fun fijar(nombre: String, uno: List<Int>, otro: List<Int>) {
+            val q = suya.copy(fijos = true, semanas = null, plantillas = suya.plantillas.take(2).zip(listOf(uno, otro)) { t, x -> t.copy(dias = x) })
+            d.guardar(q)
+            e.guardarPrograma(q)
+            e.programas.first { l -> l.find { it.id == q.id }?.plantillas?.map { it.dias } == listOf(uno, otro) }
+            dibujar(nombre, espera = true) { Hoy(e) }
+        }
+        fijar("49-hoy-toca-y-otro", listOf(hoy), listOf(hoy))
+        fijar("50-hoy-nada", listOf(hoy % 7 + 1), emptyList())
+        if (hoy > 1) fijar("51-hoy-quedo", listOf(hoy - 1), listOf(hoy % 7 + 1))
+        dibujar("52-programa-dias-fijos") { Programa(e) }
+        dibujar("53-cuando") { PantallaCuando(e, Destino.Cuando(suya.id)) }
 
         d.cerrar(); f.delete(); Unit
     }

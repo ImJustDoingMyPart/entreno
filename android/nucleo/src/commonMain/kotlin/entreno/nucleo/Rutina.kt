@@ -67,7 +67,7 @@ object Rutina {
 
     private fun mismo(a: Ejercicio, b: Ejercicio) = a.archivado != true &&
         Variantes.normal(a.nombre) == Variantes.normal(b.nombre) &&
-        a.corporal == b.corporal && a.clase == b.clase && Variantes.mismas(a.variantes, b.variantes)
+        a.corporal == b.corporal && a.anota == b.anota && a.clase == b.clase && Variantes.mismas(a.variantes, b.variantes)
 
     private fun dudosas(d: Plantilla, s: Slot, todos: Map<String, Ejercicio>): List<String> =
         (s.semanas ?: listOf(s.prescripcion)).filter { it.isNotBlank() }.distinct().mapNotNull { linea ->

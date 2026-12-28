@@ -26,6 +26,7 @@ object Calculos {
         // Un AMRAP con tiempo se registra como total: 80 flexiones no son una serie de 80. Y 40 s no son 40 reps.
         val h = s.hecho
         if (s.tipo != null || (s.objetivo.tiempo ?: 0) != 0 || s.sostenida || h == null || h.rpe == null || h.reps < 1) return null
+        if (!ej.pidePeso) return null
         val total = totalHecho(s, ej, pesoCorporal)
         return if (total == null || total <= 0) null else Rpe.e1rm(total, h.reps, h.rpe)
     }

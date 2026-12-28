@@ -50,6 +50,8 @@ object Escritura {
         return when {
             t != null && t > 0 -> "las que salgan en ${t / 60} min"
             r == null -> "al fallo"
+            // Una ronda larga se dice en minutos.
+            g.segundos == true && r.min == r.max && r.min >= 120 && r.min % 60 == 0.0 -> "de ${fmt(r.min / 60)} minutos" + (if (g.alMenos) " o más" else "")
             else -> "de " + rango(r, " a ") + (if (g.segundos == true) " segundos" else "") + (if (g.alMenos) " o más" else "")
         }
     }
@@ -89,6 +91,17 @@ object Escritura {
             listOfNotNull(cuantas(g, corto = i > 0), peso(g.carga), tecnica(g.extra), variantes(g)).joinToString(", ")
         }
         return if (partes.size < 2) partes.joinToString() else partes.dropLast(1).joinToString(", ") + " y " + partes.last()
+    }
+
+    fun rpe(r: Rango?): String? = r?.let { "RPE " + rango(it, " a ") }
+
+    /** La fila de un ejercicio en el día, un renglón por grupo: "3 series de 1 a 3 · RPE 7 a 9 · 160 kg". `kilos`, por grupo. */
+    fun resumen(linea: String, kilos: Map<Int, Double> = emptyMap(), corporal: Boolean = false): String {
+        val p = (Notacion.interpretar(linea) as? Resultado.Ok)?.valor ?: return linea
+        return p.grupos.mapIndexed { i, g ->
+            val kg = kilos[i]?.takeIf { !(corporal && it == 0.0) }?.let { if (corporal) (if (it > 0) "+" else "") + "${fmt(it)}\u00a0kg" else "${fmt(it)}\u00a0kg" }
+            listOfNotNull(cuantas(g), rpe(g.rpe), kg ?: peso(g.carga), tecnica(g.extra), variantes(g)).joinToString(" · ")
+        }.joinToString("\n")
     }
 }
 

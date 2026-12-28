@@ -221,10 +221,11 @@ object ParaIA {
     private fun bloquePrograma(prog: Programa, ejercicios: Map<String, Ejercicio>): String {
         val lineas = mutableListOf(
             "# Programa vigente: ${prog.nombre}",
-            "Rotación por secuencia, no por calendario: se hace el día que sigue (Día 1 → 2 → 3 → 1…) cuando se puede entrenar.",
+            if (prog.fijos == true) "Días fijos de la semana: ${prog.plantillas.joinToString("; ") { "${it.nombre}, ${Calendario.enPalabras(it.dias) ?: "sin día"}" }}."
+            else "Rotación por secuencia, no por calendario: se hace el día que sigue (Día 1 → 2 → 3 → 1…) cuando se puede entrenar.",
         )
         val semanas = prog.semanas
-        if (semanas != null) lineas += "Ciclo de $semanas semanas: cada vuelta completa a la rotación es una semana, y después de la última se vuelve a la primera."
+        if (semanas != null) lineas += "Ciclo de $semanas semanas: ${if (prog.fijos == true) "cada semana con entrenamiento cuenta como una" else "cada vuelta completa a la rotación es una semana"}, y después de la última se vuelve a la primera."
         for (pl in prog.plantillas) {
             lineas += listOf("", "## ${pl.nombre}")
             pl.slots.forEachIndexed { i, slot ->

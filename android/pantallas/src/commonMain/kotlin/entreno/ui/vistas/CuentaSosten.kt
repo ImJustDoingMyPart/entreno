@@ -28,7 +28,7 @@ import kotlinx.coroutines.delay
  * campo (`clave` es la serie: al pasar a otra, la cuenta se corta), y la serie se anota con "Hecho" como cualquier otra. Se puede volver a arrancar para el otro lado.
  */
 @Composable
-internal fun CuentaSosten(e: Estado, clave: Any, segundos: Int, sigue: Boolean, alTerminar: (Int) -> Unit) {
+internal fun CuentaSosten(e: Estado, clave: Any, segundos: Int, sigue: Boolean, postura: Boolean = true, alTerminar: (Int) -> Unit) {
     var inicio by remember(clave) { mutableStateOf<Long?>(null) }
     var objetivo by remember { mutableIntStateOf(0) }
     var ahora by remember { mutableLongStateOf(0L) }
@@ -59,7 +59,7 @@ internal fun CuentaSosten(e: Estado, clave: Any, segundos: Int, sigue: Boolean, 
 
     val desde = inicio
     if (desde == null) {
-        RelojSosten(null, segundos) {
+        RelojSosten(null, segundos, postura) {
             ahora = e.ahora()
             objetivo = segundos
             inicio = ahora
@@ -68,7 +68,7 @@ internal fun CuentaSosten(e: Estado, clave: Any, segundos: Int, sigue: Boolean, 
         }
     } else {
         val c = Sosten.cuenta(ahora - desde, objetivo, sigue)
-        RelojSosten(c, objetivo) {
+        RelojSosten(c, objetivo, postura) {
             if (c.fase == Sosten.Fase.SOSTENER && c.llevados > 0) alTerminar(c.llevados)
             inicio = null
         }
@@ -77,17 +77,17 @@ internal fun CuentaSosten(e: Estado, clave: Any, segundos: Int, sigue: Boolean, 
 
 /** Lo que se ve de la cuenta: el botón de arrancar o el reloj corriendo. */
 @Composable
-internal fun RelojSosten(c: Sosten.Cuenta?, segundos: Int, alTocar: () -> Unit) {
+internal fun RelojSosten(c: Sosten.Cuenta?, segundos: Int, postura: Boolean = true, alTocar: () -> Unit) {
     if (c == null) {
         Boton("Arrancar ${Formato.reloj(segundos.toDouble())}", alTocar, activo = segundos > 0, icono = Iconos.Descanso, modifier = Modifier.fillMaxWidth())
         return
     }
     val preparando = c.fase == Sosten.Fase.PREPARAR
-    Texto(if (preparando) "Acomodate" else "Sostené", Tipo.rotulo, tenue = true)
+    Texto(if (preparando) "Acomodate" else if (postura) "Sostené" else "Dale", Tipo.rotulo, tenue = true)
     Texto(
         Formato.reloj(c.reloj.toDouble()), Tipo.reloj, tenue = preparando, color = if (!preparando && c.llevados >= segundos) Tema.c.bien else null,
         modifier = Modifier.fillMaxWidth(), centrado = true,
     )
     Barra(c.fraccion.toFloat())
-    Boton(if (preparando) "Cancelar" else "Solté", alTocar, Variante.NORMAL, icono = if (preparando) Iconos.Cerrar else Iconos.Hecho, modifier = Modifier.fillMaxWidth())
+    Boton(if (preparando) "Cancelar" else if (postura) "Solté" else "Cortar acá", alTocar, Variante.NORMAL, icono = if (preparando) Iconos.Cerrar else Iconos.Hecho, modifier = Modifier.fillMaxWidth())
 }

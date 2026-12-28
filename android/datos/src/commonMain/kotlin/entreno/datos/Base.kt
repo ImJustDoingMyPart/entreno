@@ -69,6 +69,7 @@ interface Tablas {
     @Query("DELETE FROM estres WHERE fecha = :fecha") suspend fun borrarEstres(fecha: String)
     @Query("DELETE FROM carreras WHERE id = :id") suspend fun borrarCarrera(id: String)
     @Query("DELETE FROM sesiones WHERE id = :id") suspend fun borrarSesion(id: String)
+    @Query("DELETE FROM programas WHERE id = :id") suspend fun borrarPrograma(id: String)
     @Query("DELETE FROM ajustes WHERE clave = :clave") suspend fun borrarAjuste(clave: String)
 
     @Upsert suspend fun ponerEjercicios(f: List<FilaEjercicio>)

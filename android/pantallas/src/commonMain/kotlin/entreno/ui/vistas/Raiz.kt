@@ -76,6 +76,11 @@ fun Raiz(e: Estado) {
 /** Una pantalla de la pila, con el mensaje de error arriba y desplazable. */
 @Composable
 private fun Pantalla(e: Estado, d: Destino) {
+    // Elegir desliza solo su lista: el buscador y el botón quedan fijos.
+    if (d is Destino.Elegir) {
+        Box(Modifier.fillMaxSize().padding(Esp.x4)) { PantallaElegir(e, d) }
+        return
+    }
     Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Esp.x4)) {
         Pila {
             e.mensaje?.let { m ->
@@ -98,6 +103,9 @@ private fun Pantalla(e: Estado, d: Destino) {
                 Destino.Meta -> PantallaMeta(e)
                 Destino.Progreso -> PantallaProgreso(e)
                 is Destino.Slot -> EditorSlot(e, d)
+                is Destino.Elegir -> {}
+                Destino.Rutinas -> PantallaRutinas(e)
+                is Destino.Cuando -> PantallaCuando(e, d)
                 Destino.Ejercicios -> PantallaEjercicios(e)
                 is Destino.EditarEjercicio -> EditorEjercicio(e, d)
                 Destino.Notacion -> PantallaNotacion(e)

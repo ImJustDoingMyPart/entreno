@@ -21,8 +21,8 @@ class SostenTest {
     @Test
     fun elCatalogoEstaBienArmado() {
         for (l in listOf(Posturas.PRESCRIPCION, Posturas.PRESCRIPCION_SUAVE)) assertTrue(Notacion.interpretar(l) is Resultado.Ok)
-        assertEquals("1x60s", Posturas.inicial("yoga-savasana", emptyMap()))
-        assertEquals("3x30s@7", Posturas.inicial("yoga-bakasana", emptyMap()))
+        assertEquals("1x60s", Catalogo.inicial("yoga-savasana", emptyMap()))
+        assertEquals("3x30s@7", Catalogo.inicial("yoga-bakasana", emptyMap()))
         assertEquals(Posturas.CATALOGO.size, Posturas.CATALOGO.map { it.id }.toSet().size)
         for (x in Posturas.CATALOGO) assertTrue(x.corporal && x.clase == Clase.YOGA && !x.indicaciones.isNullOrBlank(), x.nombre)
     }
@@ -30,20 +30,21 @@ class SostenTest {
     @Test
     fun unaPosturaGuardadaNoSeRepiteYLaArchivadaNoVuelve() {
         val x = Posturas.CATALOGO[0]
-        val propia = Posturas.elegibles(mapOf(x.id to x.copy(nombre = "Mi silla")))
+        fun yoga(g: Map<String, Ejercicio>) = Catalogo.elegibles(g).map { it.ejercicio }.filter { it.clase == Clase.YOGA }
+        val propia = yoga(mapOf(x.id to x.copy(nombre = "Mi silla")))
         assertEquals(Posturas.CATALOGO.size, propia.size)
         assertEquals("Mi silla", propia.single { it.id == x.id }.nombre)
-        assertTrue(Posturas.elegibles(mapOf(x.id to x.copy(archivado = true))).none { it.id == x.id })
+        assertTrue(yoga(mapOf(x.id to x.copy(archivado = true))).none { it.id == x.id })
     }
 
     @Test
     fun alCambiarDeRepeticionesAPosturaCambiaLoPrescrito() {
         val silla = Posturas.CATALOGO[0].id
         val puente = Posturas.CATALOGO[5].id
-        assertEquals("3x30s@7", Posturas.alCambiar(Slot("s", "sq", "3x5@8", false), silla, emptyMap()))
-        assertEquals("4x40s@8", Posturas.alCambiar(Slot("s", silla, "4x40s@8", false), puente, emptyMap()))
-        assertEquals("3x8@8", Posturas.alCambiar(Slot("s", silla, "4x40s@8", false), "sq", emptyMap()))
-        assertEquals("3x5@8", Posturas.alCambiar(Slot("s", "sq", "3x5@8", false), "bp", emptyMap()))
+        assertEquals("3x30s@7", Catalogo.alCambiar(Slot("s", "sq", "3x5@8", false), silla, emptyMap()))
+        assertEquals("4x40s@8", Catalogo.alCambiar(Slot("s", silla, "4x40s@8", false), puente, emptyMap()))
+        assertEquals("3x8@8", Catalogo.alCambiar(Slot("s", silla, "4x40s@8", false), "sq", emptyMap()))
+        assertEquals("3x5@8", Catalogo.alCambiar(Slot("s", "sq", "3x5@8", false), "bp", emptyMap()))
     }
 
     /** Dos sesiones de 20-40 s: la primera arranca en el mínimo y la segunda sube, sin e1RM de por medio. */

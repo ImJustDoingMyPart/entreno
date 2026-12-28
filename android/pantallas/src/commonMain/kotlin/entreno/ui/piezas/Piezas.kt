@@ -205,9 +205,9 @@ fun Segmentado(opciones: List<String>, elegida: Int?, alElegir: (Int?) -> Unit, 
     }
 }
 
-/** Campo de texto: de una línea o, con `largo`, de las que haga falta. */
+/** Campo de texto, con una `pista` mientras está vacío: de una línea o, con `largo`, de las que haga falta. */
 @Composable
-fun CampoTexto(texto: String, alCambiar: (String) -> Unit, modifier: Modifier = Modifier, largo: Boolean = false) {
+fun CampoTexto(texto: String, alCambiar: (String) -> Unit, modifier: Modifier = Modifier, largo: Boolean = false, pista: String? = null) {
     val c = Tema.c
     BasicTextField(
         texto, alCambiar,
@@ -215,6 +215,12 @@ fun CampoTexto(texto: String, alCambiar: (String) -> Unit, modifier: Modifier = 
         textStyle = Tipo.cuerpo.copy(color = c.texto, fontFamily = Tema.fuente),
         singleLine = !largo,
         cursorBrush = SolidColor(c.texto),
+        decorationBox = { campo ->
+            Box {
+                if (texto.isEmpty() && pista != null) Texto(pista, tenue = true)
+                campo()
+            }
+        },
     )
 }
 

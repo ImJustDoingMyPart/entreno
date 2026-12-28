@@ -7,7 +7,7 @@ import type { Ejercicio } from './db';
  */
 
 /** Las casillas que se ofrecen siempre. Tempo lleva su valor: se guarda como "tempo 0-0-2". */
-export const CATALOGO = ['cinturón', 'pines', 'pausa', 'tempo', 'barra alta', 'barra baja', 'agarre cerrado'] as const;
+export const CATALOGO = ['cinturón', 'pines', 'bloques', 'pausa', 'tempo', 'barra alta', 'barra baja', 'agarre cerrado'] as const;
 
 /** Se excluyen entre sí: marcar una desmarca la otra. */
 const EXCLUYENTES: string[][] = [['barra alta', 'barra baja']];
@@ -69,7 +69,7 @@ export function nombrar(r: Ejercicio, vs: string[]): string {
 export const derivar = (r: Ejercicio, vs: string[], id: string): Ejercicio => ({
   id,
   nombre: nombrar(r, vs),
-  nivel: 'secundario',
+  nivel: r.nivel === 'accesorio' ? 'accesorio' : 'secundario',
   padreId: r.id,
   variantes: vs,
   corporal: r.corporal,

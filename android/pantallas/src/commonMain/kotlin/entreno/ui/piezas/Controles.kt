@@ -17,7 +17,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
+import entreno.ui.tema.Iconos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,19 +44,73 @@ import entreno.ui.tema.TamIcono
 import entreno.ui.tema.Tema
 import entreno.ui.tema.Tipo
 
-/** Pestañas: la tira apagada con la elegida en el color del fondo (`Tabs` de la maqueta). */
+/**
+ * Pestañas: la tira apagada con la elegida en el color del fondo (`Tabs` de la maqueta). Se reparten el
+ * ancho mientras entren; si no, la tira se desliza. `detalles` es un segundo renglón, y `alAgregar` suma un + al final.
+ */
 @Composable
-fun Pestanas(opciones: List<String>, elegida: Int, alElegir: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun Pestanas(opciones: List<String>, elegida: Int, alElegir: (Int) -> Unit, modifier: Modifier = Modifier, detalles: List<String>? = null, alAgregar: (() -> Unit)? = null) {
     val c = Tema.c
+    val tira = rememberScrollState()
+    val lugares = remember(opciones.size) { IntArray(opciones.size) }
+    LaunchedEffect(elegida, opciones.size) { lugares.getOrNull(elegida)?.let { tira.animateScrollTo((it - lugares.first() * 2).coerceAtLeast(0)) } }
     Row(modifier.fillMaxWidth().clip(Radio.lg).background(c.apagado).padding(Alto.borde * 3)) {
-        opciones.forEachIndexed { i, o ->
-            val si = i == elegida
+        BoxWithConstraints(Modifier.weight(1f)) {
+            val minimo = maxWidth / opciones.size.coerceAtLeast(1)
+            Row(Modifier.horizontalScroll(tira)) {
+                opciones.forEachIndexed { i, o ->
+                    val si = i == elegida
+                    Column(
+                        Modifier.widthIn(min = minimo).heightIn(min = if (detalles == null) Alto.controlChico else Alto.control).clip(Radio.md)
+                            .onPlaced { lugares[i] = it.positionInParent().x.toInt() }
+                            .background(if (si) c.fondo else Color.Transparent)
+                            .clickable { alElegir(i) }.padding(horizontal = Esp.x2),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Texto(o, Tipo.chico, tenue = !si)
+                        detalles?.getOrNull(i)?.let { Texto(it, Tipo.rotulo, tenue = true) }
+                    }
+                }
+            }
+        }
+        if (alAgregar != null) Boton("", alAgregar, Variante.PLANO, chico = true, icono = Iconos.Mas)
+    }
+}
+
+/** Cómo está una ficha: suelta, elegida, o a medias (el músculo indirecto). */
+enum class Marca { NO, SI, MEDIA }
+
+/** Una ficha: una palabra que se prende y se apaga, para elegir entre muchas cortas. */
+@Composable
+fun Ficha(texto: String, marca: Marca, alTocar: () -> Unit) {
+    val c = Tema.c
+    Box(
+        Modifier.heightIn(min = Alto.controlChico).clip(Radio.lleno)
+            .background(when (marca) { Marca.SI -> c.primario; Marca.MEDIA -> c.apagado; Marca.NO -> Color.Transparent })
+            .border(Alto.borde, when (marca) { Marca.SI -> c.primario; Marca.MEDIA -> c.textoApagado; Marca.NO -> c.borde }, Radio.lleno)
+            .clickable(onClick = alTocar).padding(horizontal = Esp.x3),
+        contentAlignment = Alignment.Center,
+    ) { Texto(texto, Tipo.chico, color = if (marca == Marca.SI) c.textoPrimario else null) }
+}
+
+/** Las fichas, en los renglones que hagan falta. */
+@Composable
+fun Fichas(contenido: @Composable () -> Unit) =
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Esp.x2), verticalArrangement = Arrangement.spacedBy(Esp.x2)) { contenido() }
+
+/** Los siete días de la semana (1 es lunes), cada uno se prende o se apaga. */
+@Composable
+fun DiasSemana(elegidos: List<Int>, alCambiar: (List<Int>) -> Unit) {
+    val c = Tema.c
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Esp.x1)) {
+        for (d in 1..7) {
+            val si = d in elegidos
             Box(
-                Modifier.weight(1f).height(Alto.controlChico).clip(Radio.md)
-                    .background(if (si) c.fondo else Color.Transparent)
-                    .clickable { alElegir(i) },
+                Modifier.weight(1f).height(Alto.control).clip(Radio.md).background(if (si) c.primario else c.apagado)
+                    .toggleable(si, role = Role.Checkbox) { alCambiar((if (si) elegidos - d else elegidos + d).sorted()) },
                 contentAlignment = Alignment.Center,
-            ) { Texto(o, Tipo.chico, tenue = !si) }
+            ) { Texto(entreno.nucleo.Calendario.CORTOS[d - 1], Tipo.chico, color = if (si) c.textoPrimario else c.textoApagado) }
         }
     }
 }

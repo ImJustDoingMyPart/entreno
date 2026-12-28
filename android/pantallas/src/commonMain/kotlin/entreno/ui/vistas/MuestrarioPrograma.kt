@@ -1,5 +1,18 @@
 package entreno.ui.vistas
 
+import entreno.ui.piezas.Acciones
+import entreno.ui.tema.Alto
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Box
+import entreno.nucleo.Slot
+import entreno.nucleo.Variantes
+import entreno.nucleo.Programa
+import entreno.nucleo.Plantilla
+import entreno.nucleo.Nivel
+import entreno.nucleo.Ejercicio
+import entreno.nucleo.Descansos
+import entreno.nucleo.Catalogo
+import entreno.nucleo.Calendario
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -202,86 +215,67 @@ fun PTextoError() {
 fun PVariantes() {
     CuerpoHoja {
         Texto("Variantes", Tipo.titulo)
-        Column {
-            Interruptor("Cinturón", true, {})
-            Interruptor("Pines", false, {})
-            Interruptor("Pausa", true, {})
-            Interruptor("Tempo", false, {})
-            Interruptor("Barra alta", false, {})
-            Interruptor("Barra baja", true, {})
-            Interruptor("Agarre cerrado", false, {})
-        }
-        AvisoCaja("«Sentadilla con pausa» todavía no existe.")
-        Acciones {
-            Boton("Volver", {}, Variante.PLANO, icono = Iconos.Deshacer)
-            Boton("Crear y usar", {}, Variante.PRIMARIO, icono = Iconos.Mas)
-        }
+        Casillas(Variantes.ofrecidas(deMuestra.getValue("fuerza-banca"), emptyList()), listOf("bloques")) {}
+        Texto("Va a llevar su propio historial, como «Press banca con bloques».", Tipo.chico, tenue = true)
+        Boton("Listo", {}, Variante.PRIMARIO, icono = Iconos.Hecho, modifier = Modifier.fillMaxWidth())
     }
 }
 
+private val deMuestra = Catalogo.TODO.map { it.ejercicio }.associateBy { it.id }
+
+/** Elegir varios para un día: los de la rutina primero, y lo buscado por músculo. */
 @Composable
 fun PElegirEjercicio() {
-    CuerpoHoja {
-        Texto("Elegir ejercicio", Tipo.titulo)
-        CampoTexto("sen", {})
-        Seccion("Básicos") { Grupo(listOf("Sentadilla barra baja")) { Abre(it) } }
-        Seccion("Secundarios") { Grupo(listOf("Sentadilla con pines", "Sentadilla alta")) { Abre(it) } }
-        Boton("Ejercicio nuevo", {}, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
+    val opciones = Catalogo.elegibles(emptyMap()).filter { it.ejercicio.id in listOf("fuerza-sentadilla", "fuerza-hip-thrust", "fuerza-puente-gluteos", "estirar-pancake", "yoga-paloma") }
+    Box(Modifier.height(Alto.muestra)) {
+        FormaElegir("Agregar a Día 1", opciones, setOf("fuerza-sentadilla"), listOf("fuerza-hip-thrust", "estirar-pancake"), {}, {}, {}, {})
     }
 }
 
-/** La rotación de un día con una superserie y los tres puntos abiertos. */
+private val diaDeMuestra = Plantilla(
+    "d", "Día 1",
+    listOf(
+        Slot("a", "fuerza-sentadilla", "1x5@8, 3x5@7", false), Slot("b", "fuerza-dominadas", "3x5-8@8", false),
+        Slot("c", "fuerza-curl", "3x10@9", true), Slot("d", "estirar-pancake", "2x45s", false, opcional = true),
+    ),
+)
+
+/** Un día con una superserie, el asa para ordenar y la tira de días con el +; y la de una rutina de días fijos. */
 @Composable
 fun PDia() {
-    Portada("Programa", "Dosis mínima") { Boton("", {}, Variante.PLANO, icono = Iconos.Opciones) }
-    Pestanas(listOf("Día 1", "Día 2", "Día 3", "Día 4"), 0, {})
-    Grupo(listOf(0, 1, 2)) { i ->
-        when (i) {
-            0 -> Abre("Dominadas", "1 serie de 5 a 8, con dropset")
-            1 -> FilaLista("Curl supino", "1 serie al fallo con 20 kg", alTocar = {}) { Insignia("superserie") }
-            else -> FilaLista("Fondos", "3 series de 8", alTocar = {}) { Insignia("salteable", contorno = true) }
-        }
+    Portada("Programa", "Dosis mínima", {}) { Boton("", {}, Variante.PLANO, icono = Iconos.Opciones) }
+    Pestanas((1..7).map { "Día $it" }, 0, {}, alAgregar = {})
+    DiaDelPrograma(diaDeMuestra, null, deMuestra, mapOf("a" to mapOf(0 to 160.0, 1 to 145.0), "c" to mapOf(0 to 30.0)), {}) { _, _ -> }
+    Acciones {
+        Texto("Quitaste Remo con barra.", Tipo.chico, tenue = true, modifier = Modifier.weight(1f))
+        Boton("Deshacer", {}, chico = true, icono = Iconos.Deshacer)
     }
-    CuerpoHoja {
-        Texto("Programa", Tipo.titulo)
-        Rotulado("nombre del bloque") { CampoTexto("Dosis mínima", {}) }
-        Rotulado("nombre del día") { CampoTexto("Día 1", {}) }
-        Acciones {
-            GrupoBotones(listOf<Pair<String, () -> Unit>>("Día antes" to {}, "Día después" to {}))
-            Boton("Borrar día", {}, Variante.PELIGRO, chico = true, icono = Iconos.Cerrar)
-        }
-        Boton("Agregar día", {}, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
-        Grupo(listOf("Ejercicios" to "crear, editar y archivar", "Notación" to "cómo se escribe cada cosa")) { (t, d) -> Abre(t, d) }
+    Pestanas(listOf("Fuerza", "Yoga", "Jiu-jitsu"), 1, {}, detalles = listOf("Lun y Jue", "Mar", "sin día"), alAgregar = {})
+}
+
+/** Los días fijos: cómo se eligen y los tres casos de Hoy. */
+@Composable
+fun PDiasFijos() {
+    val yoga = Plantilla("y", "Yoga", listOf(Slot("e", "yoga-paloma", "1x60s", false)), listOf(2))
+    FormaCuando(Programa("p", "P", true, listOf(diaDeMuestra.copy(dias = listOf(1, 4)), yoga), fijos = true), deMuestra) {}
+    TurnoDelDia("quedó del lunes", diaDeMuestra, deMuestra) {
+        Boton("Hacerlo hoy", {}, icono = Iconos.Empezar)
+        Boton("Dejarlo pasar", {}, Variante.PLANO)
     }
+    NadaHoy(Calendario.Estado(emptyList(), emptyList(), listOf(Calendario.Turno(yoga, kotlinx.datetime.LocalDate(2026, 12, 29))), 1, 3)) {}
 }
 
 @Composable
 fun PEjercicios() {
-    Cabecera("Ejercicios", "desde los tres puntos de Programa")
-    Seccion("Básicos") {
-        Grupo(listOf("Sentadilla barra baja" to "cuádriceps, glúteos · ref 180", "Banca" to "pecho, tríceps ½ · ref 125")) { (n, d) -> Abre(n, d) }
-    }
-    Seccion("Secundarios") { Grupo(listOf("Sentadilla con pines" to "cuelga de Sentadilla · sin usar")) { (n, d) -> Abre(n, d) } }
-    Seccion("Accesorios") { Grupo(listOf("Dominadas" to "espalda, bíceps ½ · corporal")) { (n, d) -> Abre(n, d) } }
-    Boton("Ejercicio nuevo", {}, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
+    Cabecera("Ejercicios", "los que ya usaste o creaste")
+    val pausa = Ejercicio("v", "Sentadilla con pausa", Nivel.SECUNDARIO, "fuerza-sentadilla", listOf("pausa"), false, mapOf("cuádriceps" to 1.0), null)
+    ListaEjercicios(deMuestra.filterKeys { it in listOf("fuerza-sentadilla", "fuerza-rumano", "yoga-paloma", "estirar-pancake") } + ("v" to pausa)) {}
 }
 
 @Composable
 fun PEditarEjercicio() {
-    Cabecera("Sentadilla con pines", "secundario")
-    Rotulado("nombre") { CampoTexto("Sentadilla con pines", {}) }
-    Rotulado("nivel") { Segmentado(listOf("básico", "secundario", "accesorio"), 1, {}) }
-    Grupo(listOf("Cuelga de" to "Sentadilla barra baja", "Variantes" to "pines")) { (n, d) -> Abre(n, d) }
-    Rotulado("músculos (1 directo, 0,5 indirecto)") { CampoTexto("cuádriceps 1, glúteos 0,5", {}) }
-    Fila {
-        CampoNumero("e1RM de referencia", "170", {}, 2.5, Modifier.weight(1f))
-        CampoNumero("calentar desde", "60", {}, 2.5, Modifier.weight(1f))
-    }
-    Interruptor("Con peso corporal", false, {})
-    Acciones {
-        Boton("Archivar", {}, Variante.PLANO)
-        Boton("Guardar", {}, Variante.PRIMARIO, icono = Iconos.Hecho)
-    }
+    Cabecera("Hip thrust con barra", "fuerza")
+    FormaEjercicio(deMuestra.getValue("fuerza-hip-thrust"), Descansos(), true) {}
 }
 
 @Composable
@@ -292,7 +286,7 @@ fun PNotacion() {
         listOf(
             listOf("8@7", "una serie de 8 a RPE 7"),
             listOf("1x6-8@9", "rango de reps"),
-            listOf("3x8@70%", "% del e1RM del día"),
+            listOf("3x8@70%", "% del máximo del día"),
             listOf("3x5@80%ref", "% del de referencia"),
             listOf("-10% 2x8", "10 % menos que el top"),
             listOf("3x8 @100kg", "kilos fijos"),
@@ -301,7 +295,7 @@ fun PNotacion() {
             listOf("15@9 +myo 4x5", "activación y 4 miniseries"),
             listOf("8@9 +drop 2x20%", "dos bajadas del 20 %"),
             listOf("+cluster 20s", "pausa dentro de la serie"),
-            listOf("3x5 pausa", "variante, al final"),
+            listOf("3x5 pausa", "variante, al final: también pines, bloques, tempo 3-1-0…"),
             listOf("2x3 sin cinto", "sin una del ejercicio"),
             listOf("# dormí mal", "nota"),
         ),

@@ -13,15 +13,12 @@ import entreno.nucleo.Ejercicio
 import entreno.nucleo.Escritura
 import entreno.nucleo.Grupo
 import entreno.nucleo.Mixtas
-import entreno.nucleo.Clase
-import entreno.nucleo.Nivel
 import entreno.nucleo.Notacion
 import entreno.nucleo.Periodizacion
-import entreno.nucleo.Posturas
+import entreno.nucleo.Orden
 import entreno.nucleo.Prescripcion
 import entreno.nucleo.Resultado
 import entreno.nucleo.Rol
-import entreno.nucleo.Sesiones
 import entreno.nucleo.Variantes
 import entreno.nucleo.fmt
 import entreno.ui.Destino
@@ -56,7 +53,7 @@ private fun tituloGrupo(p: Prescripcion, i: Int, mezcla: Mixtas.Mezcla?): String
 }
 
 private fun detalleGrupo(g: Grupo, kilos: Double?, corporal: Boolean): String = listOfNotNull(
-    g.rpe?.let { "esfuerzo " + if (it.min == it.max) fmt(it.min) else "${fmt(it.min)} a ${fmt(it.max)}" },
+    Escritura.rpe(g.rpe),
     Escritura.peso(g.carga),
     kilos?.takeIf { g.carga !is entreno.nucleo.Carga.Kg && !(g.segundos == true && it == 0.0) }?.let { if (corporal) "unos ${fmt(it)} kg de lastre" else "unos ${fmt(it)} kg" },
     Escritura.tecnica(g.extra),
@@ -84,19 +81,16 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
     val leida = Notacion.interpretar(s.prescripcion)
     val pres = (leida as? Resultado.Ok)?.valor
     // La misma cuenta que arma el play, para decir cuántos kilos serían hoy.
-    val previa = remember(p, dia, semana, ejercicios, sesiones, ajustes) {
-        val ciclo = Sesiones.ultimoPaso(p, sesiones)?.ciclo
-        Sesiones.armarSesion(p, Periodizacion.enSemana(dia, semana), ejercicios, sesiones, ajustes, false, "previa", e.ahora(), semana, ciclo).items.find { it.slotId == s.id }
-    }
+    val previa = remember(p, dia, semana, ejercicios, sesiones, ajustes) { kilosDelDia(p, dia, semana, ejercicios, sesiones, ajustes, e.ahora())[s.id].orEmpty() }
 
     Cabecera(ej?.nombre ?: "?", "${dia.nombre} · ${ORDINALES.getOrNull(i) ?: "${i + 1}º"} ejercicio de ${dia.slots.size}", { e.volver() })
 
-    val cambiar = { e.hoja = { ElegirEjercicio(e, d) { id -> e.cambiarPrograma { it.conSlot(d.dia, d.slot) { x -> Periodizacion.enTodas(x) { Posturas.alCambiar(x.copy(prescripcion = it), id, ejercicios) }.copy(ejercicioId = id) } }; e.hoja = null } } }
+    val cambiar = { e.ir(Destino.Elegir(d.dia, d.slot)) }
     val raiz = ej?.let { Variantes.raiz(it, ejercicios) }
-    val conVariantes = raiz != null && raiz.nivel != Nivel.ACCESORIO && (o.variantes || ej.variantes.isNotEmpty())
+    val conVariantes = raiz != null && raiz.clase == null && (o.variantes || ej.variantes.isNotEmpty())
     val filas = buildList {
         add(Triple("Ejercicio", ej?.nombre ?: "?", cambiar))
-        if (conVariantes) add(Triple("Variantes", ej!!.variantes.joinToString(", ").ifEmpty { "ninguna" }, { e.hoja = { VariantesEjercicio(e, d) } }))
+        if (conVariantes) add(Triple("Variantes", ej!!.variantes.joinToString(", ", transform = Variantes::normal).ifEmpty { "ninguna" }, { e.hoja = { VariantesEjercicio(e, d) } }))
     }
     Lista(filas) { (t, det, a) -> Entrar(t, det, a) }
 
@@ -129,7 +123,7 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
         val mezcla = ej?.let { Mixtas.de(it, s.prescripcion, ejercicios) }
         Seccion(if (mezcla != null) "Series mixtas" else "Series") {
             Lista(pres.grupos.indices.toList()) { g ->
-                val kilos = previa?.series?.firstOrNull { it.grupo == g && it.tipo == null }?.objetivo?.peso
+                val kilos = previa[g]
                 Entrar(tituloGrupo(pres, g, mezcla), detalleGrupo(pres.grupos[g], kilos, ej?.corporal ?: false)) { e.hoja = { HojaGrupo(e, d, g) } }
             }
         }
@@ -140,7 +134,7 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
             e.hoja = { HojaGrupo(e, d, pres.grupos.size) }
         }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
         // Mismas repeticiones y esfuerzo que la última, y la hoja abierta en lo que cambia.
-        if ((o.mixtas || mezcla != null) && ej?.clase != Clase.YOGA) Boton("Agregar series con otra variante", {
+        if ((o.mixtas || mezcla != null) && ej?.clase == null) Boton("Agregar series con otra variante", {
             val nuevo = pres.grupos.last().copy(series = 1, extra = null, carga = null, variantes = null, sin = null)
             e.cambiarPrograma { it.conPrescripcion(d, semana, Escritura.escribir(pres.copy(grupos = pres.grupos + nuevo))) }
             e.hoja = { HojaGrupo(e, d, pres.grupos.size, porVariantes = true) }
@@ -153,12 +147,13 @@ fun EditorSlot(e: Estado, d: Destino.Slot) {
         if (o.salteables || s.opcional == true)
             Interruptor("Se puede saltear", s.opcional == true, { v -> e.cambiarPrograma { it.conSlot(d.dia, d.slot) { x -> x.copy(opcional = v) } } })
     }
-    fun mover(n: Int) = e.cambiarPrograma { pr -> pr.conDia(d.dia) { x -> x.copy(slots = x.slots.movido(i, n)) } }
+    FilaDeshacer(e)
+    fun mover(n: Int) = e.cambiarPrograma { pr -> pr.conDia(d.dia) { x -> x.copy(slots = Orden.mover(x.slots, i, i + n)) } }
     Acciones {
         GrupoBotones(listOf<Pair<String, () -> Unit>>("Subir" to { mover(-1) }, "Bajar" to { mover(1) }))
         Boton("Quitar", {
             e.volver()
-            e.cambiarPrograma { pr -> pr.conDia(d.dia) { x -> x.copy(slots = x.slots.filter { it.id != d.slot }) } }
+            e.quitar("Quitaste ${ej?.nombre ?: "el ejercicio"}.") { pr -> pr.conDia(d.dia) { x -> x.copy(slots = Orden.quitar(x.slots, d.slot)) } }
         }, Variante.PELIGRO, chico = true, icono = Iconos.Cerrar)
     }
 }
@@ -182,20 +177,17 @@ internal fun VariantesEjercicio(e: Estado, d: Destino.Slot) {
     }
 
     Texto("Variantes", Tipo.titulo)
-    Casillas(Variantes.casillas(Variantes.familia(raiz, ejercicios.values)), elegidas, ::marcar)
-    if (existe == null) {
-        val nuevo: Ejercicio = Variantes.derivar(raiz, elegidas, "")
-        AvisoCaja("«${nuevo.nombre}» todavía no existe.")
-        Acciones {
-            Boton("Volver", { elegidas = ej.variantes }, Variante.PLANO, icono = Iconos.Deshacer)
-            Boton("Crear y usar", {
-                val x = nuevo.copy(id = nuevoId())
-                e.guardarEjercicio(x)
-                e.cambiarPrograma { it.conSlot(d.dia, d.slot) { y -> y.copy(ejercicioId = x.id) } }
-                e.hoja = null
-            }, Variante.PRIMARIO, icono = Iconos.Mas)
+    Casillas(Variantes.ofrecidas(raiz, Variantes.familia(raiz, ejercicios.values)), elegidas, ::marcar)
+    val nuevo = if (existe == null) Variantes.derivar(raiz, elegidas, "") else null
+    if (nuevo != null) Texto("Va a llevar su propio historial, como «${nuevo.nombre}».", Tipo.chico, tenue = true)
+    Boton("Listo", {
+        if (nuevo != null) {
+            val x = nuevo.copy(id = nuevoId())
+            e.guardarEjercicio(x)
+            e.cambiarPrograma { it.conSlot(d.dia, d.slot) { y -> y.copy(ejercicioId = x.id) } }
         }
-    } else Boton("Listo", { e.hoja = null }, Variante.PRIMARIO, icono = Iconos.Hecho, modifier = Modifier.fillMaxWidth())
+        e.hoja = null
+    }, Variante.PRIMARIO, icono = Iconos.Hecho, modifier = Modifier.fillMaxWidth())
 }
 
 /** Un interruptor por casilla. Tempo pide su valor: queda marcado recién cuando se escribe. */

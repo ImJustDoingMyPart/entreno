@@ -1,5 +1,6 @@
 package entreno.ui.vistas
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -7,22 +8,30 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.collectAsState
+import entreno.nucleo.Ajustes
+import entreno.nucleo.Calendario
+import entreno.nucleo.Ejercicio
 import entreno.nucleo.Escritura
 import entreno.nucleo.Mixtas
 import entreno.nucleo.Periodizacion
-import entreno.nucleo.Posturas
+import entreno.nucleo.Orden
 import entreno.nucleo.Plantilla
 import entreno.nucleo.Programa
+import entreno.nucleo.Sesion
+import entreno.nucleo.Sesiones
 import entreno.nucleo.Slot
 import entreno.ui.Destino
 import entreno.ui.Estado
 import entreno.ui.piezas.Acciones
 import entreno.ui.piezas.Boton
 import entreno.ui.piezas.CampoTexto
+import entreno.ui.piezas.DiasSemana
 import entreno.ui.piezas.FilaLista
-import entreno.ui.piezas.Grupo
+import entreno.ui.piezas.ListaOrdenable
+import entreno.ui.piezas.riel
 import entreno.ui.piezas.GrupoBotones
 import entreno.ui.piezas.Icono
 import entreno.ui.piezas.Insignia
@@ -31,6 +40,7 @@ import entreno.ui.piezas.Portada
 import entreno.ui.piezas.Seccion
 import entreno.ui.piezas.Texto
 import entreno.ui.piezas.Variante
+import entreno.ui.tema.Esp
 import entreno.ui.tema.Iconos
 import entreno.ui.tema.Tipo
 import kotlin.uuid.ExperimentalUuidApi
@@ -66,10 +76,20 @@ internal fun ElegirSemana(e: Estado, p: Programa) {
     Seccion("Semana") { Pestanas((1..p.semanas!!).map { "$it" }, semana - 1, { e.semana = it + 1 }) }
 }
 
-internal fun <T> List<T>.movido(i: Int, d: Int): List<T> {
-    val j = i + d
-    if (i !in indices || j !in indices) return this
-    return toMutableList().also { it[i] = this[j]; it[j] = this[i] }
+/** Los kilos de cada grupo de series de cada lugar, con la misma cuenta que arma el play. */
+internal fun kilosDelDia(p: Programa, dia: Plantilla, semana: Int?, ejercicios: Map<String, Ejercicio>, sesiones: List<Sesion>, ajustes: Ajustes, ahora: Long): Map<String, Map<Int, Double>> =
+    Sesiones.armarSesion(p, Periodizacion.enSemana(dia, semana), ejercicios, sesiones, ajustes, false, "previa", ahora, semana, Sesiones.ultimoPaso(p, sesiones)?.ciclo).items.associate { i ->
+        i.slotId to i.series.filter { it.tipo == null && it.objetivo.peso != null }.groupBy { it.grupo }.mapValues { (_, l) -> l.first().objetivo.peso!! }
+    }
+
+/** Lo que se acaba de quitar y el botón para volver. */
+@Composable
+internal fun FilaDeshacer(e: Estado) {
+    val x = e.deshacer ?: return
+    Acciones {
+        Texto(x.que, Tipo.chico, tenue = true, modifier = Modifier.weight(1f))
+        Boton("Deshacer", { e.volverAtras() }, chico = true, icono = Iconos.Deshacer)
+    }
 }
 
 /** El programa activo: un día por pestaña y sus ejercicios. */
@@ -77,107 +97,94 @@ internal fun <T> List<T>.movido(i: Int, d: Int): List<T> {
 fun Programa(e: Estado) {
     val p = e.programaEnEdicion()
     val ejercicios by e.ejercicios.collectAsState()
+    val sesiones by e.sesiones.collectAsState()
+    val ajustes by e.ajustes.collectAsState()
     if (p == null) {
         Portada("Programa")
-        Texto("Todavía no hay ninguno. Se puede armar acá o traer de un archivo.", tenue = true)
-        Boton("Crear programa", { e.guardarPrograma(Programa(nuevoId(), "Mi programa", true, listOf(Plantilla(nuevoId(), "Día 1", emptyList())))) }, Variante.PRIMARIO, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
+        Texto("Todavía no hay ninguna rutina. Se puede armar acá o traer de un archivo.", tenue = true)
+        Boton("Crear rutina", { e.guardarPrograma(rutinaNueva("Mi rutina")) }, Variante.PRIMARIO, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
         Boton("Importar rutina", { e.plataforma.elegirRespaldo() }, icono = Iconos.Importar, modifier = Modifier.fillMaxWidth())
         return
     }
     val i = e.dia.coerceIn(0, maxOf(0, p.plantillas.lastIndex))
-    Portada("Programa", p.nombre) { Boton("", { e.hoja = { MenuPrograma(e) } }, Variante.PLANO, icono = Iconos.Opciones) }
     val dia = p.plantillas.getOrNull(i)
+    Portada("Programa", p.nombre, { e.ir(Destino.Rutinas) }) {
+        if (dia != null) Boton("", { e.hoja = { MenuDia(e, dia.id) } }, Variante.PLANO, icono = Iconos.Opciones)
+    }
     if (dia == null) {
         Boton("Agregar día", { e.agregarDia() }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
+        FilaDeshacer(e)
         return
     }
-    Pestanas(p.plantillas.map { it.nombre }, i, { e.dia = it })
+    Pestanas(
+        p.plantillas.map { it.nombre }, i, { e.dia = it },
+        detalles = if (p.fijos == true) p.plantillas.map { Calendario.enCorto(it.dias) ?: "sin día" } else null,
+        alAgregar = { e.agregarDia() },
+    )
     ElegirSemana(e, p)
     val semana = e.semanaDe(p)
-    if (dia.slots.isNotEmpty()) Grupo(dia.slots) { s ->
-        val abrir = { e.ir(Destino.Slot(dia.id, s.id)) }
-        val linea = Periodizacion.de(s, semana)
-        FilaLista(ejercicios[s.ejercicioId]?.nombre ?: "?", if (linea.isBlank()) "esta semana no se hace" else Escritura.enPalabras(linea), alTocar = abrir) {
-            if (ejercicios[s.ejercicioId]?.let { Mixtas.de(it, linea, ejercicios) } != null) Insignia("mixtas", fuerte = true)
-            if (s.superserie) Insignia("superserie")
-            if (s.opcional == true) Insignia("salteable", contorno = true)
-            Icono(Iconos.Siguiente, tenue = true)
-        }
-    }
-    Boton(
-        "Agregar ejercicio",
-        {
-            e.hoja = {
-                ElegirEjercicio(e, para = null) { id ->
-                    val s = Slot(nuevoId(), id, Posturas.inicial(id, ejercicios), false)
-                    e.cambiarPrograma { it.conDia(dia.id) { d -> d.copy(slots = d.slots + s) } }
-                    e.hoja = null
-                    e.ir(Destino.Slot(dia.id, s.id))
-                }
-            }
-        },
-        icono = Iconos.Mas, modifier = Modifier.fillMaxWidth(),
-    )
+    val kilos = remember(p, dia, semana, ejercicios, sesiones, ajustes) { kilosDelDia(p, dia, semana, ejercicios, sesiones, ajustes, e.ahora()) }
+    if (dia.slots.isNotEmpty()) DiaDelPrograma(dia, semana, ejercicios, kilos, { e.ir(Destino.Slot(dia.id, it)) }) { de, a -> e.cambiarPrograma { it.conDia(dia.id) { d -> d.copy(slots = Orden.mover(d.slots, de, a)) } } }
+    else Texto("Este día todavía no tiene ejercicios.", Tipo.chico, tenue = true)
+    FilaDeshacer(e)
+    Boton("Agregar ejercicios", { e.elegidos = emptyList(); e.ir(Destino.Elegir(dia.id)) }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
 }
 
-private fun Estado.agregarDia() = cambiarPrograma { p ->
-    dia = p.plantillas.size
-    p.copy(plantillas = p.plantillas + Plantilla(nuevoId(), "Día ${p.plantillas.size + 1}", emptyList()))
-}
-
-/** Los tres puntos de Programa: nombres, orden y días, y lo que cuelga del programa. */
+/** Los ejercicios de un día: qué se hace, con cuánto, y el asa para ordenarlos. Las superseries van con el riel. */
 @Composable
-internal fun MenuPrograma(e: Estado) {
+internal fun DiaDelPrograma(dia: Plantilla, semana: Int?, ejercicios: Map<String, Ejercicio>, kilos: Map<String, Map<Int, Double>>, alTocar: (String) -> Unit, alMover: (Int, Int) -> Unit) {
+    val bloques = Orden.bloques(dia.slots)
+    val atados = bloques.groupingBy { it }.eachCount().filterValues { it > 1 }.keys
+    ListaOrdenable(dia.slots.withIndex().toList(), { it.value.id }, alMover) { (j, s), asa ->
+        val ej = ejercicios[s.ejercicioId]
+        val linea = Periodizacion.de(s, semana)
+        val atado = bloques[j] in atados
+        FilaLista(
+            ej?.nombre ?: "?",
+            if (linea.isBlank()) "esta semana no se hace" else Escritura.resumen(linea, kilos[s.id].orEmpty(), ej?.corporal ?: false),
+            alTocar = { alTocar(s.id) }, modifier = if (atado) Modifier.riel() else Modifier,
+        ) {
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(Esp.x1)) {
+                if (atado && !s.superserie) Insignia("superserie")
+                if (ej != null && Mixtas.de(ej, linea, ejercicios) != null) Insignia("mixtas", fuerte = true)
+                if (s.opcional == true) Insignia("salteable", contorno = true)
+            }
+            asa()
+        }
+    }
+}
+
+private fun Estado.agregarDia() {
+    cambiarPrograma { p ->
+        dia = p.plantillas.size
+        val usados = p.plantillas.map { it.nombre }
+        p.copy(plantillas = p.plantillas + Plantilla(nuevoId(), (p.plantillas.size + 1..99).map { "Día $it" }.first { it !in usados }, emptyList()))
+    }
+}
+
+/** Los tres puntos de Programa: solo lo del día a la vista. */
+@Composable
+internal fun MenuDia(e: Estado, id: String) {
     val p = e.programaEnEdicion() ?: return
-    val i = e.dia.coerceIn(0, maxOf(0, p.plantillas.lastIndex))
-    val dia = p.plantillas.getOrNull(i)
-    var borrando by remember(dia?.id) { mutableStateOf(false) }
-    Texto("Programa", Tipo.titulo)
-    Rotulado("nombre del bloque") {
-        var t by remember(p.id) { mutableStateOf(p.nombre) }
-        CampoTexto(t, { v -> t = v; e.cambiarPrograma { it.copy(nombre = v) } })
+    val i = p.plantillas.indexOfFirst { it.id == id }
+    val dia = p.plantillas.getOrNull(i) ?: return
+    Texto(dia.nombre, Tipo.titulo)
+    Rotulado("nombre del día") {
+        var t by remember(id) { mutableStateOf(dia.nombre) }
+        CampoTexto(t, { v -> t = v; if (v.isNotBlank()) e.cambiarPrograma { it.conDia(id) { d -> d.copy(nombre = v.trim()) } } })
     }
-    val juntado = remember(p) { Periodizacion.juntar(p) }
-    if (juntado != null) {
-        JuntarSemanas(juntado) { e.hoja = null; e.juntarSemanas(juntado) }
-    } else {
-        Numero("semanas del ciclo", (p.semanas ?: 1).toDouble(), 1.0) { v ->
-            v?.toInt()?.takeIf { it in 1..Periodizacion.MAX_SEMANAS }?.let { n -> e.cambiarPrograma { it.copy(semanas = n.takeIf { n > 1 }) } }
-        }
-        Texto(if (p.semanas == null) "Con más de una, las series de cada ejercicio pueden cambiar semana a semana." else "Una semana es una vuelta a todos los días. Después de la última se vuelve a la primera.", Tipo.chico, tenue = true)
-    }
-    if (dia != null) {
-        Rotulado("nombre del día") {
-            var t by remember(dia.id) { mutableStateOf(dia.nombre) }
-            CampoTexto(t, { v -> t = v; e.cambiarPrograma { it.conDia(dia.id) { d -> d.copy(nombre = v) } } })
-        }
+    if (p.fijos == true) Rotulado("se entrena los") { DiasSemana(dia.dias.orEmpty()) { v -> e.cambiarPrograma { it.conDia(id) { d -> d.copy(dias = v) } } } }
+    if (p.plantillas.size > 1) {
         fun mover(d: Int) {
             if (i + d !in p.plantillas.indices) return
-            e.cambiarPrograma { it.copy(plantillas = it.plantillas.movido(i, d)) }
+            e.cambiarPrograma { it.copy(plantillas = it.plantillas.toMutableList().apply { add(i + d, removeAt(i)) }) }
             e.dia = i + d
         }
-        Acciones {
-            GrupoBotones(listOf<Pair<String, () -> Unit>>("Día antes" to { mover(-1) }, "Día después" to { mover(1) }))
-            Boton(if (borrando) "Confirmar" else "Borrar día", {
-                if (!borrando) borrando = true
-                else {
-                    e.cambiarPrograma { it.copy(plantillas = it.plantillas.filter { d -> d.id != dia.id }) }
-                    e.dia = maxOf(0, i - 1)
-                }
-            }, Variante.PELIGRO, chico = true, icono = Iconos.Cerrar)
-        }
+        Rotulado("${i + 1}º de ${p.plantillas.size} días") { GrupoBotones(listOf<Pair<String, () -> Unit>>("Mover antes" to { mover(-1) }, "Mover después" to { mover(1) })) }
     }
-    Boton("Agregar día", { e.agregarDia() }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
-    Grupo(
-        listOf(
-            Triple("Ejercicios", "crear, editar y archivar", Destino.Ejercicios),
-            Triple("Opciones del programa", "qué se puede poner en un ejercicio", Destino.Opciones),
-            Triple("Notación", "cómo se escribe cada cosa", Destino.Notacion),
-        ),
-    ) { (t, d, a) -> Entrar(t, d) { e.hoja = null; e.ir(a) } }
-    val todos by e.programas.collectAsState()
-    if (todos.size > 1) Rotulado("rutina en uso") {
-        Grupo(todos) { x -> Opcion(Eleccion(x.nombre, cuantosDias(x), x.id == p.id) { e.hoja = null; if (x.id != p.id) e.usarPrograma(x.id) }) }
-    }
-    Boton("Importar rutina", { e.hoja = null; e.plataforma.elegirRespaldo() }, icono = Iconos.Importar, modifier = Modifier.fillMaxWidth())
+    Boton("Borrar día", {
+        e.hoja = null
+        e.quitar("Borraste ${dia.nombre}.") { it.copy(plantillas = it.plantillas.filter { d -> d.id != id }) }
+        e.dia = maxOf(0, i - 1)
+    }, Variante.PELIGRO, icono = Iconos.Cerrar, modifier = Modifier.fillMaxWidth())
 }

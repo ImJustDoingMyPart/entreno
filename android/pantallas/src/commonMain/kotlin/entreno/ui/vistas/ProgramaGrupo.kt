@@ -12,7 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import entreno.nucleo.Carga
-import entreno.nucleo.Clase
+import entreno.nucleo.Medida
 import entreno.nucleo.Escritura
 import entreno.nucleo.Extra
 import entreno.nucleo.Grupo
@@ -73,7 +73,7 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int, porVariantes: Boolean
             Column {
                 Texto((ej?.nombre ?: "?") + (semana?.let { " · semana $it" } ?: ""), Tipo.chico, tenue = true)
                 Texto(Escritura.cuantas(g), Tipo.titulo)
-                Texto(Escritura.peso(g.carga)?.replaceFirstChar(Char::uppercase) ?: if (sostenida) "Sosteniendo la posición." else "La app calcula el peso.", Tipo.chico, tenue = true)
+                Texto(Escritura.peso(g.carga)?.replaceFirstChar(Char::uppercase) ?: if (sostenida) "Cada serie dura ese tiempo." else if (ej?.pidePeso == false) "Sin peso." else "La app calcula el peso.", Tipo.chico, tenue = true)
             }
             if (g.tiempo == null) Numero("series", g.series.toDouble(), 1.0) { v ->
                 v?.toInt()?.takeIf { it >= 1 }?.let { guardar(g.copy(series = it)) }
@@ -100,20 +100,20 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int, porVariantes: Boolean
                 }
                 val quedan = r?.takeIf { it.min == it.max }?.let { 10 - it.min }
                 if (r == null) Texto("Sin esfuerzo pedido.", Tipo.chico, tenue = true)
-                else if (sostenida) Texto("10 quiere decir que no la podías sostener ni un segundo más.", Tipo.chico, tenue = true)
+                else if (sostenida) Texto("10 quiere decir que no aguantabas ni un segundo más.", Tipo.chico, tenue = true)
                 else if (quedan != null) Texto("${fmt(r.min)} quiere decir que al terminar te quedaban ${fmt(quedan)} repeticiones.", Tipo.chico, tenue = true)
             }
             val filas = buildList {
-                if (o.fallo || sostenida || ej?.clase == Clase.YOGA || g.reps == null || g.alMenos || g.tiempo != null) add(Triple("Cómo se cuentan", cuenta(g), Parte.CUENTA))
-                if (o.kilos || o.porcentajes || g.carga != null) add(Triple("Peso", Escritura.peso(g.carga) ?: if (sostenida) "Sin peso pedido" else "Lo calcula la app", Parte.PESO))
+                if (o.fallo || sostenida || ej?.anota == Medida.SEGUNDOS || g.reps == null || g.alMenos || g.tiempo != null) add(Triple("Cómo se cuentan", cuenta(g), Parte.CUENTA))
+                if ((ej?.pidePeso != false && (o.kilos || o.porcentajes)) || g.carga != null) add(Triple("Peso", Escritura.peso(g.carga) ?: if (sostenida) "Sin peso pedido" else "Lo calcula la app", Parte.PESO))
                 if ((o.tecnicas && !sostenida) || g.extra != null) add(Triple("Técnica", tecnica(g.extra), Parte.TECNICA))
-                if (o.mixtas || g.variantes != null || g.sin != null) add(Triple("Variantes de estas series", Escritura.variantes(g) ?: "las del ejercicio", Parte.VARIANTES))
+                if ((o.mixtas && ej?.clase == null) || g.variantes != null || g.sin != null) add(Triple("Variantes de estas series", Escritura.variantes(g) ?: "las del ejercicio", Parte.VARIANTES))
             }
             if (filas.isNotEmpty()) Lista(filas) { (t2, det, a) -> Entrar(t2, det) { parte = a } }
             Acciones {
                 if (pres.grupos.size > 1) Boton("Quitar", {
                     e.hoja = null
-                    e.cambiarPrograma { pr -> pr.conPrescripcion(d, semana, Escritura.escribir(pres.copy(grupos = pres.grupos.filterIndexed { j, _ -> j != i }))) }
+                    e.quitar("Quitaste ${Escritura.cuantas(g)}.") { pr -> pr.conPrescripcion(d, semana, Escritura.escribir(pres.copy(grupos = pres.grupos.filterIndexed { j, _ -> j != i }))) }
                 }, Variante.PELIGRO, icono = Iconos.Cerrar) else Texto("")
                 Boton("Listo", { e.hoja = null }, Variante.PRIMARIO, icono = Iconos.Hecho)
             }
@@ -127,7 +127,7 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int, porVariantes: Boolean
                     Eleccion("Al menos", "Ese número o las que salgan de más", g.alMenos && !sostenida) { guardar(g.copy(reps = reps, alMenos = true, tiempo = null, segundos = null)) },
                     Eleccion("Al fallo", "Todas las que salgan", g.reps == null && g.tiempo == null) { guardar(g.copy(reps = null, alMenos = false, tiempo = null, segundos = null)) },
                     // Sin técnica ni porcentajes, que no existen para una posición sostenida.
-                    Eleccion("En segundos", "Se sostiene la posición, sin repeticiones", sostenida) {
+                    Eleccion("En segundos", "Lo que dura la serie, sin repeticiones", sostenida) {
                         if (!sostenida) guardar(g.copy(reps = Rango(30.0), alMenos = false, tiempo = null, segundos = true, extra = null, carga = g.carga.takeIf { it is Carga.Kg }))
                     },
                     Eleccion("Por tiempo", "Las que salgan en unos minutos", g.tiempo != null) { guardar(g.copy(series = 1, reps = null, alMenos = false, tiempo = g.tiempo ?: (7 * 60), segundos = null)) },
@@ -185,7 +185,7 @@ internal fun HojaGrupo(e: Estado, d: Destino.Slot, i: Int, porVariantes: Boolean
         Parte.VARIANTES -> {
             Texto("Variantes de estas series", Tipo.titulo)
             val base = ej?.variantes.orEmpty().map(Variantes::normal)
-            Casillas(Variantes.CATALOGO, ej?.let { Variantes.aplicar(it.variantes, g) }.orEmpty()) { vs ->
+            Casillas(ej?.let { x -> Variantes.raiz(x, ejercicios).let { Variantes.ofrecidas(it, listOf(it, x)) } }.orEmpty().filter { it in Variantes.CATALOGO }, ej?.let { Variantes.aplicar(it.variantes, g) }.orEmpty()) { vs ->
                 val puestas = vs.map(Variantes::normal)
                 guardar(g.copy(variantes = puestas.filter { it !in base }.ifEmpty { null }, sin = base.filter { it !in puestas }.ifEmpty { null }))
             }

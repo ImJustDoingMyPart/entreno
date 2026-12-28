@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import entreno.nucleo.Calentamiento
+import entreno.nucleo.Clase
 import entreno.nucleo.Entradas
 import entreno.nucleo.Formato
 import entreno.nucleo.Mixtas
@@ -416,12 +417,12 @@ private fun Tramo(
         }
 
         if (serie.sostenida && serie.hecho == null) CuentaSosten(
-            e, s.id to p, campos.reps.toIntOrNull() ?: serie.objetivo.reps?.min?.toInt() ?: 0, sigue = serie.objetivo.alMenos,
+            e, s.id to p, campos.reps.toIntOrNull() ?: serie.objetivo.reps?.min?.toInt() ?: 0, sigue = serie.objetivo.alMenos, postura = suya.clase != Clase.JIUJITSU && suya.clase != Clase.OTRO,
         ) { campos.reps = it.toString() }
 
         Fila {
-            // En una postura el lastre no se usa: queda en cero.
-            if (suya.clase == null) CampoNumero(if (ej.corporal) "lastre" else "kg", campos.peso, alPeso, ajustes.incremento, Modifier.weight(1f))
+            // Lo que se anota sin peso lo guarda en cero.
+            if (suya.pidePeso) CampoNumero(if (ej.corporal) "lastre" else "kg", campos.peso, alPeso, ajustes.incremento, Modifier.weight(1f))
             CampoNumero(if (serie.sostenida) "segundos" else "reps", campos.reps, { campos.reps = it }, if (serie.sostenida) 5.0 else 1.0, Modifier.weight(1f))
         }
         if (conRpe) {

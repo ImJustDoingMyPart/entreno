@@ -127,6 +127,7 @@ describe('segundos sostenidos', () => {
   });
   it('no confunde la "s" de otra palabra ni acepta lo que no tiene sentido', () => {
     expect(uno('3x5 sin cinto').segundos).toBeUndefined();
+    expect(uno('3x5@8 bloques').variantes).toEqual(['bloques']);
     expect(uno('3x5').segundos).toBeUndefined();
     for (const l of ['3x5@8s', '3x30s +myo 2x5', '3x30s@70%', '3x30segundo']) expect(interpretar(l).ok, l).toBe(false);
   });

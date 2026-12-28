@@ -17,13 +17,43 @@ val json = Json {
     ignoreUnknownKeys = true
     explicitNulls = false
     encodeDefaults = true
+    // Un tipo o una medida de una versión más nueva se lee como ausente: no hace fallar la importación.
+    coerceInputValues = true
 }
 
 @Serializable
 enum class Nivel { @SerialName("basico") BASICO, @SerialName("secundario") SECUNDARIO, @SerialName("accesorio") ACCESORIO }
 
 @Serializable
-enum class Clase { @SerialName("yoga") YOGA }
+enum class Clase {
+    @SerialName("yoga") YOGA,
+    @SerialName("estiramiento") ESTIRAMIENTO,
+    @SerialName("jiujitsu") JIUJITSU,
+    @SerialName("otro") OTRO,
+}
+
+/** Qué se anota de una serie. Que se cuente en segundos lo dice la prescripción; esto decide con qué arranca. */
+@Serializable
+enum class Medida {
+    /** Kilos y repeticiones. */
+    @SerialName("peso") PESO,
+    /** Repeticiones, y el lastre si se lleva. */
+    @SerialName("cuerpo") CUERPO,
+    /** Cuánto dura, sin peso. */
+    @SerialName("segundos") SEGUNDOS,
+    /** Solo cuántas, sin peso. */
+    @SerialName("repeticiones") REPETICIONES,
+}
+
+/** El movimiento de un ejercicio de fuerza: agrupa las listas y dice qué variantes tienen sentido. */
+@Serializable
+enum class Patron(val nombre: String) {
+    @SerialName("sentadilla") SENTADILLA("Sentadilla y piernas"),
+    @SerialName("bisagra") BISAGRA("Bisagra de cadera"),
+    @SerialName("empuje") EMPUJE("Empuje"),
+    @SerialName("traccion") TRACCION("Tracción"),
+    @SerialName("aislado") AISLADO("Brazos, gemelos y abdomen"),
+}
 
 @Serializable
 data class Ejercicio(
@@ -47,11 +77,27 @@ data class Ejercicio(
     val archivado: Boolean? = null,
     /** Solo en un básico: la combinación de la familia que da el registro general. Ausente, él mismo. */
     val referenciaId: String? = null,
-    /** Las posturas de yoga van aparte en las listas. */
+    /** De qué tipo es; ausente, fuerza. Agrupa y filtra las listas, y el nivel solo cuenta en fuerza. */
     val clase: Clase? = null,
     /** Cómo se hace, para leer antes de la serie. */
     val indicaciones: String? = null,
-)
+    /** Qué se anota. Ausente en lo de antes: se lee con [anota]. */
+    val medida: Medida? = null,
+    val patron: Patron? = null,
+) {
+    val anota: Medida get() = medida ?: when {
+        clase == Clase.YOGA -> Medida.SEGUNDOS
+        corporal -> Medida.CUERPO
+        else -> Medida.PESO
+    }
+    val pidePeso: Boolean get() = anota == Medida.PESO || anota == Medida.CUERPO
+
+    /** Lo que se anota sin peso cuenta como el cuerpo sin lastre, y en repeticiones no se le sugiere sumarlo. */
+    fun anotando(m: Medida) = copy(
+        medida = m, corporal = m != Medida.PESO,
+        cargaFija = if (m == Medida.REPETICIONES) 0.0 else cargaFija.takeIf { medida != Medida.REPETICIONES },
+    )
+}
 
 @Serializable
 data class Slot(
@@ -67,7 +113,13 @@ data class Slot(
 )
 
 @Serializable
-data class Plantilla(val id: String, val nombre: String, val slots: List<Slot>)
+data class Plantilla(
+    val id: String,
+    val nombre: String,
+    val slots: List<Slot>,
+    /** En un programa con días fijos, cuáles de la semana (1 es lunes). */
+    val dias: List<Int>? = null,
+)
 
 @Serializable
 data class Programa(
@@ -78,13 +130,15 @@ data class Programa(
     val plantillas: List<Plantilla>,
     /** Cuántas semanas (vueltas a la rotación) dura el ciclo; ausente, no tiene semanas. */
     val semanas: Int? = null,
+    /** Los días van en días fijos de la semana ([Calendario]) y no en rotación. */
+    val fijos: Boolean? = null,
     /** El último ciclo para el que ya se contestó si subir las cargas. */
     val revisado: Int? = null,
 )
 
 /** Un día de la rotación que se salteó a propósito. Se guarda en el ajuste `saltos`. */
 @Serializable
-data class Salto(val programaId: String, val plantillaId: String, val ts: Long, val semana: Int? = null, val ciclo: Int? = null)
+data class Salto(val programaId: String, val plantillaId: String, val ts: Long, val semana: Int? = null, val ciclo: Int? = null, /** Con días fijos, la fecha que se dejó pasar. */ val fecha: String? = null)
 
 @Serializable
 data class Rango(val min: Double, val max: Double) {

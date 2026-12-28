@@ -77,6 +77,8 @@ class Datos(val room: BaseRoom) {
     /** Qué ofrece el editor del programa. Va en su ajuste: la PWA reescribe `ajustes` entero. */
     val opciones: Flow<OpcionesPrograma> = ajuste("opcionesPrograma") { x -> x?.let { json.decodeFromJsonElement<OpcionesPrograma>(it) } ?: OpcionesPrograma() }
     suspend fun guardarOpciones(o: OpcionesPrograma) = t.poner(FilaAjuste("opcionesPrograma", json.encodeToString(OpcionesPrograma.serializer(), o)))
+    /** Lo entrenado con ese programa queda en el historial. */
+    suspend fun borrarPrograma(id: String) = t.borrarPrograma(id)
     suspend fun guardar(p: Programa) = t.ponerProgramas(listOf(filaPrograma(p)))
 
     /** El programa junto con lo que cambia con él, en una sola transacción. */

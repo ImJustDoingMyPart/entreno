@@ -5,7 +5,7 @@
  *   grupo      := elemento+                      (en cualquier orden)
  *   elemento   := series-reps | "@" objetivo | carga | extra
  *   variantes  := ( ["sin"] palabra )*           (solo al final del grupo; "sin" quita una del ejercicio)
- *   palabra    := cinto | cinturón | pines | pausa | tempo N-N-N | barra alta | barra baja | agarre cerrado
+ *   palabra    := cinto | cinturón | pines | bloques | pausa | tempo N-N-N | barra alta | barra baja | agarre cerrado
  *   series-reps:= [N] "x" reps  |  reps         (sin "x" ni N: una serie)
  *   reps       := N [ "-" N ] [ "s" ] [ "+" ]  |  "amrap"  |  N "min" "amrap"   (todas las que salgan en N minutos)
  *                 con "s" son segundos que se sostiene la posición: "4x40s@8"
@@ -92,7 +92,7 @@ function cargaDe(tipo: string, m: RegExpExecArray): Carga | null {
   return null;
 }
 
-const VARIANTE = String.raw`(sin\s+)?(cinto|cinturón|cinturon|pines|pausa|tempo\s*\d+(?:-\d+)+|barra\s+alta|barra\s+baja|agarre\s+cerrado)(?![a-záéíóúñ])`;
+const VARIANTE = String.raw`(sin\s+)?(cinto|cinturón|cinturon|pines|bloques|pausa|tempo\s*\d+(?:-\d+)+|barra\s+alta|barra\s+baja|agarre\s+cerrado)(?![a-záéíóúñ])`;
 
 /** Separa las variantes del final del grupo. Si después de la primera hay otra cosa, es un error. */
 function partirVariantes(texto: string): { resto: string; variantes: string[]; sin: string[] } | string {

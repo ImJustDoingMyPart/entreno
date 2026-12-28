@@ -6,7 +6,7 @@ package entreno.nucleo
  */
 object Variantes {
     /** Las casillas que se ofrecen siempre. Tempo lleva su valor: se guarda como "tempo 0-0-2". */
-    val CATALOGO = listOf("cinturón", "pines", "pausa", "tempo", "barra alta", "barra baja", "agarre cerrado")
+    val CATALOGO = listOf("cinturón", "pines", "bloques", "pausa", "tempo", "barra alta", "barra baja", "agarre cerrado")
 
     /** Se excluyen entre sí: marcar una desmarca la otra. */
     private val EXCLUYENTES = listOf(listOf("barra alta", "barra baja"))
@@ -68,18 +68,36 @@ object Variantes {
     fun derivar(r: Ejercicio, vs: List<String>, id: String) = Ejercicio(
         id = id,
         nombre = nombrar(r, vs),
-        nivel = Nivel.SECUNDARIO,
+        nivel = if (r.nivel == Nivel.ACCESORIO) Nivel.ACCESORIO else Nivel.SECUNDARIO,
         padreId = r.id,
         variantes = vs,
         corporal = r.corporal,
         musculos = r.musculos.toMap(),
         e1rmRef = null,
         calentarDesde = r.calentarDesde,
+        medida = r.medida,
+        patron = r.patron,
     )
 
     /** Casillas a mostrar para una familia: el catálogo más lo que ya usen sus ejercicios. */
     fun casillas(fam: List<Ejercicio>): List<String> =
         CATALOGO + fam.flatMap { e -> e.variantes.map(::casilla) }.filter { it !in CATALOGO }.distinct()
+
+    /** Las casillas que tienen sentido en ese movimiento, más las que la familia ya use. */
+    fun ofrecidas(r: Ejercicio, fam: List<Ejercicio>): List<String> {
+        val usadas = fam.flatMap { e -> e.variantes.map(::casilla) }.toSet()
+        val p = Catalogo.patron(r) ?: return casillas(fam)
+        return casillas(fam).filter { c ->
+            c in usadas || when (c) {
+                "barra alta", "barra baja" -> p == Patron.SENTADILLA
+                "agarre cerrado" -> p == Patron.EMPUJE || p == Patron.TRACCION || p == Patron.AISLADO
+                else -> true
+            }
+        }
+    }
+
+    /** ¿Es la raíz con casillas marcadas? Entonces no hace falta ofrecerla aparte: se llega tildando. */
+    fun soloCasillas(ej: Ejercicio): Boolean = ej.padreId != null && ej.variantes.all { casilla(it) in CATALOGO }
 
     /** Las variantes de un grupo aplicadas sobre las del ejercicio del slot. */
     fun aplicar(base: List<String>, g: Grupo): List<String> {

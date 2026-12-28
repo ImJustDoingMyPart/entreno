@@ -1,5 +1,6 @@
 package entreno.datos
 
+import entreno.nucleo.Calendario
 import entreno.nucleo.Carrera
 import entreno.nucleo.DescansoEnCurso
 import entreno.nucleo.Estres
@@ -30,7 +31,7 @@ class Acciones(
     /** Corre al cerrar una sesión o guardar una carrera, venga del play o de la notificación: el respaldo automático. */
     private val alCerrar: suspend () -> Unit = {},
 ) {
-    data class Hoy(val programa: Programa, val plantilla: Plantilla, val recortarBackoff: Boolean, val avisos: List<Estres.Aviso>, val salto: Salto?, val semana: Int? = null, val ciclo: Int? = null, val subidas: List<Periodizacion.Subida>? = null)
+    data class Hoy(val programa: Programa, val plantilla: Plantilla, val recortarBackoff: Boolean, val avisos: List<Estres.Aviso>, val salto: Salto?, val semana: Int? = null, val ciclo: Int? = null, val subidas: List<Periodizacion.Subida>? = null, /** Con días fijos, qué toca y qué quedó; null en rotación. */ val calendario: Calendario.Estado? = null)
 
     /** El programa activo (o el primero) y la plantilla que toca, con el protocolo de guardia aplicado. */
     suspend fun hoy(): Hoy? {
@@ -38,13 +39,18 @@ class Acciones(
         val programa = programas.find { it.activo } ?: programas.firstOrNull() ?: return null
         val sesiones = d.todasLasSesiones()
         val saltos = d.leerSaltos()
-        val pos = Sesiones.siguiente(programa, sesiones, saltos) ?: return null
         val hoy = Instant.fromEpochMilliseconds(ahora()).toLocalDateTime(zona()).date
+        val calendario = if (programa.fijos == true) Calendario.estado(programa, sesiones, saltos, hoy, zona()) else null
+        val pos = if (calendario == null) Sesiones.siguiente(programa, sesiones, saltos) ?: return null else {
+            val dia = (calendario.tocan + calendario.quedaron + calendario.proximos).firstOrNull()?.plantilla ?: programa.plantillas.firstOrNull() ?: return null
+            val semana = Calendario.semana(programa, sesiones, hoy, zona())
+            Sesiones.Posicion(dia, semana?.first, semana?.second)
+        }
         val estado = Estres.evaluar(d.estres.first(), sesiones, hoy, zona())
         // Al empezar un ciclo se pregunta una vez si subir las cargas.
         val ciclo = pos.ciclo ?: 1
         val subidas = if (ciclo > (programa.revisado ?: 1)) Periodizacion.subidas(programa, ciclo, d.todosLosEjercicios(), sesiones, d.leerAjustes()) else null
-        return Hoy(programa, pos.plantilla, estado.recortarBackoff, estado.avisos, Sesiones.ultimoPaso(programa, sesiones, saltos)?.salto, pos.semana, pos.ciclo, subidas)
+        return Hoy(programa, pos.plantilla, estado.recortarBackoff, estado.avisos, Sesiones.ultimoPaso(programa, sesiones, saltos)?.salto, pos.semana, pos.ciclo, subidas, calendario)
     }
 
     /** La sesión de hoy, armada pero sin guardar: la vista previa de Hoy usa la misma función que el play. */
@@ -70,10 +76,10 @@ class Acciones(
     }
 
     /** Saltear un día: la rotación sigue con el próximo. Se guardan los últimos 30. */
-    suspend fun saltear(programa: Programa, plantilla: Plantilla, semana: Int? = null) {
+    suspend fun saltear(programa: Programa, plantilla: Plantilla, semana: Int? = null, fecha: String? = null) {
         val h = hoy()?.takeIf { it.programa.id == programa.id }
         val sem = if (h?.semana == null) null else semana ?: h.semana
-        d.guardarSaltos(d.leerSaltos() + Salto(programa.id, plantilla.id, ahora(), sem, h?.ciclo))
+        d.guardarSaltos(d.leerSaltos() + Salto(programa.id, plantilla.id, ahora(), sem, h?.ciclo, fecha))
     }
 
     /** La respuesta al cierre de un ciclo: sube lo aceptado (nada, si se deja igual) y no vuelve a preguntar. */

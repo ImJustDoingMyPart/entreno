@@ -134,7 +134,7 @@ private fun Curva(e: Estado, ej: Ejercicio, puntos: List<Calculos.PuntoE1rm>, zo
     if (puntos.isNotEmpty()) Grafico(puntos.map { medios(it.e1rm) }, corta(puntos.first().fecha, zona), corta(puntos.last().fecha, zona))
     else Texto("Todavía no hay series registradas con RPE: el número es la referencia cargada a mano.", Tipo.chico, tenue = true)
     Grupo(listOf(0)) {
-        Entrar("e1RM de referencia", ej.e1rmRef?.let { "${Formato.kg(it)} kg" } ?: "sin cargar") { e.ir(Destino.EditarEjercicio(ej.id)) }
+        Entrar("Máximo estimado, a mano", ej.e1rmRef?.let { "${Formato.kg(it)} kg" } ?: "sin cargar") { e.ir(Destino.EditarEjercicio(ej.id)) }
     }
 }
 

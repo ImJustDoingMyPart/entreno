@@ -18,7 +18,22 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import entreno.ui.tema.Alto
@@ -83,12 +98,18 @@ fun FilaLista(
     }
 }
 
-/** El encabezado de una pantalla: una línea tenue arriba y el nombre grande. */
+/** El encabezado de una pantalla: una línea tenue arriba y el nombre grande. Con `alTocarArriba`, la línea abre algo. */
 @Composable
-fun Portada(titulo: String, arriba: String? = null, final: @Composable () -> Unit = {}) {
+fun Portada(titulo: String, arriba: String? = null, alTocarArriba: (() -> Unit)? = null, final: @Composable () -> Unit = {}) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.SpaceBetween) {
-        Column {
-            arriba?.let { Texto(it, Tipo.chico, tenue = true) }
+        Column(Modifier.weight(1f)) {
+            if (arriba != null && alTocarArriba != null) Row(
+                Modifier.clip(Radio.md).clickable(onClick = alTocarArriba).heightIn(min = Alto.controlChico),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Esp.x1),
+            ) {
+                Texto(arriba, Tipo.chico, tenue = true)
+                Icono(entreno.ui.tema.Iconos.Abajo, tamano = TamIcono.chico, tenue = true)
+            } else arriba?.let { Texto(it, Tipo.chico, tenue = true) }
             Texto(titulo, Tipo.portada)
         }
         final()
@@ -114,5 +135,76 @@ fun Atado(modifier: Modifier = Modifier, contenido: @Composable ColumnScope.() -
     Row(modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Esp.x3)) {
         Box(Modifier.width(Esp.x1).fillMaxHeight().clip(Radio.lleno).background(Tema.c.texto))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Esp.x2), content = contenido)
+    }
+}
+
+/** El riel de [Atado] en una fila de lista: las que lo llevan seguidas se leen como una sola cosa. */
+@Composable
+fun Modifier.riel(): Modifier {
+    val c = Tema.c.texto
+    return drawBehind { drawRect(c, size = Size(Esp.x1.toPx(), size.height)) }.padding(start = Esp.x1)
+}
+
+/** Adónde llega la fila `i` corrida `d` píxeles: pasa a una vecina al cruzarle la mitad. */
+internal fun destino(altos: List<Int>, i: Int, d: Float): Int {
+    var j = i
+    var falta = kotlin.math.abs(d)
+    val paso = if (d > 0) 1 else -1
+    while (j + paso in altos.indices && falta > altos[j + paso] / 2f) {
+        j += paso
+        falta -= altos[j]
+    }
+    return j
+}
+
+/**
+ * Un [Grupo] que se ordena arrastrando del asa (que la fila pone a la derecha). Mientras se arrastra, las otras
+ * hacen lugar; el cambio se avisa al soltar.
+ */
+@Composable
+fun <T> ListaOrdenable(items: List<T>, clave: (T) -> Any, alMover: (de: Int, a: Int) -> Unit, fila: @Composable (T, asa: @Composable () -> Unit) -> Unit) {
+    val c = Tema.c
+    val altos = remember(items.size) { mutableStateListOf<Int>().apply { repeat(items.size) { add(0) } } }
+    var llevada by remember { mutableStateOf<Int?>(null) }
+    var corrida by remember { mutableFloatStateOf(0f) }
+    val mover by rememberUpdatedState(alMover)
+    val hasta = llevada?.takeIf { it in altos.indices }?.let { destino(altos, it, corrida) }
+    Column(Modifier.fillMaxWidth().clip(Radio.lg).background(c.caja).border(Alto.borde, c.borde, Radio.lg)) {
+        items.forEachIndexed { i, x ->
+            key(clave(x)) {
+                val indice by rememberUpdatedState(i)
+                val de = llevada
+                val corre = when {
+                    de == null || hasta == null || de !in altos.indices -> 0f
+                    i == de -> corrida
+                    i in (de + 1)..hasta -> -altos[de].toFloat()
+                    i in hasta until de -> altos[de].toFloat()
+                    else -> 0f
+                }
+                Column(
+                    Modifier.zIndex(if (i == de) 1f else 0f).graphicsLayer { translationY = corre }
+                        .background(if (i == de) c.apagado else c.caja).onSizeChanged { if (i in altos.indices) altos[i] = it.height },
+                ) {
+                    if (i > 0) Separador()
+                    fila(x) {
+                        Box(
+                            Modifier.pointerInput(Unit) {
+                                detectVerticalDragGestures(
+                                    onDragStart = { llevada = indice; corrida = 0f },
+                                    onDragCancel = { llevada = null; corrida = 0f },
+                                    onDragEnd = {
+                                        val d = llevada
+                                        val a = d?.let { destino(altos, it, corrida) }
+                                        llevada = null
+                                        corrida = 0f
+                                        if (d != null && a != null && a != d) mover(d, a)
+                                    },
+                                ) { cambio, dy -> cambio.consume(); corrida += dy }
+                            }.padding(Esp.x2),
+                        ) { Icono(entreno.ui.tema.Iconos.Mover, tenue = true) }
+                    }
+                }
+            }
+        }
     }
 }

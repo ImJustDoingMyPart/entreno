@@ -32,6 +32,12 @@ object Iconos {
     val Menos by lazy { lucide("minus", "M5 12h14") }
     /** `chevron-right` */
     val Siguiente by lazy { lucide("chevron-right", "m9 18 6-6-6-6") }
+    /** `chevron-down` */
+    val Abajo by lazy { lucide("chevron-down", "m6 9 6 6 6-6") }
+    /** `equal`: de acá se arrastra una fila */
+    val Mover by lazy { lucide("equal", "M5 9h14", "M5 15h14") }
+    /** `copy` */
+    val Duplicar by lazy { lucide("copy", "M10.0 8.0h10.0a2.0 2.0 0 0 1 2.0 2.0v10.0a2.0 2.0 0 0 1 -2.0 2.0h-10.0a2.0 2.0 0 0 1 -2.0 -2.0v-10.0a2.0 2.0 0 0 1 2.0 -2.0Z", "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2") }
     /** `circle` */
     val Pendiente by lazy { lucide("circle", "M2.0 12.0a10.0 10.0 0 1 0 20.0 0a10.0 10.0 0 1 0 -20.0 0") }
     /** `circle-check` */

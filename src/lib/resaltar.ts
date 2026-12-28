@@ -12,7 +12,7 @@ const D = String.raw`\d+(?:[.,]\d+)?`;
 const REGLAS: [TipoTramo, RegExp][] = [
   ['nota', /#.*/y],
   // Las variantes van como las series, en el color del texto: así "tempo 0-0-2" no se lee como reps.
-  ['series', /(?:sin\s+)?(?:cinto|cinturón|cinturon|pines|pausa|tempo(?:\s*\d+(?:-\d+)*)?|barra\s+alta|barra\s+baja|agarre\s+cerrado)/iy],
+  ['series', /(?:sin\s+)?(?:cinto|cinturón|cinturon|pines|bloques|pausa|tempo(?:\s*\d+(?:-\d+)*)?|barra\s+alta|barra\s+baja|agarre\s+cerrado)/iy],
   ['intensidad', new RegExp(String.raw`@(?:\s*${D}(?:\s*-\s*${D})?(?:\s*(?:%(?:\s*ref)?|kg))?)?`, 'iy')],
   ['intensidad', new RegExp(String.raw`(?:[+-]\s*)?${D}\s*(?:%(?:\s*ref)?|kg)`, 'iy')],
   ['series', /\d+(?=\s*x)/iy],

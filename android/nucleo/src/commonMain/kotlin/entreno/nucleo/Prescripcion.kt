@@ -127,7 +127,7 @@ object Notacion {
     }
 
     private const val VARIANTE =
-        """(sin\s+)?(cinto|cinturón|cinturon|pines|pausa|tempo\s*\d+(?:-\d+)+|barra\s+alta|barra\s+baja|agarre\s+cerrado)(?![a-záéíóúñ])"""
+        """(sin\s+)?(cinto|cinturón|cinturon|pines|bloques|pausa|tempo\s*\d+(?:-\d+)+|barra\s+alta|barra\s+baja|agarre\s+cerrado)(?![a-záéíóúñ])"""
     private val PRIMERA_VARIANTE = Regex("(?<![a-záéíóúñ])$VARIANTE", I)
     private val OTRA_VARIANTE = Regex("\\s*$VARIANTE", I)
 

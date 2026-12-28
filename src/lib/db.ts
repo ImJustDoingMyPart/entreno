@@ -27,7 +27,7 @@ export type Ejercicio = {
   calentarDesde?: number | null;
   archivado?: boolean;
   /** Las posturas de yoga van aparte en las listas. */
-  clase?: 'yoga' | null;
+  clase?: 'yoga' | 'estiramiento' | 'jiujitsu' | 'otro' | null;
   /** Cómo se hace, para leer antes de la serie. */
   indicaciones?: string | null;
   /** Solo en un básico: la combinación de la familia que da el registro general. Ausente, él mismo. */

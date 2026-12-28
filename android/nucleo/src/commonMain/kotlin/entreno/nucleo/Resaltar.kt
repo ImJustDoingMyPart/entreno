@@ -17,7 +17,7 @@ object Resaltar {
     private val REGLAS = listOf(
         TipoTramo.NOTA to Regex("""#.*"""),
         // Las variantes van como las series, en el color del texto: así "tempo 0-0-2" no se lee como reps.
-        TipoTramo.SERIES to Regex("""(?:sin\s+)?(?:cinto|cinturón|cinturon|pines|pausa|tempo(?:\s*\d+(?:-\d+)*)?|barra\s+alta|barra\s+baja|agarre\s+cerrado)""", I),
+        TipoTramo.SERIES to Regex("""(?:sin\s+)?(?:cinto|cinturón|cinturon|pines|bloques|pausa|tempo(?:\s*\d+(?:-\d+)*)?|barra\s+alta|barra\s+baja|agarre\s+cerrado)""", I),
         TipoTramo.INTENSIDAD to Regex("""@(?:\s*$D(?:\s*-\s*$D)?(?:\s*(?:%(?:\s*ref)?|kg))?)?""", I),
         TipoTramo.INTENSIDAD to Regex("""(?:[+-]\s*)?$D\s*(?:%(?:\s*ref)?|kg)""", I),
         TipoTramo.SERIES to Regex("""\d+(?=\s*x)""", I),

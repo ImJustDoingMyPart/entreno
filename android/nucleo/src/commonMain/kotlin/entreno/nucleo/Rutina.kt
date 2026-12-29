@@ -46,7 +46,7 @@ object Rutina {
                         s.copy(ejercicioId = id(s.ejercicioId))
                     })
                 },
-            )
+            ).let { Periodizacion.juntar(it)?.programa ?: it }
         }
         val ids = traidos.map { it.id }.toSet()
         return Suma(

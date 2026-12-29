@@ -88,12 +88,6 @@ class Acciones(
         return nuevo.copy(revisado = ciclo).also { d.guardarCambioDePrograma(it, ejercicios = ejercicios) }
     }
 
-    /** Un programa con una copia de cada día por semana pasa a tener semanas, con lo entrenado en su lugar. */
-    suspend fun juntarSemanas(j: Periodizacion.Juntado) {
-        val (sesiones, saltos) = Periodizacion.mudar(j, d.todasLasSesiones(), d.leerSaltos())
-        d.guardarCambioDePrograma(j.programa, sesiones = sesiones, saltos = saltos)
-    }
-
     suspend fun deshacerSalto(salto: Salto) = d.guardarSaltos(d.leerSaltos().filter { it.ts != salto.ts })
 
     private fun conSerie(s: Sesion, p: Sesiones.Paso, cambio: (entreno.nucleo.SerieRegistro) -> entreno.nucleo.SerieRegistro): Sesion {

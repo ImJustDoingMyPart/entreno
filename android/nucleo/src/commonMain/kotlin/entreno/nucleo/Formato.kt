@@ -52,6 +52,21 @@ object Formato {
         return if (o.peso == null || (o.segundos == true && corporal && o.peso == 0.0)) base else "$base → ${carga(o.peso, corporal)}"
     }
 
+    /**
+     * Las series de un ejercicio como se van a hacer, una línea por tanda de iguales: "3 × 5 @6 → 100 kg".
+     * Los drops, las miniseries y las de fatiga no cuentan: cuántas son se ve recién al hacerlas.
+     */
+    fun tandas(series: List<SerieRegistro>, corporal: Boolean): List<String> {
+        val tandas = mutableListOf<Pair<String, Int>>()
+        for (s in series) {
+            if (s.tipo != null) continue
+            val texto = objetivo(s.objetivo, corporal)
+            if (tandas.lastOrNull()?.first == texto) tandas[tandas.lastIndex] = texto to tandas.last().second + 1
+            else tandas.add(texto to 1)
+        }
+        return tandas.map { (texto, n) -> "$n × $texto" }
+    }
+
     fun reloj(seg: Double): String {
         val s = max(0L, jsRound(seg).toLong())
         val h = s / 3600

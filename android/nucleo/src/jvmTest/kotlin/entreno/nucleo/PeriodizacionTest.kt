@@ -112,6 +112,13 @@ class PeriodizacionTest {
     private fun dia(id: String, nombre: String, a: String, b: String) = Plantilla(id, nombre, listOf(Slot("$id-1", if (nombre.endsWith("1")) "sq" else "bp", a, false), Slot("$id-2", "x", b, false)))
 
     @Test
+    fun lasSeriesDelDiaSeCuentan() {
+        fun s(reps: Double, rpe: Double, tipo: TipoSerie? = null) = SerieRegistro(0, tipo, Objetivo(Rango(reps), false, rpe = Rango(rpe), peso = null), null)
+        assertEquals(listOf("3 × 5 @6"), Formato.tandas(List(3) { s(5.0, 6.0) }, false))
+        assertEquals(listOf("1 × 5 @8", "2 × 5 @6"), Formato.tandas(listOf(s(5.0, 8.0), s(5.0, 6.0), s(5.0, 6.0), s(5.0, 6.0, TipoSerie.DROP)), false))
+    }
+
+    @Test
     fun juntaLosDiasRepetidos() {
         val viejo = Programa("p", "P", true, listOf(dia("s1d1", "1.1", "3x5@6", "2x8"), dia("s1d2", "1.2", "3x5@6", "2x8"), dia("s2d1", "2.1", "3x5@7", "3x8"), dia("s2d2", "2.2", "3x5@7", "3x8")))
         val j = assertNotNull(Periodizacion.juntar(viejo))
@@ -124,10 +131,10 @@ class PeriodizacionTest {
         assertEquals(Salto("p", "s1d2", 50, 2, 1), sal[0])
         assertEquals(Salto("otro", "z", 60), sal[1])
         assertEquals(Triple("s1d1", 1, 2), Sesiones.siguiente(j.programa, ses, sal)!!.let { Triple(it.plantilla.id, it.semana, it.ciclo) })
-        assertEquals(true, j.porNombre)
         fun nombrado(vararg n: String) = Periodizacion.juntar(viejo.copy(plantillas = viejo.plantillas.mapIndexed { i, d -> d.copy(nombre = n[i]) }))!!
         assertEquals("Día 1", nombrado("Semana 1 - Día 1", "Semana 1 - Día 2", "Semana 2 - Día 1", "Semana 2 - Día 2").programa.plantillas[0].nombre)
-        nombrado("Pesado A", "Pesado B", "Liviano A", "Liviano B").let { assertEquals(false to "Pesado A", it.porNombre to it.programa.plantillas[0].nombre) }
+        // Sin semana y día en el nombre no se toca: puede ser un pesado y un liviano.
+        assertNull(Periodizacion.juntar(viejo.copy(plantillas = viejo.plantillas.mapIndexed { i, d -> d.copy(nombre = listOf("Pesado A", "Pesado B", "Liviano A", "Liviano B")[i]) })))
         // Una rotación común no se confunde con semanas.
         assertNull(Periodizacion.juntar(viejo.copy(plantillas = viejo.plantillas.take(2))))
         assertNull(Periodizacion.juntar(viejo.copy(plantillas = viejo.plantillas.take(2) + viejo.plantillas.take(2))))

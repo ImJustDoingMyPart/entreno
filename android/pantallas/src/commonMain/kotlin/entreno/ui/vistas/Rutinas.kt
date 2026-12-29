@@ -75,9 +75,7 @@ internal fun MenuRutina(e: Estado, id: String) {
         var t by remember(id) { mutableStateOf(p.nombre) }
         CampoTexto(t, { v -> t = v; if (v.isNotBlank()) e.cambiarRutina(id) { it.copy(nombre = v.trim()) } })
     }
-    val juntado = remember(p) { if (enUso) Periodizacion.juntar(p) else null }
-    if (juntado != null) JuntarSemanas(juntado) { e.hoja = null; e.juntarSemanas(juntado) }
-    else Column(verticalArrangement = Arrangement.spacedBy(Esp.x2)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Esp.x2)) {
         Numero("semanas del ciclo", (p.semanas ?: 1).toDouble(), 1.0) { v ->
             v?.toInt()?.takeIf { it in 1..Periodizacion.MAX_SEMANAS }?.let { n -> e.cambiarRutina(id) { it.copy(semanas = n.takeIf { n > 1 }) } }
         }

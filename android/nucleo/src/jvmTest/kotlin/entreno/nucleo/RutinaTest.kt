@@ -63,6 +63,14 @@ class RutinaTest {
     }
 
     @Test
+    fun laQueTraeUnaCopiaPorSemanaEntraConSemanas() {
+        val dias = (1..2).flatMap { w -> (1..2).map { d -> Plantilla("$w$d", "$w.$d", listOf(Slot("$w$d", "sq", "${w + 2}x5@$d", false))) } }
+        val s = Rutina.sumar(archivo(emptyList(), Programa("p", "P", true, dias)), enElTelefono, emptyList())
+        assertEquals(2, s.principal.semanas)
+        assertEquals(listOf("Día 1", "Día 2"), s.principal.plantillas.map { it.nombre })
+    }
+
+    @Test
     fun volverAOtra() {
         val l = listOf(prog("a"), prog("b", activo = false), prog("c", activo = false))
         assertEquals(mapOf("a" to false, "b" to true), Rutina.usar("b", l).associate { it.id to it.activo })

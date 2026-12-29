@@ -169,14 +169,6 @@ internal fun HojaSemana(total: Int, elegida: Int, toca: Int, alElegir: (Int) -> 
     Lista((1..total).toList()) { n -> Opcion(Eleccion("Semana $n", if (n == toca) "la que toca" else null, n == elegida) { alElegir(n) }) }
 }
 
-/** Para un programa con una copia de cada día por semana. Sale en el menú de Programa y, si no hay duda, en Hoy. */
-@Composable
-internal fun JuntarSemanas(j: Periodizacion.Juntado, alJuntar: () -> Unit) {
-    val dias = j.programa.plantillas.size
-    Texto("Este programa repite los mismos $dias días ${j.programa.semanas} veces. Se pueden juntar en $dias días con ${j.programa.semanas} semanas. Lo ya entrenado se conserva y seguís donde ibas.", Tipo.chico, tenue = true)
-    Boton("Juntar en semanas", alJuntar, Variante.PRIMARIO, icono = Iconos.Hecho, modifier = Modifier.fillMaxWidth())
-}
-
 /** Al empezar un ciclo: qué cargas conviene subir, con lo hecho en el que cerró. */
 @Composable
 internal fun CierreCiclo(e: Estado, p: Programa, ciclo: Int, l: List<Periodizacion.Subida>, ejercicios: Map<String, Ejercicio>) =

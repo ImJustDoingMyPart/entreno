@@ -34,11 +34,6 @@ fun PAvance() {
 
 @Composable
 fun PCierreCiclo() {
-    val dias = (1..2).flatMap { w -> (1..3).map { d -> entreno.nucleo.Plantilla("$w$d", "$w.$d", listOf(entreno.nucleo.Slot("$w$d", "e$d", "${w + 2}x5@8", false))) } }
-    Caja {
-        Texto("Los programas ahora tienen semanas", entreno.ui.tema.Tipo.titulo)
-        JuntarSemanas(Periodizacion.juntar(entreno.nucleo.Programa("p", "P", true, dias))!!) {}
-    }
     val ejs = listOf("Sentadilla", "Press militar").associateWith { Ejercicio(it, it, Nivel.BASICO, null, emptyList(), false, emptyMap(), null) }
     FormaCierre(2, listOf(Periodizacion.Subida("Sentadilla", null, 170.0, 175.0, 5.0), Periodizacion.Subida("Press militar", "s", null, null, 2.5)), ejs) {}
     FormaCierre(3, emptyList(), ejs) {}

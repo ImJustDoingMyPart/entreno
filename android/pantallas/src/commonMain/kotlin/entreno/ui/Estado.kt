@@ -165,6 +165,10 @@ class Estado(
     private var editado by mutableStateOf<Programa?>(null)
     private val escritura = Mutex()
 
+    init {
+        scope.launch { escritura.withLock { datos.juntarSemanas() } }
+    }
+
     @Composable
     fun programaEnEdicion(): Programa? {
         val todos by programas.collectAsState()
@@ -230,14 +234,6 @@ class Estado(
 
     /** Contesta el cierre de un ciclo: sube lo propuesto, o nada. */
     fun revisarCiclo(p: Programa, ciclo: Int, l: List<Periodizacion.Subida>) = hacer { editado = revisarCiclo(p, ciclo, l) }
-
-    fun juntarSemanas(j: Periodizacion.Juntado) {
-        editado = j.programa
-        deshacer = null
-        dia = 0
-        semana = 1
-        hacer { escritura.withLock { juntarSemanas(j) } }
-    }
 
     fun guardarEjercicio(x: Ejercicio) = guardarEjercicios(listOf(x))
 

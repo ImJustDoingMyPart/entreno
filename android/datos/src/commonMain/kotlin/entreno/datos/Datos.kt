@@ -15,6 +15,7 @@ import entreno.nucleo.MarchaEnCurso
 import entreno.nucleo.MetaCardio
 import entreno.nucleo.OpcionesPrograma
 import entreno.nucleo.PreferenciasCardio
+import entreno.nucleo.Periodizacion
 import entreno.nucleo.Programa
 import entreno.nucleo.Respaldo
 import entreno.nucleo.Rutina
@@ -129,6 +130,18 @@ class Datos(val room: BaseRoom) {
     suspend fun guardarDescanso(d: DescansoEnCurso?) =
         if (d == null) t.borrarAjuste("descanso") else t.poner(FilaAjuste("descanso", json.encodeToString(DescansoEnCurso.serializer(), d)))
 
+    /**
+     * Un programa guardado con una copia de cada día por semana pasa a tener semanas, con lo entrenado en su
+     * lugar. Se corre al abrir la app y al importar un respaldo.
+     */
+    suspend fun juntarSemanas() = room.withWriteTransaction {
+        for (p in todosLosProgramas()) {
+            val j = Periodizacion.juntar(p) ?: continue
+            val (sesiones, saltos) = Periodizacion.mudar(j, todasLasSesiones(), leerSaltos())
+            guardarCambioDePrograma(j.programa, sesiones = sesiones, saltos = saltos)
+        }
+    }
+
     /** Reemplaza todo con el contenido de un respaldo, en una sola transacción. */
     suspend fun importar(r: Respaldo) = room.withWriteTransaction {
         t.vaciarEjercicios(); t.vaciarProgramas(); t.vaciarSesiones(); t.vaciarEstres(); t.vaciarCarreras(); t.vaciarChequeos(); t.vaciarAjustes()
@@ -139,6 +152,7 @@ class Datos(val room: BaseRoom) {
         t.ponerCarreras(r.carreras.map(::filaCarrera))
         t.ponerChequeos(r.chequeos.map(::filaChequeo))
         t.ponerAjustes(r.ajustes.map { FilaAjuste(it.clave, it.valor.toString()) })
+        juntarSemanas()
     }
 
     /** Suma una rutina suelta ([Rutina]) a lo que hay, en una sola transacción. */

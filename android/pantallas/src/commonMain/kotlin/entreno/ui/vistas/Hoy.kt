@@ -83,12 +83,6 @@ fun Hoy(e: Estado) {
 
     for (a in h.avisos) AvisoCaja(a.texto, a.nivel == Estres.NivelAviso.ALTO)
 
-    val juntado = remember(h.programa) { Periodizacion.juntar(h.programa)?.takeIf { it.porNombre } }
-    if (juntado != null) Caja {
-        Texto("Los programas ahora tienen semanas", Tipo.titulo)
-        JuntarSemanas(juntado) { elegida = null; e.juntarSemanas(juntado) }
-    }
-
     h.subidas?.let { CierreCiclo(e, h.programa, h.ciclo!!, it, ejercicios) }
 
     val cal = h.calendario
@@ -182,8 +176,7 @@ internal fun NadaHoy(cal: Calendario.Estado, alEntrenar: () -> Unit) = Caja(dest
 @Composable
 private fun Previa(it: ItemSesion, ejercicios: Map<String, Ejercicio>) {
     val ej = ejercicios[it.ejercicioId]
-    val primera = it.series.firstOrNull()
-    val objetivo = primera?.let { s -> Formato.objetivo(s.objetivo, ej?.corporal ?: false) } ?: it.prescripcion
+    val objetivo = Formato.tandas(it.series, ej?.corporal ?: false).joinToString("\n").ifEmpty { it.prescripcion }
     val extra = when {
         it.series.any { s -> s.tipo == TipoSerie.DROP } -> " · dropset"
         it.series.any { s -> s.tipo == TipoSerie.MYO } -> " · myo-reps"

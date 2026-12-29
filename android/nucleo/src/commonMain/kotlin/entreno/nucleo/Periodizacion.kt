@@ -184,20 +184,15 @@ object Periodizacion {
 
     // --- Un programa con una copia de cada día por semana ---
 
-    class Juntado(
-        val programa: Programa,
-        val lugar: Map<String, Lugar>,
-        val slots: Map<String, String>,
-        /** Los nombres también dicen semana y día (2.1, "Semana 2 · Día 1"): no hay duda de que son semanas. */
-        val porNombre: Boolean,
-    )
+    class Juntado(val programa: Programa, val lugar: Map<String, Lugar>, val slots: Map<String, String>)
 
     private val SEMANA_Y_DIA = Regex("""(?:semana|sem|s)?\s*(\d+)\s*[.,:/·–-]?\s*(?:día|dia|d)?\s*(\d+)""", RegexOption.IGNORE_CASE)
     data class Lugar(val plantillaId: String, val nombre: String, val semana: Int)
 
     /**
-     * Si el programa son los mismos días repetidos semana tras semana (1.1, 1.2, 1.3, 2.1…), el mismo programa
-     * con esos días una sola vez. Null si los ejercicios no se repiten en el mismo orden.
+     * Si el programa son los mismos días repetidos semana tras semana y sus nombres lo dicen (1.1, 1.2, 2.1…,
+     * "Semana 2 · Día 1"), el mismo programa con esos días una sola vez. Sin los nombres no se toca: un día
+     * pesado y uno liviano con los mismos ejercicios son una rotación.
      */
     fun juntar(p: Programa): Juntado? {
         val ps = p.plantillas
@@ -205,12 +200,13 @@ object Periodizacion {
         fun forma(x: Plantilla) = x.slots.map { Triple(it.ejercicioId, it.superserie, it.opcional == true) }
         val dias = (2..ps.size / 2).firstOrNull { k -> ps.size % k == 0 && ps.size / k <= MAX_SEMANAS && ps.indices.all { forma(ps[it]) == forma(ps[it % k]) } } ?: return null
         val total = ps.size / dias
-        val porNombre = ps.indices.all { i ->
+        val dicenSemanaYDia = ps.indices.all { i ->
             SEMANA_Y_DIA.matchEntire(ps[i].nombre.trim())?.let { it.groupValues[1].toIntOrNull() == i / dias + 1 && it.groupValues[2].toIntOrNull() == i % dias + 1 } == true
         }
+        if (!dicenSemanaYDia) return null
         val nuevas = ps.take(dias).mapIndexed { d, base ->
             base.copy(
-                nombre = if (porNombre) "Día ${d + 1}" else base.nombre,
+                nombre = "Día ${d + 1}",
                 slots = base.slots.mapIndexed { j, s -> aplicar(s, List(total) { w -> ps[w * dias + d].slots[j].prescripcion }) },
             )
         }
@@ -220,7 +216,6 @@ object Periodizacion {
             p.copy(plantillas = nuevas, semanas = total),
             ps.indices.associate { ps[it].id to Lugar(nuevas[it % dias].id, nuevas[it % dias].nombre, it / dias + 1) },
             ps.indices.flatMap { i -> ps[i].slots.mapIndexed { j, s -> s.id to nuevas[i % dias].slots[j].id } }.toMap(),
-            porNombre,
         )
     }
 

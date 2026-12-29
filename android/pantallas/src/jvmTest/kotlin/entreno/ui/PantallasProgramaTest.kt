@@ -99,7 +99,7 @@ class PantallasProgramaTest {
         e.abierta.first { it != null }
         dibujar("34-play-postura") { Play(e) }
 
-        // La rutina con una copia de cada día por semana, juntada desde el menú, y después ya con semanas.
+        // La rutina con una copia de cada día por semana, que se junta sola en semanas.
         e.acciones.descartar()
         e.abierta.first { it == null }
         fun dia(w: Int, n: Int, s: String, r: String) = entreno.nucleo.Plantilla("w$w$n", "$w.$n", listOf(entreno.nucleo.Slot("w$w$n-a", p.plantillas[n - 1].slots[0].ejercicioId, s, false), entreno.nucleo.Slot("w$w$n-b", silla.id, r, false)))
@@ -107,8 +107,8 @@ class PantallasProgramaTest {
         d.guardar(largo)
         e.guardarPrograma(largo)
         e.programas.first { l -> l.any { it.plantillas.size == 6 } }
-        dibujar("35-hoja-menu-juntar") { CuerpoHoja { MenuRutina(e, e.programas.value.first { it.activo }.id) } }
-        e.juntarSemanas(entreno.nucleo.Periodizacion.juntar(largo)!!)
+        d.juntarSemanas()
+        e.guardarPrograma(entreno.nucleo.Periodizacion.juntar(largo)!!.programa)
         e.programas.first { l -> l.any { it.semanas == 3 } }
         e.semana = 2
         dibujar("36-programa-semanas") { Programa(e) }

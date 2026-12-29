@@ -94,7 +94,7 @@ class AccionesTest {
             d.guardarEjercicios(listOf(ej("sq"), ej("bp")))
             d.guardar(viejo)
             entrenar()
-            a.juntarSemanas(Periodizacion.juntar(viejo)!!)
+            d.juntarSemanas()
             assertEquals("Día 2 s1 c1", toca())
             assertEquals("Día 1 · semana 1", d.todasLasSesiones().single().nombre)
             entrenar()

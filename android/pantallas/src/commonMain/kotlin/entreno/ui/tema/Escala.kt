@@ -1,5 +1,6 @@
 package entreno.ui.tema
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -58,12 +59,6 @@ object Alto {
     val muestra = 760.dp
 }
 
-/** Duraciones en milisegundos. */
-object Dur {
-    const val corta = 150
-    const val hoja = 250
-}
-
 /** Los glifos: 16 en botones y renglones (`size-4` de la maqueta), 20 sueltos y en la barra (`size-5`). */
 object TamIcono {
     val chico = 16.dp
@@ -90,6 +85,8 @@ object Opacidad {
     const val velo = 0.5f
     /** El fondo de la fila actual: un lavado del primario. */
     const val lavado = 0.07f
+    /** El velo sobre lo que se está apretando. */
+    const val pulsado = 0.12f
 }
 
 @Immutable
@@ -140,5 +137,11 @@ object Tema {
 
 @Composable
 fun ConTema(fuente: FontFamily = FontFamily.Default, oscuro: Boolean = isSystemInDarkTheme(), contenido: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalColores provides if (oscuro) Oscuro else Claro, LocalFuente provides fuente, content = contenido)
+    val colores = if (oscuro) Oscuro else Claro
+    CompositionLocalProvider(
+        LocalColores provides colores,
+        LocalFuente provides fuente,
+        LocalIndication provides Pulsacion(colores.texto),
+        content = contenido,
+    )
 }

@@ -1,5 +1,7 @@
 package entreno.ui.vistas
 
+import entreno.ui.piezas.Aparece
+import entreno.ui.piezas.Relevo
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -85,11 +87,10 @@ internal fun kilosDelDia(p: Programa, dia: Plantilla, semana: Int?, ejercicios: 
 /** Lo que se acaba de quitar y el botón para volver. */
 @Composable
 internal fun FilaDeshacer(e: Estado) {
-    val x = e.deshacer ?: return
-    Acciones {
+    Aparece(e.deshacer) { x -> Acciones {
         Texto(x.que, Tipo.chico, tenue = true, modifier = Modifier.weight(1f))
         Boton("Deshacer", { e.volverAtras() }, chico = true, icono = Iconos.Deshacer)
-    }
+    } }
 }
 
 /** El programa activo: un día por pestaña y sus ejercicios. */
@@ -125,8 +126,10 @@ fun Programa(e: Estado) {
     ElegirSemana(e, p)
     val semana = e.semanaDe(p)
     val kilos = remember(p, dia, semana, ejercicios, sesiones, ajustes) { kilosDelDia(p, dia, semana, ejercicios, sesiones, ajustes, e.ahora()) }
-    if (dia.slots.isNotEmpty()) DiaDelPrograma(dia, semana, ejercicios, kilos, { e.ir(Destino.Slot(dia.id, it)) }) { de, a -> e.cambiarPrograma { it.conDia(dia.id) { d -> d.copy(slots = Orden.mover(d.slots, de, a)) } } }
-    else Texto("Este día todavía no tiene ejercicios.", Tipo.chico, tenue = true)
+    Relevo(Triple(dia, semana, kilos), { (d, s, _) -> d.id to s }) { (d, s, k) ->
+        if (d.slots.isNotEmpty()) DiaDelPrograma(d, s, ejercicios, k, { e.ir(Destino.Slot(d.id, it)) }) { de, a -> e.cambiarPrograma { it.conDia(d.id) { x -> x.copy(slots = Orden.mover(x.slots, de, a)) } } }
+        else Texto("Este día todavía no tiene ejercicios.", Tipo.chico, tenue = true)
+    }
     FilaDeshacer(e)
     Boton("Agregar ejercicios", { e.elegidos = emptyList(); e.ir(Destino.Elegir(dia.id)) }, icono = Iconos.Mas, modifier = Modifier.fillMaxWidth())
 }

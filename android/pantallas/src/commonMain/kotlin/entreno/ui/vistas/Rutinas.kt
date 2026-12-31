@@ -1,5 +1,6 @@
 package entreno.ui.vistas
 
+import entreno.ui.piezas.Aparece
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -91,7 +92,7 @@ internal fun MenuRutina(e: Estado, id: String) {
     Boton("Duplicar", { e.hoja = null; e.agregarRutina(p.duplicada(), usar = false) }, icono = Iconos.Duplicar, modifier = Modifier.fillMaxWidth())
     if (!enUso) {
         Boton(if (borrando) "Sí, borrarla" else "Borrar", { if (borrando) { e.hoja = null; e.borrarRutina(id) } else borrando = true }, Variante.PELIGRO, icono = Iconos.Cerrar, modifier = Modifier.fillMaxWidth())
-        if (borrando) Texto("No se puede deshacer. Lo que entrenaste con ella queda en el historial.", Tipo.chico, tenue = true)
+        Aparece(borrando) { Texto("No se puede deshacer. Lo que entrenaste con ella queda en el historial.", Tipo.chico, tenue = true) }
     }
 }
 

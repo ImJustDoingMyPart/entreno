@@ -1,5 +1,7 @@
 package entreno.ui.vistas
 
+import entreno.ui.piezas.Aparece
+import entreno.ui.piezas.Relevo
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -95,18 +97,20 @@ fun EnCurso(
     // Lo hecho: los pasos terminados más lo que va del actual.
     val hecho = pasos.take(maxOf(0, pos.paso)).sumOf { it.segundos ?: 0 } + pos.transcurrido
     Barra(if (total > 0) hecho.toFloat() / total else 0f)
-    if (pos.terminada) {
-        Caja(destacada = true) { Texto("Terminaste.", Tipo.titulo) }
-    } else if (pos.extra) {
-        CajaExtra(pos)
-    } else {
-        CajaPaso(pasos[pos.paso], pos)
-        val siguen = Cardio.siguientes(pasos, pos.paso, SIGUEN)
-        if (siguen.isNotEmpty()) Seccion("Sigue") {
-            Grupo(siguen) { p -> FilaLista("${Cardio.titulo(p)} · ${p.segundos?.let(Cardio::duracion) ?: "abierto"}", Cardio.detalle(p.paso, conDuracion = false).ifEmpty { null }) }
+    Relevo(pos, { Triple(it.terminada, it.extra, it.paso) }) { pos ->
+        if (pos.terminada) {
+            Caja(destacada = true) { Texto("Terminaste.", Tipo.titulo) }
+        } else if (pos.extra) {
+            CajaExtra(pos)
+        } else {
+            CajaPaso(pasos[pos.paso], pos)
+            val siguen = Cardio.siguientes(pasos, pos.paso, SIGUEN)
+            if (siguen.isNotEmpty()) Seccion("Sigue") {
+                Grupo(siguen) { p -> FilaLista("${Cardio.titulo(p)} · ${p.segundos?.let(Cardio::duracion) ?: "abierto"}", Cardio.detalle(p.paso, conDuracion = false).ifEmpty { null }) }
+            }
         }
     }
-    if (deshacer) Fila {
+    Aparece(deshacer) { Fila {
         Texto(
             when (ultimo) {
                 TipoEvento.CORTAR -> "Cortaste."
@@ -115,7 +119,7 @@ fun EnCurso(
             },
             Tipo.chico, tenue = true, modifier = Modifier.weight(1f))
         Boton("Deshacer", alDeshacer, Variante.PRIMARIO, chico = true, icono = Iconos.Deshacer)
-    }
+    } }
     if (!pos.terminada && pos.extra) {
         Boton(if (pos.enPausa) "Seguir" else "Pausar", alPausar, modifier = Modifier.fillMaxWidth(), icono = if (pos.enPausa) Iconos.Empezar else null)
         Boton("Terminar", alTerminar, Variante.PRIMARIO, icono = Iconos.Hecho, modifier = Modifier.fillMaxWidth())

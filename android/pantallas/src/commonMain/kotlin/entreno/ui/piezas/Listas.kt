@@ -1,5 +1,7 @@
 package entreno.ui.piezas
 
+import androidx.compose.animation.core.animateFloatAsState
+import entreno.ui.tema.Mov
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -57,7 +59,7 @@ fun Seccion(rotulo: String, modifier: Modifier = Modifier, contenido: @Composabl
 @Composable
 fun <T> Grupo(items: List<T>, modifier: Modifier = Modifier, fila: @Composable (T) -> Unit) {
     val c = Tema.c
-    Column(modifier.fillMaxWidth().clip(Radio.lg).background(c.caja).border(Alto.borde, c.borde, Radio.lg)) {
+    Column(modifier.fillMaxWidth().acomoda().clip(Radio.lg).background(c.caja).border(Alto.borde, c.borde, Radio.lg)) {
         items.forEachIndexed { i, x ->
             if (i > 0) Separador()
             fila(x)
@@ -82,7 +84,7 @@ fun FilaLista(
     final: @Composable () -> Unit = {},
 ) {
     var m = modifier.fillMaxWidth()
-    if (actual) m = m.background(Tema.c.primario.copy(alpha = Opacidad.lavado))
+    m = m.background(suave(Tema.c.primario.copy(alpha = if (actual) Opacidad.lavado else 0f)))
     if (alTocar != null) m = m.clickable(onClick = alTocar)
     Row(
         m.heightIn(min = Alto.control).padding(horizontal = Esp.x3, vertical = Esp.x2),
@@ -169,7 +171,7 @@ fun <T> ListaOrdenable(items: List<T>, clave: (T) -> Any, alMover: (de: Int, a: 
     var corrida by remember { mutableFloatStateOf(0f) }
     val mover by rememberUpdatedState(alMover)
     val hasta = llevada?.takeIf { it in altos.indices }?.let { destino(altos, it, corrida) }
-    Column(Modifier.fillMaxWidth().clip(Radio.lg).background(c.caja).border(Alto.borde, c.borde, Radio.lg)) {
+    Column(Modifier.fillMaxWidth().acomoda().clip(Radio.lg).background(c.caja).border(Alto.borde, c.borde, Radio.lg)) {
         items.forEachIndexed { i, x ->
             key(clave(x)) {
                 val indice by rememberUpdatedState(i)
@@ -181,8 +183,10 @@ fun <T> ListaOrdenable(items: List<T>, clave: (T) -> Any, alMover: (de: Int, a: 
                     i in hasta until de -> altos[de].toFloat()
                     else -> 0f
                 }
+                // Las vecinas se corren suave; al soltar, la lista ya cambió y no queda nada que recorrer.
+                val lugar by animateFloatAsState(corre, if (de == null || i == de) Mov.quieto() else Mov.acomodo())
                 Column(
-                    Modifier.zIndex(if (i == de) 1f else 0f).graphicsLayer { translationY = corre }
+                    Modifier.zIndex(if (i == de) 1f else 0f).graphicsLayer { translationY = if (de == null || i == de) corre else lugar }
                         .background(if (i == de) c.apagado else c.caja).onSizeChanged { if (i in altos.indices) altos[i] = it.height },
                 ) {
                     if (i > 0) Separador()

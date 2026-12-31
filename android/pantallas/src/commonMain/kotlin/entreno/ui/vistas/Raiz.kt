@@ -1,5 +1,7 @@
 package entreno.ui.vistas
 
+import entreno.ui.piezas.Aparece
+import entreno.ui.tema.Mov
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,7 +54,11 @@ fun Raiz(e: Estado) {
                     backStack = e.pila,
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                     onBack = { e.volver() },
-                    entryProvider = { d -> NavEntry(d) { Pantalla(e, d) } },
+                    entryProvider = { d -> NavEntry(d, metadata = mapOf(PESTANA to (d is Destino.Raiz))) { Pantalla(e, d) } },
+                    // Cambiar de pestaña es un relevo; entrar y volver corren la pantalla.
+                    transitionSpec = { if (targetState.entries.last().metadata[PESTANA] == true) Mov.relevo() else Mov.adelante() },
+                    popTransitionSpec = { Mov.atras() },
+                    predictivePopTransitionSpec = { Mov.atras() },
                 )
                 Separador()
                 Fila(Modifier.fillMaxWidth().padding(Esp.x2)) {
@@ -68,10 +74,12 @@ fun Raiz(e: Estado) {
             }
             val hoja = e.hoja
             NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = hoja != null, onBackCompleted = { e.hoja = null })
-            Hoja(hoja != null, { e.hoja = null }) { hoja?.invoke(this) }
+            Hoja(hoja) { e.hoja = null }
         }
     }
 }
+
+private const val PESTANA = "pestana"
 
 /** Una pantalla de la pila, con el mensaje de error arriba y desplazable. */
 @Composable
@@ -83,7 +91,7 @@ private fun Pantalla(e: Estado, d: Destino) {
     }
     Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(Esp.x4)) {
         Pila {
-            e.mensaje?.let { m ->
+            Aparece(e.mensaje) { m ->
                 AvisoCaja(m)
                 Boton("Entendido", { e.mensaje = null }, Variante.PLANO, chico = true, icono = Iconos.Cerrar)
             }

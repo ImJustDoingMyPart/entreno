@@ -15,6 +15,8 @@ class EscalaTest {
     private val sueltos = Regex("""\d(\.\d+)?\.(dp|sp)\b|Color\(0x""")
     private val material = Regex("""import androidx\.compose\.material3?\.""")
 
+    private val movimiento = Regex("""\b(tween|spring|snap|keyframes|CubicBezierEasing)\s*(<[^>]*>)?\(""")
+
     private fun fuentes() = raiz.walkTopDown().filter { it.extension == "kt" }.toList()
 
     @Test
@@ -26,6 +28,15 @@ class EscalaTest {
             f.readLines().mapIndexedNotNull { i, l -> if (sueltos.containsMatchIn(l.substringBefore("//"))) "${f.relativeTo(raiz)}:${i + 1}: ${l.trim()}" else null }
         }
         if (malos.isNotEmpty()) fail("valores sueltos fuera de ui/tema (van como token en Escala.kt):\n" + malos.joinToString("\n"))
+    }
+
+    /** Las duraciones y curvas son de la escala: una animación nueva sale de `Mov`. */
+    @Test
+    fun sinMovimientoSuelto() {
+        val malos = fuentes().filter { "/ui/tema/" !in it.path }.flatMap { f ->
+            f.readLines().mapIndexedNotNull { i, l -> if (movimiento.containsMatchIn(l.substringBefore("//"))) "${f.relativeTo(raiz)}:${i + 1}: ${l.trim()}" else null }
+        }
+        if (malos.isNotEmpty()) fail("animaciones armadas fuera de ui/tema (van en Movimiento.kt):\n" + malos.joinToString("\n"))
     }
 
     @Test

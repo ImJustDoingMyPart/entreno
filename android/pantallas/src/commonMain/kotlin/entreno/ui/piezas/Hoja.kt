@@ -1,11 +1,8 @@
 package entreno.ui.piezas
 
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -25,7 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import entreno.ui.tema.Alto
-import entreno.ui.tema.Dur
+import entreno.ui.tema.Mov
 import entreno.ui.tema.Esp
 import entreno.ui.tema.Opacidad
 import entreno.ui.tema.Radio
@@ -36,7 +33,7 @@ import entreno.ui.tema.Tema
 fun CuerpoHoja(modifier: Modifier = Modifier, contenido: @Composable ColumnScope.() -> Unit) {
     val c = Tema.c
     Column(
-        modifier.fillMaxWidth().clip(Radio.hoja).background(c.hoja)
+        modifier.fillMaxWidth().acomoda().clip(Radio.hoja).background(c.hoja)
             // Un toque dentro de la hoja no la cierra.
             .clickable(remember { MutableInteractionSource() }, indication = null) {},
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -52,19 +49,31 @@ fun CuerpoHoja(modifier: Modifier = Modifier, contenido: @Composable ColumnScope
 
 /**
  * La hoja que sube desde abajo, sobre toda la pantalla: se pone como último hijo de un `Box` que la
- * ocupe. Se cierra tocando el velo; el gesto de atrás lo conecta quien la usa.
+ * ocupe. Está abierta mientras haya `contenido`; al cerrarse baja mostrando el último. Se cierra tocando
+ * el velo; el gesto de atrás lo conecta quien la usa.
  */
 @Composable
-fun Hoja(abierta: Boolean, alCerrar: () -> Unit, contenido: @Composable ColumnScope.() -> Unit) {
-    AnimatedVisibility(abierta, enter = fadeIn(tween(Dur.hoja)), exit = fadeOut(tween(Dur.hoja))) {
+fun Hoja(contenido: (@Composable ColumnScope.() -> Unit)?, alCerrar: () -> Unit) {
+    val abierta = contenido != null
+    val ultimo = remember { mutableListOf<@Composable ColumnScope.() -> Unit>() }
+    if (contenido != null) {
+        ultimo.clear()
+        ultimo += contenido
+    }
+    AnimatedVisibility(abierta, enter = Mov.veloEntra, exit = Mov.veloSale) {
         Box(
             Modifier.fillMaxSize().background(Tema.c.velo.copy(alpha = Opacidad.velo))
                 .clickable(remember { MutableInteractionSource() }, indication = null, onClick = alCerrar),
         )
     }
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
-        AnimatedVisibility(abierta, enter = slideInVertically(tween(Dur.hoja)) { it }, exit = slideOutVertically(tween(Dur.hoja)) { it }) {
-            CuerpoHoja(contenido = contenido)
+        AnimatedVisibility(abierta, enter = Mov.hojaSube, exit = Mov.hojaBaja) {
+            // Mientras baja ya no responde: un segundo toque repetiría la acción.
+            CuerpoHoja(if (abierta) Modifier else Modifier.sinToques()) { ultimo.firstOrNull()?.invoke(this) }
         }
     }
+}
+
+private fun Modifier.sinToques() = pointerInput(Unit) {
+    awaitPointerEventScope { while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() } }
 }

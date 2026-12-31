@@ -1,5 +1,7 @@
 package entreno.ui.vistas
 
+import entreno.ui.piezas.Relevo
+import entreno.ui.piezas.Aparece
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -86,6 +88,7 @@ val laminas = listOf(
     Lamina("36-cierre-de-ciclo") { PCierreCiclo() },
     Lamina("37-series-mixtas") { PMixtas() },
     Lamina("38-dias-fijos") { PDiasFijos() },
+    Lamina("39-movimiento") { LaminaMovimiento() },
 )
 
 @Composable
@@ -256,4 +259,16 @@ private fun LaminaAjustes() {
         CampoTexto(nombre, { nombre = it })
     }
     Box(Modifier.fillMaxWidth()) { Texto("Versión 0.1", Tipo.chico, tenue = true) }
+}
+
+/** Lo que se mueve, para verlo a mano: lo que aparece, lo que se releva y la barra. */
+@Composable
+private fun LaminaMovimiento() {
+    var si by remember { mutableStateOf(false) }
+    var n by remember { mutableStateOf(1) }
+    Boton(if (si) "Plegar" else "Desplegar", { si = !si }, icono = Iconos.Mas)
+    Aparece(si) { Caja { Texto("Esto hizo lugar para entrar.") } }
+    Boton("Siguiente", { n = n % 3 + 1 }, icono = Iconos.Siguiente)
+    Relevo(n, { it }) { x -> Caja { Texto("Serie $x", Tipo.titulo) } }
+    Barra(n / 3f)
 }

@@ -1,5 +1,8 @@
 package entreno.ui.piezas
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.runtime.getValue
+import entreno.ui.tema.Mov
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -102,8 +105,9 @@ fun Pestana(texto: String, icono: ImageVector, activa: Boolean, alTocar: () -> U
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Esp.x1),
     ) {
-        Icono(icono, tenue = !activa)
-        Texto(texto, Tipo.rotulo, tenue = !activa)
+        val tinta = suave(if (activa) Tema.c.texto else Tema.c.textoApagado)
+        Icono(icono, color = tinta)
+        Texto(texto, Tipo.rotulo, color = tinta)
     }
 }
 
@@ -111,7 +115,7 @@ fun Pestana(texto: String, icono: ImageVector, activa: Boolean, alTocar: () -> U
 @Composable
 fun Caja(modifier: Modifier = Modifier, destacada: Boolean = false, alTocar: (() -> Unit)? = null, contenido: @Composable ColumnScope.() -> Unit) {
     val c = Tema.c
-    var m = modifier.fillMaxWidth().clip(Radio.lg).background(c.caja).border(Alto.borde, if (destacada) c.texto else c.borde, Radio.lg)
+    var m = modifier.fillMaxWidth().acomoda().clip(Radio.lg).background(c.caja).border(Alto.borde, if (destacada) c.texto else c.borde, Radio.lg)
     if (alTocar != null) m = m.clickable(onClick = alTocar)
     Column(m.padding(Esp.x4), verticalArrangement = Arrangement.spacedBy(Esp.x2), content = contenido)
 }
@@ -120,7 +124,7 @@ fun Caja(modifier: Modifier = Modifier, destacada: Boolean = false, alTocar: (()
 @Composable
 fun Renglon(modifier: Modifier = Modifier, alTocar: (() -> Unit)? = null, marcado: Boolean = false, contenido: @Composable RowScope.() -> Unit) {
     var m = modifier.fillMaxWidth().clip(Radio.md)
-    if (marcado) m = m.background(Tema.c.apagado)
+    m = m.background(suave(if (marcado) Tema.c.apagado else Tema.c.apagado.copy(alpha = 0f)))
     if (alTocar != null) m = m.clickable(onClick = alTocar)
     Row(m.heightIn(min = Alto.controlChico).padding(horizontal = Esp.x2, vertical = Esp.x1), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Esp.x2), content = contenido)
 }
@@ -195,11 +199,11 @@ fun Segmentado(opciones: List<String>, elegida: Int?, alElegir: (Int?) -> Unit, 
             val si = i == elegida
             Box(
                 Modifier.weight(1f).height(Alto.controlChico).clip(Radio.sm)
-                    .background(if (si) c.primario else Color.Transparent)
+                    .background(suave(if (si) c.primario else c.primario.copy(alpha = 0f)))
                     .clickable { alElegir(if (si) null else i) },
                 contentAlignment = Alignment.Center,
             ) {
-                BasicText(o, style = (if (si) Tipo.fuerte else Tipo.chico).copy(color = if (si) c.textoPrimario else c.textoApagado, fontFamily = Tema.fuente))
+                BasicText(o, style = (if (si) Tipo.fuerte else Tipo.chico).copy(color = suave(if (si) c.textoPrimario else c.textoApagado), fontFamily = Tema.fuente))
             }
         }
     }
@@ -228,8 +232,9 @@ fun CampoTexto(texto: String, alCambiar: (String) -> Unit, modifier: Modifier = 
 @Composable
 fun Barra(fraccion: Float, modifier: Modifier = Modifier) {
     val c = Tema.c
+    val llena by animateFloatAsState(fraccion.coerceIn(0f, 1f), Mov.acomodo())
     Box(modifier.fillMaxWidth().height(Alto.barra).clip(Radio.lleno).background(c.apagado)) {
-        Box(Modifier.fillMaxWidth(fraccion.coerceIn(0f, 1f)).height(Alto.barra).clip(Radio.lleno).background(c.texto))
+        Box(Modifier.fillMaxWidth(llena).height(Alto.barra).clip(Radio.lleno).background(c.texto))
     }
 }
 

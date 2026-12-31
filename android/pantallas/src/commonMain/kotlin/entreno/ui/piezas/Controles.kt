@@ -3,7 +3,6 @@ package entreno.ui.piezas
 import entreno.ui.tema.Opacidad
 import androidx.compose.ui.draw.alpha
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -39,7 +38,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import entreno.ui.tema.Alto
-import entreno.ui.tema.Dur
+import entreno.ui.tema.Mov
 import entreno.ui.tema.Esp
 import entreno.ui.tema.Radio
 import entreno.ui.tema.TamIcono
@@ -65,7 +64,7 @@ fun Pestanas(opciones: List<String>, elegida: Int, alElegir: (Int) -> Unit, modi
                     Column(
                         Modifier.widthIn(min = minimo).heightIn(min = if (detalles == null) Alto.controlChico else Alto.control).clip(Radio.md)
                             .onPlaced { lugares[i] = it.positionInParent().x.toInt() }
-                            .background(if (si) c.fondo else Color.Transparent)
+                            .background(suave(if (si) c.fondo else c.fondo.copy(alpha = 0f)))
                             .clickable { alElegir(i) }.padding(horizontal = Esp.x2),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
@@ -89,7 +88,7 @@ fun Ficha(texto: String, marca: Marca, alTocar: () -> Unit) {
     val c = Tema.c
     Box(
         Modifier.heightIn(min = Alto.controlChico).clip(Radio.lleno)
-            .background(when (marca) { Marca.SI -> c.primario; Marca.MEDIA -> c.apagado; Marca.NO -> Color.Transparent })
+            .background(suave(when (marca) { Marca.SI -> c.primario; Marca.MEDIA -> c.apagado; Marca.NO -> c.primario.copy(alpha = 0f) }))
             .border(Alto.borde, when (marca) { Marca.SI -> c.primario; Marca.MEDIA -> c.textoApagado; Marca.NO -> c.borde }, Radio.lleno)
             .clickable(onClick = alTocar).padding(horizontal = Esp.x3),
         contentAlignment = Alignment.Center,
@@ -109,7 +108,7 @@ fun DiasSemana(elegidos: List<Int>, alCambiar: (List<Int>) -> Unit) {
         for (d in 1..7) {
             val si = d in elegidos
             Box(
-                Modifier.weight(1f).height(Alto.control).clip(Radio.md).background(if (si) c.primario else c.apagado)
+                Modifier.weight(1f).height(Alto.control).clip(Radio.md).background(suave(if (si) c.primario else c.apagado))
                     .toggleable(si, role = Role.Checkbox) { alCambiar((if (si) elegidos - d else elegidos + d).sorted()) },
                 contentAlignment = Alignment.Center,
             ) { Texto(entreno.nucleo.Calendario.CORTOS[d - 1], Tipo.chico, color = if (si) c.textoPrimario else c.textoApagado) }
@@ -148,15 +147,15 @@ fun Insignia(texto: String, modifier: Modifier = Modifier, contorno: Boolean = f
 fun Interruptor(rotulo: String, si: Boolean, alCambiar: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     val c = Tema.c
     val margen = (Alto.interruptorAlto - Alto.perilla) / 2
-    val x by animateDpAsState(if (si) Alto.interruptorAncho - Alto.perilla - margen else margen, tween(Dur.corta))
+    val x by animateDpAsState(if (si) Alto.interruptorAncho - Alto.perilla - margen else margen, Mov.estado())
     Row(
         modifier.fillMaxWidth().clip(Radio.md).toggleable(si, role = Role.Switch, onValueChange = alCambiar).padding(vertical = Esp.x2),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Esp.x3),
     ) {
         Texto(rotulo, modifier = Modifier.weight(1f))
-        Box(Modifier.size(Alto.interruptorAncho, Alto.interruptorAlto).clip(Radio.lleno).background(if (si) c.primario else c.apagado), contentAlignment = Alignment.CenterStart) {
-            Box(Modifier.offset(x = x).size(Alto.perilla).clip(Radio.lleno).background(if (si) c.textoPrimario else c.textoApagado))
+        Box(Modifier.size(Alto.interruptorAncho, Alto.interruptorAlto).clip(Radio.lleno).background(suave(if (si) c.primario else c.apagado)), contentAlignment = Alignment.CenterStart) {
+            Box(Modifier.offset(x = x).size(Alto.perilla).clip(Radio.lleno).background(suave(if (si) c.textoPrimario else c.textoApagado)))
         }
     }
 }

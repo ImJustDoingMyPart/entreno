@@ -1,5 +1,6 @@
 package entreno.ui.vistas
 
+import entreno.ui.piezas.Aparece
 import entreno.ui.piezas.Acciones
 import entreno.ui.piezas.Insignia
 import entreno.ui.piezas.Item
@@ -81,6 +82,9 @@ fun Hoy(e: Estado) {
         return
     }
 
+    // La tarjeta sale entera: sin la vista previa se estiraría apenas aparece.
+    if (previa == null) return
+
     for (a in h.avisos) AvisoCaja(a.texto, a.nivel == Estres.NivelAviso.ALTO)
 
     h.subidas?.let { CierreCiclo(e, h.programa, h.ciclo!!, it, ejercicios) }
@@ -142,7 +146,7 @@ fun Hoy(e: Estado) {
 /** Lo último que se salteó, mientras sea lo último que pasó. */
 @Composable
 private fun Deshecho(e: Estado, h: Acciones.Hoy) {
-    h.salto?.let { s ->
+    Aparece(h.salto) { s ->
         val nombre = h.programa.plantillas.find { it.id == s.plantillaId }?.nombre ?.let { Periodizacion.nombre(it, s.semana) } ?: "un día"
         Fila {
             Texto("Salteaste $nombre.", Tipo.chico, tenue = true)

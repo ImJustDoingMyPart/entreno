@@ -1,5 +1,7 @@
 package entreno.ui.vistas
 
+import entreno.ui.piezas.Aparece
+import entreno.ui.piezas.Relevo
 import entreno.ui.piezas.Acciones
 import entreno.ui.piezas.Segmentado
 import entreno.ui.piezas.Icono
@@ -94,6 +96,8 @@ fun Play(e: Estado) {
 
     val s = abierta
     if (s == null) {
+        // Al cerrarla, esta pantalla todavía se está yendo: no tiene nada que anunciar.
+        if (e.vista != Vista.PLAY) return
         Texto("No hay ninguna sesión en curso.", tenue = true)
         Boton("Ir a Hoy", { e.vista = Vista.HOY }, icono = Iconos.Hoy)
         return
@@ -116,7 +120,7 @@ fun Play(e: Estado) {
     }
     Barra(if (pasos.isEmpty()) 0f else hechas.toFloat() / pasos.size)
 
-    if (cerrando) {
+    Aparece(cerrando) {
         var descartando by remember { mutableStateOf(false) }
         val sinRegistrar = pasos.count { Sesiones.serie(s, it).hecho == null }
         Caja {
@@ -131,7 +135,7 @@ fun Play(e: Estado) {
     }
 
     // ─── Descanso ───
-    descanso?.let { d ->
+    Aparece(descanso) { d ->
         val resta = (d.fin - ahora) / 1000.0
         Caja(destacada = true) {
             Fila {
@@ -152,10 +156,10 @@ fun Play(e: Estado) {
 
     // ─── La serie actual, o la tanda entera si va encadenada ───
     val tanda = paso?.let { Sesiones.tandaDe(s, it) }
-    if (tanda != null) {
-        TarjetaTanda(e, s, tanda, destacada = descanso == null, alAnotar = { cursor = null })
-    } else {
-        Caja { Texto("No quedan series pendientes."); Boton("Terminar", { cerrando = true }, Variante.PRIMARIO) }
+    // La sesión viaja con la tanda: la que se está yendo se sigue dibujando con la suya.
+    Relevo(s to tanda, { (x, t) -> x.id to t?.pasos }) { (x, t) ->
+        if (t != null) TarjetaTanda(e, x, t, destacada = descanso == null, alAnotar = { cursor = null })
+        else Caja { Texto("No quedan series pendientes."); Boton("Terminar", { cerrando = true }, Variante.PRIMARIO) }
     }
 
     // ─── Todas las series, en orden ───

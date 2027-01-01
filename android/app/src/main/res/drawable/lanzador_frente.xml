@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Generado por pantallas/glifos.py: la mancuerna de icono.xml en la zona segura de un ícono adaptativo. -->
+<!-- Generado por pantallas/glifos.py: la marca en la zona segura de un ícono adaptativo. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <group android:translateX="24" android:translateY="24" android:scaleX="2.5" android:scaleY="2.5">
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" />
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="m2.5 21.5 1.4-1.4" />
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="m20.1 3.9 1.4-1.4" />
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" />
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="m9.6 14.4 4.8-4.8" />
+    <group android:translateX="25.84" android:translateY="25.84" android:scaleX="0.22" android:scaleY="0.22">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M50 58A14 14 0 0 1 78 58V124.52L50 138.96ZM50 197.46L78 183.02V198A14 14 0 0 1 50 198ZM93 58A14 14 0 0 1 121 58V102.36L93 116.79ZM93 175.29L121 160.86V198A14 14 0 0 1 93 198ZM135 58A14 14 0 0 1 163 58V80.71L135 95.14ZM135 153.64L163 139.21V198A14 14 0 0 1 135 198ZM178 58A14 14 0 0 1 206 58V58.54L178 72.98ZM178 131.48L206 117.04V198A14 14 0 0 1 178 198Z" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="28" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M31 178L225 78" />
     </group>
 </vector>

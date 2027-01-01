@@ -1,7 +1,7 @@
 """Genera los íconos de la app desde Lucide (ISC), la versión que usa la maqueta.
 
 - `pantallas/.../ui/tema/Iconos.kt`: cada ícono como `ImageVector` (trazo de 2, puntas redondeadas).
-- `app/src/main/res/drawable/icono.xml` y `lanzador_frente.xml`: la mancuerna, para la barra de estado, la notificación y el lanzador.
+- `app/src/main/res/drawable/icono.xml` y `lanzador_frente.xml`: la marca (la cuenta de cinco), para la barra de estado, la notificación y el lanzador.
 
 La lista sale de los íconos que la maqueta usa en Entreno y su barra (`Entreno.svelte`, `Telefono.svelte`),
 más los que la app necesita y la maqueta no dibuja (deshacer, cerrar, subir, bajar).
@@ -80,22 +80,24 @@ kt.append("}\n")
 paths = "\n".join(
     f'    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" '
     f'android:strokeLineJoin="round" android:pathData="{d}" />' for d in trazos["Programa"])
-(AQUI.parent / "app/src/main/res/drawable/icono.xml").write_text(f'''<?xml version="1.0" encoding="utf-8"?>
-<!-- Generado por pantallas/glifos.py: `dumbbell` de Lucide (ISC). -->
+# La marca propia (la cuenta de cinco), no sale de Lucide.
+(AQUI.parent / "app/src/main/res/drawable/icono.xml").write_text('''<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por pantallas/glifos.py: la marca de Entreno, la cuenta de cinco. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-{paths}
+    android:width="24dp" android:height="24dp" android:viewportWidth="240" android:viewportHeight="240">
+    <group android:translateX="-8" android:translateY="-8">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M50 58A14 14 0 0 1 78 58V124.52L50 138.96ZM50 197.46L78 183.02V198A14 14 0 0 1 50 198ZM93 58A14 14 0 0 1 121 58V102.36L93 116.79ZM93 175.29L121 160.86V198A14 14 0 0 1 93 198ZM135 58A14 14 0 0 1 163 58V80.71L135 95.14ZM135 153.64L163 139.21V198A14 14 0 0 1 135 198ZM178 58A14 14 0 0 1 206 58V58.54L178 72.98ZM178 131.48L206 117.04V198A14 14 0 0 1 178 198Z" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="28" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M31 178L225 78" />
+    </group>
 </vector>
 ''')
-print(len(ICONOS), "íconos")
-
-# La misma mancuerna en el ícono del lanzador, escalada a la zona segura de 66 dp de un adaptativo de 108.
-(AQUI.parent / "app/src/main/res/drawable/lanzador_frente.xml").write_text(f'''<?xml version="1.0" encoding="utf-8"?>
-<!-- Generado por pantallas/glifos.py: la mancuerna de icono.xml en la zona segura de un ícono adaptativo. -->
+(AQUI.parent / "app/src/main/res/drawable/lanzador_frente.xml").write_text('''<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por pantallas/glifos.py: la marca en la zona segura de un ícono adaptativo. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <group android:translateX="24" android:translateY="24" android:scaleX="2.5" android:scaleY="2.5">
-{paths}
+    <group android:translateX="25.84" android:translateY="25.84" android:scaleX="0.22" android:scaleY="0.22">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M50 58A14 14 0 0 1 78 58V124.52L50 138.96ZM50 197.46L78 183.02V198A14 14 0 0 1 50 198ZM93 58A14 14 0 0 1 121 58V102.36L93 116.79ZM93 175.29L121 160.86V198A14 14 0 0 1 93 198ZM135 58A14 14 0 0 1 163 58V80.71L135 95.14ZM135 153.64L163 139.21V198A14 14 0 0 1 135 198ZM178 58A14 14 0 0 1 206 58V58.54L178 72.98ZM178 131.48L206 117.04V198A14 14 0 0 1 178 198Z" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="28" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M31 178L225 78" />
     </group>
 </vector>
 ''')

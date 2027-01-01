@@ -1,4 +1,4 @@
-# Entreno
+# ![Entreno](docs/banner.svg)
 
 **English** · [Español](README.es.md)
 

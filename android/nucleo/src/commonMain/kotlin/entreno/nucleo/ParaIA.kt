@@ -27,7 +27,7 @@ object ParaIA {
         val zona: TimeZone,
     )
 
-    private val CONVENCIONES = """
+    val CONVENCIONES = """
 ## Convenciones
 - Pesos en kg. Las fechas van en formato año-mes-día.
 - RPE (esfuerzo percibido, escala 1–10): 10 = máximo esfuerzo manteniendo la técnica, no fallo absoluto. 9 = quedaba 1 repetición, 8 = quedaban 2, etc.
@@ -184,7 +184,7 @@ object ParaIA {
         return lineas.joinToString("\n")
     }
 
-    private fun bloqueCarrera(c: Carrera): String {
+    fun bloqueCarrera(c: Carrera): String {
         val lineas = mutableListOf("## ${c.fecha} (${diaDe(c.fecha)}) · carrera · ${tipoCarrera(c.tipo)}")
         val partes = mutableListOf(
             "distancia ${fmt(jsRound(c.distancia / 10) / 100)} km",
@@ -220,7 +220,7 @@ object ParaIA {
         return "## ${c.fecha} (${diaDe(c.fecha)}) · cómo amaneció al día siguiente de entrenar\n- ${partes.joinToString(" · ")}${conNota(c.nota)}"
     }
 
-    private fun bloquePrograma(prog: Programa, ejercicios: Map<String, Ejercicio>): String {
+    fun bloquePrograma(prog: Programa, ejercicios: Map<String, Ejercicio>): String {
         val lineas = mutableListOf(
             "# Programa vigente: ${prog.nombre}",
             if (prog.fijos == true) "Días fijos de la semana: ${prog.plantillas.joinToString("; ") { "${it.nombre}, ${Calendario.enPalabras(it.dias) ?: "sin día"}" }}."

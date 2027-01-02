@@ -75,6 +75,30 @@ class PistaTest {
     }
 
     @Test
+    fun loQueNoEsUnLugarSeDescarta() {
+        // Coherente punto a punto, así que el filtro de velocidad no lo ve.
+        val afuera = (0..20).map { PuntoPista(it * 1000L, 125.0, 0.0) } + PuntoPista(21_000, Double.NaN, 0.0) + PuntoPista(22_000, 0.0, 181.0)
+        assertTrue(Pista.validos(afuera, Deporte.CORRER).isEmpty())
+        assertTrue(Pista.lineas(afuera, Deporte.CORRER).isEmpty())
+    }
+
+    @Test
+    fun unaSalidaConUnPedazoDeMenosEsIncompleta() {
+        fun falta(puntos: List<PuntoPista>, vararg e: EventoMarcha) = Pista.incompleta(puntos, listOf(inicio, *e), Deporte.CORRER)
+        val fin = ev(600.0, TipoEvento.FIN)
+        assertFalse(falta(recta(0, 600), fin))
+        // Un túnel de 50 s no, 100 s sin señal sí; tampoco si se cortó antes del final o enganchó tarde.
+        assertFalse(falta(recta(0, 300) + recta(350, 600), fin))
+        assertTrue(falta(recta(0, 300) + recta(400, 600), fin))
+        assertTrue(falta(recta(0, 300), fin))
+        assertTrue(falta(recta(100, 600), fin))
+        assertTrue(falta(emptyList(), fin))
+        // La pausa no es un hueco, pero lo que siguió sin GPS después de ella sí.
+        assertFalse(falta(recta(0, 300) + recta(400, 600), ev(300.0, TipoEvento.PAUSA), ev(400.0, TipoEvento.SIGUE), fin))
+        assertTrue(falta(recta(0, 300) + recta(500, 600), ev(300.0, TipoEvento.PAUSA), ev(400.0, TipoEvento.SIGUE), fin))
+    }
+
+    @Test
     fun enPausaNoSuma() {
         // Parado de los 300 a los 400 s, caminando 200 m al costado.
         val puntos = recta(0, 300) + (301..399).map { punto(it.toDouble(), 1200.0, (it - 300) * 2.0) } + (400..805).map { punto(it.toDouble(), 1200 + (it - 400) * 4.0, 198.0) }

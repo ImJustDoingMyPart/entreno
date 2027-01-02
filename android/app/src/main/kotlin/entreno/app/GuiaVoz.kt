@@ -266,28 +266,35 @@ class GuiaVoz : Service() {
 
             val paso = pasos[donde.paso]
             metronomo.marcar(paso.paso.cadencia?.takeIf { !donde.enPausa && !donde.terminada && !donde.extra && !paso.llegada && !enLlamada() })
-            val clave = aviso.clave(m, donde, ahora, muda)
+            val falta = if (muda) "la voz" else if (m.gps && !conUbicacion && !donde.terminada) "el GPS" else null
+            val clave = aviso.clave(m, donde, ahora, falta)
             // Terminada se redibuja durante la ventana de «Deshacer».
             if (clave != mostrado) {
                 mostrado = clave
-                getSystemService(NotificationManager::class.java).notify(AvisoCardio.ID, aviso.mientras(m, pasos, donde, ahora, muda).also { mostrada = it })
+                getSystemService(NotificationManager::class.java).notify(AvisoCardio.ID, aviso.mientras(m, pasos, donde, ahora, falta).also { mostrada = it })
             }
-            val falta = Locucion.espera(pasos, m.eventos, donde, System.currentTimeMillis())
+            val proximo = Locucion.espera(pasos, m.eventos, donde, System.currentTimeMillis())
             // Que se perdió la señal no lo avisa nadie: en un paso por metros se mira cada tanto.
             val tope = if (medicion?.senalAlEmpezar == true && !donde.enPausa) Pista.MS_HUECO else SIN_NOVEDAD_MS
-            withTimeoutOrNull(minOf(falta ?: tope, tope)) { senal.receive() }
+            withTimeoutOrNull(minOf(proximo ?: tope, tope)) { senal.receive() }
         }
         metronomo.marcar(null)
         midiendo = null
         ubicacion.apagar()
         entreno.recorridos.bajar()
         // Terminada y sin guardar: la notificación lleva a la pantalla final.
-        if (entreno.datos.leerMarcha() != null) ultima?.let(aviso::mostrarTerminada)
+        ultima?.takeIf { entreno.datos.leerMarcha()?.eventos?.first() == it.eventos.first() }?.let(aviso::mostrarTerminada)
         // Que termine de hablar antes de irse.
         var espera = 0L
         while (pendientes.isNotEmpty() && espera < ESPERA_MS) {
             delay(CADA_MS)
             espera += CADA_MS
+        }
+        // Mientras se despedía pudo empezar otra salida, que encontró el servicio andando: la guía sigue con ella.
+        val otra = entreno.datos.leerMarcha()
+        if (otra != null && !posicion(plano(otra.guion, otra.lugar, otra.margen), otra.eventos, System.currentTimeMillis()).terminada) {
+            aviso.retirarTerminada()
+            return guiar()
         }
         stopSelf()
     }

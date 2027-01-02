@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- `allowBackup` no frena la copia directa a un teléfono nuevo: los recorridos tampoco viajan por ahí. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="recorridos" />
+        <exclude domain="file" path="pista.jsonl" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="recorridos" />
+        <exclude domain="file" path="pista.jsonl" />
+    </device-transfer>
+</data-extraction-rules>

@@ -151,7 +151,8 @@ class Datos(val room: BaseRoom) {
         t.ponerEstres(r.estres.map(::filaEstres))
         t.ponerCarreras(r.carreras.map(::filaCarrera))
         t.ponerChequeos(r.chequeos.map(::filaChequeo))
-        t.ponerAjustes(r.ajustes.map { FilaAjuste(it.clave, it.valor.toString()) })
+        // Una salida en curso es de otro teléfono, y prendería la guía y el GPS de este.
+        t.ponerAjustes(r.ajustes.filter { it.clave != "marcha" }.map { FilaAjuste(it.clave, it.valor.toString()) })
         juntarSemanas()
     }
 

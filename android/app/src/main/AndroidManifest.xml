@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Se concede sola al instalar y no se puede revocar; sus límites son una política de Google Play, y Entreno se instala por fuera. -->
@@ -24,6 +24,9 @@
 
     <!-- Solo para bajar el mapa del recorrido (`MapaRecorrido.kt`). -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- La declara MapLibre y no la usa. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" tools:node="remove" />
 
     <queries>
         <intent>
@@ -36,7 +39,8 @@
         android:label="Entreno"
         android:icon="@mipmap/lanzador"
         android:theme="@android:style/Theme.Material.NoActionBar"
-        android:allowBackup="false">
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/extraccion">
 
         <activity
             android:name=".Principal"

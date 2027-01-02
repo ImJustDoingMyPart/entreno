@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -24,6 +25,7 @@ import entreno.nucleo.plano
 import entreno.nucleo.posicion
 import entreno.nucleo.puedeDeshacer
 import entreno.ui.Estado
+import entreno.ui.EstadoGps
 import entreno.ui.piezas.Acciones
 import entreno.ui.piezas.Barra
 import entreno.ui.piezas.Boton
@@ -66,6 +68,7 @@ fun CardioEnCurso(e: Estado, m: MarchaEnCurso) {
         CardioFin(e, m, pasos)
         return
     }
+    val gps by e.plataforma.gps.collectAsState()
     EnCurso(
         m.guion.nombre, pasos, pos, deshacer, m.eventos.last().tipo,
         alPausar = { e.hacerCardio { if (pos.enPausa) seguir() else pausar() } },
@@ -74,7 +77,16 @@ fun CardioEnCurso(e: Estado, m: MarchaEnCurso) {
         alTerminar = { e.hacerCardio { parar() } },
         alDeshacer = { e.hacerCardio { deshacer() } },
         alDescartar = { e.hacerCardio { descartar() } },
+        sinGps = if (m.gps) faltaGps(gps) else null,
+        alPedirGps = { e.plataforma.pedirGps() },
     )
+}
+
+/** Por qué no se puede grabar el recorrido; null si se puede. */
+fun faltaGps(gps: EstadoGps): String? = when (gps) {
+    EstadoGps.APAGADO -> "La ubicación del teléfono está apagada."
+    EstadoGps.SIN_PERMISO -> "Falta el permiso de ubicación precisa."
+    EstadoGps.LISTO -> null
 }
 
 /** El dibujo de la salida en curso, sin estado: lo usan la pantalla y el muestrario. */
@@ -91,6 +103,9 @@ fun EnCurso(
     alTerminar: () -> Unit = {},
     alDeshacer: () -> Unit = {},
     alDescartar: () -> Unit = {},
+    /** La salida se graba y el GPS se cortó a mitad de camino. */
+    sinGps: String? = null,
+    alPedirGps: () -> Unit = {},
 ) {
     val total = Cardio.total(pasos)
     Cabecera(nombre, "${Formato.reloj(pos.totalActivo.toDouble())} de ${Cardio.aproximado(total).removePrefix("unos ")}")
@@ -110,6 +125,10 @@ fun EnCurso(
             }
         }
     }
+    Aparece(sinGps != null && !pos.terminada) { Fila {
+        Texto("${sinGps.orEmpty()} No se está grabando.", Tipo.chico, tenue = true, modifier = Modifier.weight(1f))
+        Boton("Activar", alPedirGps, chico = true)
+    } }
     Aparece(deshacer) { Fila {
         Texto(
             when (ultimo) {

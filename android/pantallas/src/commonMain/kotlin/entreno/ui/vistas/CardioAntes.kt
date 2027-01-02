@@ -92,7 +92,7 @@ fun CardioAntes(e: Estado, d: Destino.Antes) {
                 e.hacerCardio { preferencias { it.copy(gps = si) } }
                 if (si && estadoGps != EstadoGps.LISTO) e.plataforma.pedirGps()
             })
-            if (prefs.gps && !gps) Texto(if (estadoGps == EstadoGps.APAGADO) "La ubicación del teléfono está apagada." else "Falta el permiso de ubicación precisa.", Tipo.chico, tenue = true)
+            if (prefs.gps) faltaGps(estadoGps)?.let { Texto(it, Tipo.chico, tenue = true) }
         }
         Metronomo(e, prefs.cadencia, carreras.filter { it.cadencia != null }.maxByOrNull { it.fecha }?.cadencia)
     }

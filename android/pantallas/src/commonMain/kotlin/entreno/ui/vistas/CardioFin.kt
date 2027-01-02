@@ -59,10 +59,12 @@ fun CardioFin(e: Estado, m: MarchaEnCurso, pasos: List<PasoPlano>) {
     var completos by remember { mutableStateOf(lo.completos.toString()) }
     var cortado by remember { mutableStateOf(lo.cortadoMetros?.toString() ?: "") }
     val test = m.tipo == TipoCarrera.TEST
+    // La pista no cambia en esta pantalla: se mide una vez.
+    val medidos = remember { e.accionesCardio.metrosMedidos(m) }
     var km by remember {
         mutableStateOf(
             if (test) fmt(entreno.nucleo.ProgresoCardio.METROS_TEST / 1000)
-            else (if (m.lugar == Lugar.CINTA) metrosEnCinta(pasos, eventos) else e.accionesCardio.metrosMedidos(m))?.let { Formato.kg(it / 1000) } ?: "",
+            else (if (m.lugar == Lugar.CINTA) metrosEnCinta(pasos, eventos) else medidos)?.let { Formato.kg(it / 1000) } ?: "",
         )
     }
     // Solo el umbral con tramos: la progresiva arranca en esa velocidad pero no la cambia.
@@ -95,6 +97,7 @@ fun CardioFin(e: Estado, m: MarchaEnCurso, pasos: List<PasoPlano>) {
         Caja { Texto("Test: ${entreno.nucleo.Formato.reloj(s.toDouble())}", Tipo.titulo); Texto(if (posicion(pasos, eventos, eventos.last().ts).meta != null) "2.400 m medidos con el GPS del teléfono." else "El tiempo del tramo abierto. La distancia exacta llega con el archivo del reloj.", Tipo.chico, tenue = true) }
     }
     CampoNumero(if (test) "kilómetros del test" else "kilómetros", km, { km = it }, 0.1)
+    if (m.gps && !test && medidos == null) Texto("El GPS no cubrió toda la salida: la distancia la anotás vos.", Tipo.chico, tenue = true)
     Column {
         Texto("RPE DE LA SESIÓN", Tipo.rotulo, tenue = true)
         Segmentado(RPES.map { fmt(it) }, rpe, { rpe = it })

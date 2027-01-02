@@ -172,12 +172,60 @@ class RecorridosTest {
     }
 
     @Test
+    fun `sin lugar para escribir la salida sigue y se guarda una sola vez`() = runTest {
+        conTodo { d, _, carpeta ->
+            // Una carpeta con el nombre del archivo: escribir ahí falla siempre.
+            val traba = File(carpeta, "pista.jsonl")
+            var fallos = 0
+            val r = Recorridos(carpeta) { fallos++ }
+            val a = AccionesCardio(d, reloj::get, { "x${++id}" }, { TimeZone.UTC }, recorridos = r)
+            reloj.set(inicio)
+            a.empezar(trote, Lugar.CALLE, TipoCarrera.LIBRE, gps = true)
+            traba.mkdir()
+            File(carpeta, "recorridos").writeText("")
+            grabar(r, 0, 100)
+            assertEquals(1 to 101, fallos to r.pista().size)
+            reloj.set(inicio + 100_000)
+            assertEquals(400.0, a.terminar(null, "")!!.distancia)
+            assertNull(d.leerMarcha())
+            assertEquals(1, d.exportar("x").carreras.size)
+        }
+    }
+
+    @Test
+    fun `al abrir se borra lo que no es de ninguna carrera`() = runTest {
+        conTodo { d, _, carpeta ->
+            val r = Recorridos(carpeta)
+            val a = AccionesCardio(d, reloj::get, { "buena" }, { TimeZone.UTC }, recorridos = r)
+            reloj.set(inicio)
+            a.empezar(trote, Lugar.CALLE, TipoCarrera.LIBRE, gps = true)
+            grabar(r, 0, 100)
+            reloj.set(inicio + 100_000)
+            a.terminar(null, "")
+            r.guardarReloj("ajena", listOf(punto(0), punto(1)))
+            File(carpeta, "recorridos/buena.telefono.nuevo").writeText("")
+            a.empezar(trote, Lugar.CALLE, TipoCarrera.LIBRE, gps = true)
+            grabar(r, 100, 120)
+            a.limpiarRecorridos()
+            assertEquals(listOf("buena.telefono"), File(carpeta, "recorridos").list()!!.toList())
+            assertEquals(21, r.pista().size)
+            // Una marcha que viniera en un respaldo no entra, y su pista se va.
+            d.importar(d.exportar("x").let { it.copy(ajustes = it.ajustes + entreno.nucleo.Ajuste("marcha", kotlinx.serialization.json.JsonNull)) })
+            a.limpiarRecorridos()
+            assertNull(d.leerMarcha())
+            assertFalse(File(carpeta, "pista.jsonl").exists())
+            assertEquals(101, r.leer("buena")!!.size)
+        }
+    }
+
+    @Test
     fun `el id de un respaldo no sale de la carpeta`() = runTest {
         conTodo { _, _, carpeta ->
             val r = Recorridos(carpeta)
             r.guardarReloj("../../afuera", listOf(punto(0), punto(1)))
             assertEquals(2, r.leer("../../afuera")!!.size)
             assertEquals(1, File(carpeta, "recorridos").list()!!.size)
+            assertTrue(r.guardarReloj("a".repeat(400), listOf(punto(0), punto(1))))
         }
     }
 }

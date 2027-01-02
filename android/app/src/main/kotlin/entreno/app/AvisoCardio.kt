@@ -50,11 +50,12 @@ class AvisoCardio(private val ctx: Context) {
     ).setAuthenticationRequired(desbloquear).build()
 
     /** Lo que se redibuja cuando cambia: el paso, la pausa y la ventana de «Deshacer». */
-    data class Clave(val paso: Int, val pausa: Boolean, val deshacer: Boolean, val extra: Boolean, val terminada: Boolean, val muda: Boolean)
+    data class Clave(val paso: Int, val pausa: Boolean, val deshacer: Boolean, val extra: Boolean, val terminada: Boolean, val falta: String?)
 
-    fun clave(m: MarchaEnCurso, pos: Posicion, ahora: Long, muda: Boolean) = Clave(pos.paso, pos.enPausa, puedeDeshacer(m.eventos, ahora), pos.extra, pos.terminada, muda)
+    fun clave(m: MarchaEnCurso, pos: Posicion, ahora: Long, falta: String?) = Clave(pos.paso, pos.enPausa, puedeDeshacer(m.eventos, ahora), pos.extra, pos.terminada, falta)
 
-    fun mientras(m: MarchaEnCurso, pasos: List<PasoPlano>, pos: Posicion, ahora: Long, muda: Boolean): Notification {
+    /** `falta`: lo que Android le negó a la guía y vuelve al abrir la app (la voz, el GPS). */
+    fun mientras(m: MarchaEnCurso, pasos: List<PasoPlano>, pos: Posicion, ahora: Long, falta: String?): Notification {
         val p = pasos[pos.paso]
         val enGuion = !pos.extra && !pos.terminada
 
@@ -63,7 +64,7 @@ class AvisoCardio(private val ctx: Context) {
             .setSmallIcon(R.drawable.icono)
             .setContentTitle((if (pos.terminada) "Terminado" else if (pos.extra) "Extra" else Cardio.titulo(p)) + if (pos.enPausa) " · en pausa" else "")
             .conAvance(
-                if (muda) "Abrí la app para que vuelva la voz" else listOfNotNull(if (!enGuion) "El guion ya terminó" else if (p.llegada) "Cambiá la velocidad" else detalle, m.guion.nombre).joinToString(" · "),
+                falta?.let { "Abrí la app para que vuelva $it" } ?: listOfNotNull(if (!enGuion) "El guion ya terminó" else if (p.llegada) "Cambiá la velocidad" else detalle, m.guion.nombre).joinToString(" · "),
                 pasos.map { maxOf(1, it.segundos ?: 1) },
                 pasos.take(pos.paso).sumOf { it.segundos ?: 1 } + pos.transcurrido,
             )

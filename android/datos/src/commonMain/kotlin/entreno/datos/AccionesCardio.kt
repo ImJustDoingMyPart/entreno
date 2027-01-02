@@ -28,6 +28,7 @@ import entreno.nucleo.posicion
 import entreno.nucleo.puedeDeshacer
 import entreno.nucleo.segundosAbiertos
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -104,10 +105,15 @@ class AccionesCardio(
         m.copy(eventos = m.eventos + EventoMarcha(ts, TipoEvento.META), parciales = l).also { d.guardarMarcha(it) }
     }
 
-    /** Los metros de la salida en curso según el teléfono; null si no se está grabando o no hubo señal. */
-    fun metrosMedidos(m: MarchaEnCurso): Double? {
+    /**
+     * Los metros de la salida según el teléfono; null si no se está grabando, no hubo señal o faltó un pedazo.
+     * `hasta` son los eventos con el cierre, que puede llegar mucho después de que se apagó el GPS.
+     */
+    fun metrosMedidos(m: MarchaEnCurso, hasta: List<EventoMarcha> = m.eventos): Double? {
         if (!m.gps) return null
-        return Pista.distancia(recorridos?.pista() ?: return null, m.eventos, m.guion.deporte).takeIf { it > 0 }
+        val p = recorridos?.pista() ?: return null
+        if (Pista.incompleta(p, m.eventos, m.guion.deporte)) return null
+        return Pista.distancia(p, hasta, m.guion.deporte).takeIf { it > 0 }
     }
 
     /**
@@ -143,7 +149,7 @@ class AccionesCardio(
         // El test que terminó por sus metros queda como lo midió el teléfono, aunque después llegue el FIT.
         val cruzada = posicion(pasos, eventos, eventos.last().ts).meta?.takeIf { m.tipo == TipoCarrera.TEST }
         // La pista mide toda la salida: del test sin META no dice nada.
-        val medida = if (m.tipo == TipoCarrera.TEST) null else metrosMedidos(m.copy(eventos = eventos))
+        val medida = if (m.tipo == TipoCarrera.TEST) null else metrosMedidos(m, eventos)
         val metros = cruzada?.metros?.toDouble() ?: distancia.takeIf { it > 0 } ?: medida?.let { jsRound(it) } ?: 0.0
         val delTelefono = cruzada != null || medida != null && abs(metros - medida) < REDONDEO_M
         val c = Carrera(
@@ -170,8 +176,17 @@ class AccionesCardio(
     }
 
     suspend fun descartar() = cerrojo.withLock {
-        d.guardarMarcha(null)
+        // Primero las coordenadas: si la app muere en el medio, no quedan sin salida.
         recorridos?.descartar()
+        d.guardarMarcha(null)
+    }
+
+    /**
+     * Se corre al abrir la app y no al importar un respaldo: si se importó uno viejo por error, importar
+     * enseguida el bueno conserva los recorridos.
+     */
+    suspend fun limpiarRecorridos() = cerrojo.withLock {
+        recorridos?.limpiar(d.carreras.first().map { it.id }, d.leerMarcha() != null)
     }
 
     /** Una carrera registrada a mano o con lo del reloj (`r`), que trae su recorrido. */
@@ -184,11 +199,9 @@ class AccionesCardio(
     /** Una carrera guiada a la que le llegó el FIT. */
     suspend fun completar(c: Carrera, r: Importada) = registrar(ResumenFit.completar(c, r), r)
 
-    /** Solo el recorrido: el FIT es de una carrera que ya estaba. Devuelve si el archivo traía posición. */
+    /** Solo el recorrido: el FIT es de una carrera que ya estaba. Devuelve si quedó guardado. */
     suspend fun guardarRecorrido(c: Carrera, r: Importada): Boolean = withContext(Dispatchers.Default) {
-        val p = ResumenFit.recorrido(r)
-        recorridos?.guardarReloj(c.id, p)
-        recorridos != null && p.isNotEmpty()
+        recorridos?.guardarReloj(c.id, ResumenFit.recorrido(r)) == true
     }
 
     /** Por dónde fue, para el mapa: una línea por cada tramo con señal. Vacío si no hay recorrido. */

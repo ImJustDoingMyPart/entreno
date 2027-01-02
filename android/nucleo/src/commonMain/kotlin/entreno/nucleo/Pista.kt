@@ -41,6 +41,8 @@ object Pista {
     /** Sin puntos por más que esto, se perdió la señal; en el mapa, la línea se corta. */
     const val MS_HUECO = 10_000L
     const val METROS_PARCIAL = 400
+    /** Con un hueco más largo que esto, la distancia de la salida no se da por medida. */
+    private const val MS_HUECO_GRANDE = 60_000L
 
     private const val RADIO_TIERRA = 6_371_008.8
 
@@ -54,12 +56,15 @@ object Pista {
         return 2 * RADIO_TIERRA * asin(sqrt(minOf(1.0, h)))
     }
 
-    /** Saca los imprecisos, los que llegan fuera de orden y los saltos imposibles respecto del anterior válido. */
+    /** Un archivo dañado puede traer cualquier número, y el mapa no acepta una latitud de más de 90. */
+    private fun enLaTierra(p: PuntoPista) = p.lat in -90.0..90.0 && p.lon in -180.0..180.0
+
+    /** Saca los que no son un lugar, los imprecisos, los que llegan fuera de orden y los saltos imposibles respecto del anterior válido. */
     fun validos(puntos: List<PuntoPista>, deporte: Deporte): List<PuntoPista> {
         val tope = if (deporte == Deporte.BICI) RAPIDO_BICI else RAPIDO
         val salen = ArrayList<PuntoPista>(puntos.size)
         for (p in puntos) {
-            if (p.precision != null && p.precision > PRECISION_MAXIMA) continue
+            if (!enLaTierra(p) || p.precision != null && p.precision > PRECISION_MAXIMA) continue
             val a = salen.lastOrNull()
             if (a != null && (p.ts <= a.ts || metros(a, p) > tope * (p.ts - a.ts) / 1000.0)) continue
             salen += p
@@ -133,6 +138,16 @@ object Pista {
         val desde = eventos.firstOrNull()?.ts ?: return 0.0
         val hasta = eventos.last().takeIf { it.tipo == TipoEvento.FIN }?.ts ?: Long.MAX_VALUE
         return hitos(validos(puntos, deporte), desde, hasta, pausas(eventos)).last().metros
+    }
+
+    /**
+     * Si a la salida le falta un pedazo: el GPS tardó en enganchar, o Android mató la app y siguió sin él. Lo
+     * que se estuvo en pausa no cuenta como hueco.
+     */
+    fun incompleta(puntos: List<PuntoPista>, eventos: List<EventoMarcha>, deporte: Deporte): Boolean {
+        val horas = listOf(eventos.first().ts) + validos(puntos, deporte).map { it.ts }.filter { it > eventos.first().ts } + eventos.last().ts
+        val pausas = pausas(eventos)
+        return horas.zipWithNext().any { (a, b) -> b - a - pausas.sumOf { maxOf(0L, minOf(b, it.hasta) - maxOf(a, it.desde)) } > MS_HUECO_GRANDE }
     }
 
     /** La medición del paso actual; null si no termina por metros. */

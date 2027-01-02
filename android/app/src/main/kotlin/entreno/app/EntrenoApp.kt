@@ -25,7 +25,7 @@ class EntrenoApp : Application() {
     val respaldo by lazy { RespaldoAndroid(this) }
     val acciones by lazy { Acciones(datos, System::currentTimeMillis, { UUID.randomUUID().toString() }, alCerrar = { respaldo.guardar() }) }
     /** Las coordenadas de las salidas, en la carpeta interna: no van al respaldo ni a `registro.jsonl`. */
-    val recorridos by lazy { Recorridos(filesDir) }
+    val recorridos by lazy { Recorridos(filesDir) { registro.anotar("recorrido-sin-escribir", "error" to it.message) } }
     val accionesCardio by lazy { AccionesCardio(datos, System::currentTimeMillis, { UUID.randomUUID().toString() }, alCerrar = { respaldo.guardar() }, recorridos = recorridos) }
     /** La voz que eligió `GuiaVoz`, para mostrarla. */
     val vozActual = MutableStateFlow<String?>(null)
@@ -43,6 +43,7 @@ class EntrenoApp : Application() {
         avisos.crearCanales()
         // Si Android mató el proceso con un descanso en curso, la alarma se reprograma desde la base.
         alcance.launch { avisos.actualizar() }
+        alcance.launch { accionesCardio.limpiarRecorridos() }
     }
 }
 

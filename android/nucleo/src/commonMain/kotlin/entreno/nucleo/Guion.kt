@@ -23,7 +23,7 @@ enum class Deporte {
 sealed interface Fin {
     @Serializable @SerialName("tiempo") data class Tiempo(val segundos: Int) : Fin
 
-    /** Previsto para el GPS, que queda para después. El editor no lo ofrece y `plano()` lo rechaza. */
+    /** Termina al cruzar los metros, medidos con el GPS (`Pista`). Solo lo usa el test; el editor no lo ofrece. */
     @Serializable @SerialName("distancia") data class Distancia(val metros: Int) : Fin
 
     /** Termina con "Saltar paso" (el test, cuando se diseñe). */
@@ -74,13 +74,15 @@ data class Guion(
  */
 data class PasoPlano(
     val paso: Paso,
-    /** Duración; null en un paso abierto. */
+    /** Duración; null en un paso abierto y en uno por metros. */
     val segundos: Int?,
     val numero: Int? = null,
     val total: Int? = null,
     val llegada: Boolean = false,
     /** En una llegada: si la velocidad nueva es mayor que la anterior. */
     val sube: Boolean = false,
+    /** El paso termina con una META al cruzarlos; sin señal, como uno abierto. */
+    val metros: Int? = null,
 )
 
 fun plano(g: Guion, lugar: Lugar, margen: Int): List<PasoPlano> {
@@ -88,10 +90,9 @@ fun plano(g: Guion, lugar: Lugar, margen: Int): List<PasoPlano> {
     fun sumar(p: Paso, numero: Int?, total: Int?) {
         val segundos = when (val f = p.fin) {
             is Fin.Tiempo -> f.segundos
-            Fin.Abierto -> null
-            is Fin.Distancia -> throw IllegalArgumentException("Los pasos por distancia todavía no se pueden guiar.")
+            Fin.Abierto, is Fin.Distancia -> null
         }
-        pasos += PasoPlano(p, segundos, numero, total)
+        pasos += PasoPlano(p, segundos, numero, total, metros = (p.fin as? Fin.Distancia)?.metros)
     }
     for (b in g.bloques) when (b) {
         is Paso -> sumar(b, null, null)
@@ -108,7 +109,7 @@ fun plano(g: Guion, lugar: Lugar, margen: Int): List<PasoPlano> {
         val kmh = p.paso.kmh
         if (kmh != null) {
             if (kmh != pasos.getOrNull(i - 1)?.paso?.kmh) {
-                conLlegadas += p.copy(segundos = margen, llegada = true, sube = ultima.let { it == null || kmh > it })
+                conLlegadas += p.copy(segundos = margen, metros = null, llegada = true, sube = ultima.let { it == null || kmh > it })
             }
             ultima = kmh
         }

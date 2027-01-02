@@ -34,9 +34,14 @@ object ProgresoCardio {
         }
     }
 
-    /** Los tests de 2.400 m, del más viejo al más nuevo, en segundos. */
-    fun tests(carreras: List<Carrera>): List<Punto> = carreras
-        .filter { it.tipo == TipoCarrera.TEST && it.tiempo > 0 }
+    private fun conQue(c: Carrera) = c.medidoCon ?: MedidoCon.RELOJ
+
+    /**
+     * Los tests de 2.400 m, del más viejo al más nuevo, en segundos. Se comparan solo los del mismo aparato
+     * (`con`): a 10:21, un 1 % de error de distancia son unos 6 s. Sin `con`, todos.
+     */
+    fun tests(carreras: List<Carrera>, con: MedidoCon? = null): List<Punto> = carreras
+        .filter { it.tipo == TipoCarrera.TEST && it.tiempo > 0 && (con == null || conQue(it) == con) }
         .sortedBy { it.fecha }
         .map { Punto(it.fecha, it.tiempo, Formato.ritmo(if (it.distancia > 0) it.distancia else METROS_TEST, it.tiempo)) }
 
@@ -54,16 +59,16 @@ object ProgresoCardio {
     fun meta(m: MetaCardio, carreras: List<Carrera>, hoy: LocalDate): EstadoMeta {
         val dias = hoy.daysUntil(LocalDate.parse(m.fecha))
         val ultimo = tests(carreras).lastOrNull()
+        val test = ultimo?.let { p -> carreras.last { it.tipo == TipoCarrera.TEST && it.fecha == p.fecha } }
         // Llevado a la distancia de la meta con el mismo ritmo.
-        val proyectado = ultimo?.let { p ->
-            val c = carreras.filter { it.tipo == TipoCarrera.TEST && it.fecha == p.fecha }.last()
+        val proyectado = test?.let { c ->
             val metros = if (c.distancia > 0) c.distancia else METROS_TEST
             c.tiempo / metros * m.metros
         }
         return EstadoMeta(
             dias = dias,
             objetivo = "${Formato.reloj(m.segundos.toDouble())} · ${Formato.ritmo(m.metros.toDouble(), m.segundos.toDouble())}",
-            ultimo = ultimo?.let { "${Formato.reloj(it.valor)} · ${it.detalle} (${it.fecha})" },
+            ultimo = ultimo?.let { "${Formato.reloj(it.valor)} · ${it.detalle} (${it.fecha}${if (conQue(test!!) == MedidoCon.TELEFONO) ", con el teléfono" else ""})" },
             falta = proyectado?.let { p ->
                 val d = jsRound(p - m.segundos).toInt()
                 if (d <= 0) "El último test ya está en la meta." else "Faltan ${Formato.reloj(d.toDouble())} para la meta."

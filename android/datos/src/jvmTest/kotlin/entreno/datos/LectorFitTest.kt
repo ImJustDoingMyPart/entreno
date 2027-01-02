@@ -72,6 +72,9 @@ class LectorFitTest {
         assertEquals(164.0, r.cadencia)
         assertEquals(listOf(0.0, 2.5, 5.0, 7.5, 10.0), r.registros.map { it.distancia })
         assertEquals(1000L, r.registros[1].ts - r.registros[0].ts)
+        // El vector trae 100 semicírculos: 100 × 180 / 2^31 grados.
+        assertEquals(8.381903171539307e-6, ResumenFit.recorrido(r).first().lat)
+        assertEquals(5, ResumenFit.recorrido(r).size)
     }
 
     @Test

@@ -11,6 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import entreno.nucleo.Cardio
 import entreno.nucleo.EventoMarcha
+import entreno.nucleo.Formato
 import entreno.nucleo.GuionesRotacion
 import entreno.nucleo.Lugar
 import entreno.nucleo.MarchaEnCurso
@@ -22,6 +23,7 @@ import entreno.nucleo.Tramos
 import entreno.nucleo.fmt
 import entreno.nucleo.hecho
 import entreno.nucleo.metrosEnCinta
+import entreno.nucleo.posicion
 import entreno.ui.Estado
 import entreno.ui.piezas.Acciones
 import entreno.ui.piezas.Boton
@@ -60,7 +62,7 @@ fun CardioFin(e: Estado, m: MarchaEnCurso, pasos: List<PasoPlano>) {
     var km by remember {
         mutableStateOf(
             if (test) fmt(entreno.nucleo.ProgresoCardio.METROS_TEST / 1000)
-            else metrosEnCinta(pasos, eventos)?.takeIf { m.lugar == Lugar.CINTA }?.let { fmt(it / 1000) } ?: "",
+            else (if (m.lugar == Lugar.CINTA) metrosEnCinta(pasos, eventos) else e.accionesCardio.metrosMedidos(m))?.let { Formato.kg(it / 1000) } ?: "",
         )
     }
     // Solo el umbral con tramos: la progresiva arranca en esa velocidad pero no la cambia.
@@ -90,7 +92,7 @@ fun CardioFin(e: Estado, m: MarchaEnCurso, pasos: List<PasoPlano>) {
         Texto("La próxima umbral en cinta arranca ahí.", Tipo.chico, tenue = true)
     }
     if (test) entreno.nucleo.segundosAbiertos(pasos, eventos)?.let { s ->
-        Caja { Texto("Test: ${entreno.nucleo.Formato.reloj(s.toDouble())}", Tipo.titulo); Texto("El tiempo del tramo abierto. La distancia exacta llega con el archivo del reloj.", Tipo.chico, tenue = true) }
+        Caja { Texto("Test: ${entreno.nucleo.Formato.reloj(s.toDouble())}", Tipo.titulo); Texto(if (posicion(pasos, eventos, eventos.last().ts).meta != null) "2.400 m medidos con el GPS del teléfono." else "El tiempo del tramo abierto. La distancia exacta llega con el archivo del reloj.", Tipo.chico, tenue = true) }
     }
     CampoNumero(if (test) "kilómetros del test" else "kilómetros", km, { km = it }, 0.1)
     Column {

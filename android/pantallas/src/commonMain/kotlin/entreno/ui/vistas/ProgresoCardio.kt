@@ -1,20 +1,27 @@
 package entreno.ui.vistas
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import entreno.nucleo.Cardio
 import entreno.nucleo.Carrera
 import entreno.nucleo.Formato
 import entreno.nucleo.MetaCardio
 import entreno.nucleo.ProgresoCardio
+import entreno.nucleo.PuntoPista
 import entreno.nucleo.fmt
+import entreno.ui.ATRIBUCION_MAPA
+import entreno.ui.ColoresMapa
 import entreno.ui.Estado
 import entreno.ui.piezas.Acciones
 import entreno.ui.piezas.Boton
@@ -29,7 +36,10 @@ import entreno.ui.piezas.Seccion
 import entreno.ui.piezas.Tabla
 import entreno.ui.piezas.Texto
 import entreno.ui.piezas.Variante
+import entreno.ui.tema.Alto
 import entreno.ui.tema.Iconos
+import entreno.ui.tema.Radio
+import entreno.ui.tema.Tema
 import entreno.ui.tema.Tipo
 import kotlinx.datetime.LocalDate
 
@@ -104,10 +114,23 @@ private fun HojaCarrera(e: Estado, c: Carrera) {
     }
     c.tramos?.let { Texto("${it.reps} × ${it.metros} m" + (it.cortado?.let { x -> " y $x m del cortado" } ?: "") + ", pausa ${Cardio.duracion(it.pausa)}", Tipo.chico) }
     c.nota.takeIf { it.isNotBlank() }?.let { Texto(it, Tipo.chico) }
+    CajaRecorrido(e, c)
     Acciones {
         if (borrando) Boton("Sí, borrarla", { e.hacerCardio { borrar(c) }; e.hoja = null }, Variante.PELIGRO, icono = Iconos.Cerrar)
         else Boton("Borrar", { borrando = true }, Variante.PLANO, icono = Iconos.Cerrar)
         Boton("Listo", { e.hoja = null }, Variante.PRIMARIO, icono = Iconos.Hecho)
+    }
+}
+
+/** Por dónde fue, si hay recorrido. La atribución es obligatoria donde se muestre el mapa. */
+@Composable
+private fun CajaRecorrido(e: Estado, c: Carrera) {
+    val lineas by produceState(emptyList<List<PuntoPista>>(), c.id) { value = e.accionesCardio.recorrido(c) }
+    if (lineas.isEmpty()) return
+    val t = Tema.c
+    Column {
+        e.plataforma.Mapa(lineas, ColoresMapa(t.primario, t.fondo, isSystemInDarkTheme()), interactivo = false, Modifier.fillMaxWidth().height(Alto.mapa).clip(Radio.lg))
+        Texto(ATRIBUCION_MAPA, Tipo.rotulo, tenue = true)
     }
 }
 

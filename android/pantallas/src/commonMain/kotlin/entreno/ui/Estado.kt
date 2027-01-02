@@ -15,6 +15,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import entreno.datos.Acciones
 import entreno.datos.AccionesCardio
 import entreno.datos.Datos
@@ -33,6 +35,7 @@ import entreno.nucleo.Guion
 import entreno.nucleo.Importada
 import entreno.nucleo.MetaCardio
 import entreno.nucleo.PreferenciasCardio
+import entreno.nucleo.PuntoPista
 import entreno.nucleo.ResumenFit
 import entreno.nucleo.TipoRot
 import entreno.nucleo.Carrera
@@ -56,6 +59,14 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 typealias Sonido = entreno.nucleo.Sonido
+
+/** Si el teléfono puede grabar el recorrido. `APAGADO`: la ubicación está apagada en los ajustes del teléfono. */
+enum class EstadoGps { SIN_PERMISO, APAGADO, LISTO }
+
+/** El mapa lo dibuja la plataforma, con los colores del tema. */
+data class ColoresMapa(val linea: Color, val fondo: Color, val oscuro: Boolean)
+
+const val ATRIBUCION_MAPA = "© OpenStreetMap · OpenMapTiles · OpenFreeMap"
 
 /** Lo que la interfaz común le pide a Android. */
 interface Plataforma {
@@ -92,6 +103,12 @@ interface Plataforma {
     fun elegirFit()
     /** Dice las frases con la voz de la guía, para aprobarlas en el editor de guiones. Vacío la calla. */
     fun escuchar(frases: List<String>)
+    val gps: StateFlow<EstadoGps>
+    /** Pide el permiso de ubicación precisa o abre los ajustes de ubicación, según lo que falte. */
+    fun pedirGps()
+    /** El recorrido de una carrera (`AccionesCardio.recorrido`) sobre el mapa. */
+    @Composable
+    fun Mapa(lineas: List<List<PuntoPista>>, colores: ColoresMapa, interactivo: Boolean, modifier: Modifier)
 }
 
 /** Las pestañas: cada una es la raíz de la pila de pantallas. */
@@ -274,16 +291,23 @@ class Estado(
 
     /**
      * Un FIT leído: si hay una carrera guiada de ese día sin datos del reloj, la completa; si no, abre
-     * "Registrar" con lo del reloj.
+     * "Registrar" con lo del reloj. Si el archivo ya se había importado, solo recupera su recorrido.
      */
     fun alLeerFit(r: Result<Importada>) = scope.launch {
         val f = r.getOrElse {
             mensaje = it.message ?: it.toString()
             return@launch
         }
+        val estaba = ResumenFit.yaImportada(carreras.value, f)
+        if (estaba != null) {
+            val conMapa = accionesCardio.guardarRecorrido(estaba, f)
+            mensaje = "Esa carrera ya estaba importada." + if (conMapa) " Quedó guardado su recorrido." else ""
+            vista = Vista.CARDIO
+            return@launch
+        }
         val guiada = carreras.value.lastOrNull { it.fecha == f.fecha && it.guiada != null && it.fc == null && it.vueltas.isNullOrEmpty() }
         if (guiada != null) {
-            accionesCardio.registrar(ResumenFit.completar(guiada, f))
+            accionesCardio.completar(guiada, f)
             mensaje = "Completé ${Cardio.nombre(guiada).lowercase()} del ${guiada.fecha} con lo del reloj."
             vista = Vista.CARDIO
         } else {

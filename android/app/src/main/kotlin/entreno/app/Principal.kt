@@ -15,22 +15,29 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.IntentCompat
+import androidx.core.content.edit
 import android.media.AudioAttributes
 import android.media.SoundPool
 import android.os.VibrationEffect
 import android.os.VibratorManager
 import android.view.WindowManager
 import androidx.lifecycle.Lifecycle
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import entreno.datos.LectorFit
+import entreno.nucleo.PuntoPista
 import entreno.nucleo.ResumenFit
+import entreno.ui.ColoresMapa
+import entreno.ui.EstadoGps
 import entreno.ui.Plataforma
 import entreno.ui.Sonido
 import entreno.ui.Vista
 import entreno.ui.vistas.Raiz
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 class Principal : ComponentActivity() {
@@ -56,6 +63,23 @@ class Principal : ComponentActivity() {
     }
 
     val permiso = registerForActivityResult(ActivityResultContracts.RequestPermission()) { entreno.plataforma.alCambiar() }
+
+    /** La precisa se pide junto con la aproximada: Android deja elegir, y con la aproximada sola no se graba. */
+    val permisoGps = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { dados ->
+        entreno.plataforma.alCambiar()
+        // Negado para siempre, Android ya no muestra el pedido: queda ir a los ajustes de la app.
+        if (dados[Manifest.permission.ACCESS_FINE_LOCATION] != true && !preguntable && !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION)) {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", packageName, null)))
+        }
+    }
+    private var preguntable = true
+
+    fun pedirGps() {
+        val prefs = getSharedPreferences("gps", MODE_PRIVATE)
+        preguntable = !prefs.getBoolean("pedido", false) || shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION)
+        prefs.edit { putBoolean("pedido", true) }
+        permisoGps.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+    }
 
     val fit = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(::leerFit) }
 
@@ -149,7 +173,22 @@ class PlataformaAndroid(private val app: EntrenoApp) : Plataforma {
         if (si) w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else w.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
+    override val gps = MutableStateFlow(Ubicacion.estado(app))
+
+    override fun pedirGps() {
+        val a = actividad ?: return
+        when (Ubicacion.estado(app)) {
+            EstadoGps.SIN_PERMISO -> a.pedirGps()
+            EstadoGps.APAGADO -> a.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+            EstadoGps.LISTO -> Unit
+        }
+    }
+
+    @Composable
+    override fun Mapa(lineas: List<List<PuntoPista>>, colores: ColoresMapa, interactivo: Boolean, modifier: Modifier) = MapaRecorrido(lineas, colores, interactivo, modifier)
+
     override fun alCambiar() {
+        gps.value = Ubicacion.estado(app)
         app.alcance.launch {
             app.avisos.actualizar()
             GuiaVoz.siHaceFalta(app)

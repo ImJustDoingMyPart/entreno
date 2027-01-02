@@ -255,6 +255,10 @@ data class Pulso(val media: Double, val max: Double)
 @Serializable
 data class Vuelta(val distancia: Double, val tiempo: Double, val fc: Double?)
 
+/** Con qué se midió la distancia. Ausente en lo de antes: del reloj o a mano. */
+@Serializable
+enum class MedidoCon { @SerialName("telefono") TELEFONO, @SerialName("reloj") RELOJ }
+
 @Serializable
 data class Carrera(
     val id: String,
@@ -278,6 +282,7 @@ data class Carrera(
     val guiada: Guiada? = null,
     /** Umbral en cinta: la velocidad con la que se terminó, para arrancar ahí la próxima vez. */
     val velocidad: Double? = null,
+    val medidoCon: MedidoCon? = null,
 )
 
 /**

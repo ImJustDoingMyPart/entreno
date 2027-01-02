@@ -135,7 +135,7 @@ fun RegistrarCarrera(e: Estado, d: Destino.Registrar) {
                 deporte = deporte.takeIf { it != Deporte.CORRER },
                 cadencia = reloj?.cadencia,
             )
-            e.hacerCardio { registrar(c) }
+            e.hacerCardio { registrar(c, reloj) }
             if (reloj != null) e.delReloj = null
             e.volver()
         },

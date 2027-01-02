@@ -78,6 +78,11 @@ override val fuente = FontFamily.Default
 override val rutaRegistro = ""
 override fun elegirFit() = Unit
 override fun escuchar(frases: List<String>) = Unit
+override val gps = MutableStateFlow(EstadoGps.LISTO)
+override fun pedirGps() = Unit
+/** El mapa es de Android: en la PC queda el hueco, con el color del fondo del tema. */
+@Composable
+override fun Mapa(lineas: List<List<entreno.nucleo.PuntoPista>>, colores: ColoresMapa, interactivo: Boolean, modifier: Modifier) = Box(modifier.background(Tema.c.apagado))
 }
 
 internal fun dibujar(nombre: String, tope: Int = 3600, espera: Boolean = false, contenido: @Composable () -> Unit) {

@@ -106,7 +106,7 @@ fun EnCurso(
             CajaPaso(pasos[pos.paso], pos)
             val siguen = Cardio.siguientes(pasos, pos.paso, SIGUEN)
             if (siguen.isNotEmpty()) Seccion("Sigue") {
-                Grupo(siguen) { p -> FilaLista("${Cardio.titulo(p)} · ${p.segundos?.let(Cardio::duracion) ?: "abierto"}", Cardio.detalle(p.paso, conDuracion = false).ifEmpty { null }) }
+                Grupo(siguen) { p -> FilaLista("${Cardio.titulo(p)} · ${p.segundos?.let(Cardio::duracion) ?: p.metros?.let { "${fmtMiles(it)} m" } ?: "abierto"}", Cardio.detalle(p.paso, conDuracion = false).ifEmpty { null }) }
             }
         }
     }
@@ -169,6 +169,7 @@ fun CajaPaso(p: PasoPlano, pos: Posicion) {
             Texto(Formato.reloj((if (d == null) pos.transcurrido else d - pos.transcurrido).toDouble()), Tipo.cifra, centrado = true, modifier = Modifier.fillMaxWidth())
             Texto(
                 when {
+                    p.metros != null -> "van; termina solo a los ${fmtMiles(p.metros!!)} m"
                     d == null -> "van; lo terminás con «Saltar paso»"
                     p.llegada -> "para que la cinta llegue"
                     else -> "quedan, de ${Formato.reloj(d.toDouble())}"

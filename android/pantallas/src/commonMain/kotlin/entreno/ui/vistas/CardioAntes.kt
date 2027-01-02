@@ -20,6 +20,7 @@ import entreno.nucleo.jsRound
 import entreno.nucleo.plano
 import entreno.ui.Destino
 import entreno.ui.Estado
+import entreno.ui.EstadoGps
 import entreno.ui.piezas.Boton
 import entreno.ui.piezas.Cabecera
 import entreno.ui.piezas.CampoNumero
@@ -50,11 +51,13 @@ fun CardioAntes(e: Estado, d: Destino.Antes) {
     val guiones by e.guiones.collectAsState()
     val prefs by e.cardio.collectAsState()
     val carreras by e.carreras.collectAsState()
+    val estadoGps by e.plataforma.gps.collectAsState()
     val libre = d.guion?.let { id -> guiones.find { it.id == id } }
     val tipo = d.tipo
     var lugar by remember(d) { mutableStateOf(tipo?.let { GuionesRotacion.lugarDe(it, r.parametros) } ?: libre?.let(::lugarDeGuion) ?: Lugar.CALLE) }
 
-    val guion: Guion? = if (tipo != null) GuionesRotacion.guionDe(tipo, lugar, r.parametros, r.kmhUmbral) else libre
+    val gps = prefs.gps && lugar == Lugar.CALLE && estadoGps == EstadoGps.LISTO
+    val guion: Guion? = if (tipo != null) GuionesRotacion.guionDe(tipo, lugar, r.parametros, r.kmhUmbral, gps) else libre
     val propuesta = tipo?.let { r.propuestas.getValue(it) }
     val titulo = propuesta?.let { p -> p.nombre + (p.tramos?.let { " · ${it.reps} × ${it.metros} m" } ?: "") } ?: libre?.nombre ?: "Guion"
     val pasos = guion?.let { runCatching { plano(it, lugar, 0) }.getOrNull() }
@@ -84,11 +87,18 @@ fun CardioAntes(e: Estado, d: Destino.Antes) {
                 t.toIntOrNull()?.takeIf { it >= 0 }?.let { v -> e.hacerCardio { preferencias { it.copy(margen = v) } } }
             }, 1.0)
         }
+        if (lugar == Lugar.CALLE) Column {
+            Interruptor("GPS", gps, { si ->
+                e.hacerCardio { preferencias { it.copy(gps = si) } }
+                if (si && estadoGps != EstadoGps.LISTO) e.plataforma.pedirGps()
+            })
+            if (prefs.gps && !gps) Texto(if (estadoGps == EstadoGps.APAGADO) "La ubicación del teléfono está apagada." else "Falta el permiso de ubicación precisa.", Tipo.chico, tenue = true)
+        }
         Metronomo(e, prefs.cadencia, carreras.filter { it.cadencia != null }.maxByOrNull { it.fecha }?.cadencia)
     }
     Boton(
         "Empezar",
-        { e.hacerCardio { empezar(Cardio.conCadencia(guion, prefs.cadencia), lugar, propuesta?.tipo ?: TipoCarrera.LIBRE, propuesta?.intervalos ?: "") } },
+        { e.hacerCardio { empezar(Cardio.conCadencia(guion, prefs.cadencia), lugar, propuesta?.tipo ?: TipoCarrera.LIBRE, propuesta?.intervalos ?: "", gps) } },
         Variante.PRIMARIO, icono = Iconos.Empezar, modifier = Modifier.fillMaxWidth(),
     )
 }

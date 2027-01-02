@@ -8,7 +8,11 @@ import kotlinx.serialization.Serializable
  */
 
 @Serializable
-enum class TipoEvento { INICIO, PAUSA, SIGUE, SALTAR, CORTAR, DESHACER, FIN }
+enum class TipoEvento {
+    INICIO, PAUSA, SIGUE, SALTAR, CORTAR, DESHACER, FIN,
+    /** Se cruzaron los metros del paso: lo escribe la guía, a la hora interpolada del cruce. */
+    META,
+}
 
 @Serializable
 data class EventoMarcha(val ts: Long, val tipo: TipoEvento)
@@ -24,6 +28,10 @@ data class MarchaEnCurso(
     val eventos: List<EventoMarcha>,
     /** Los intervalos de la propuesta, que van a la carrera (así se reconoce una progresiva). */
     val intervalos: String = "",
+    /** Si el teléfono graba el recorrido y mide los pasos por metros. */
+    val gps: Boolean = false,
+    /** Las vueltas de 400 m ya dichas, en segundos. */
+    val parciales: List<Double>? = null,
 )
 
 /** Lo que queda de una salida guiada: una foto del guion y lo que pasó, para volver a recorrerla. */
@@ -33,6 +41,8 @@ data class Guiada(
     val eventos: List<EventoMarcha>,
     val margen: Int = 0,
     val metros: List<Double>? = null,
+    /** Segundos de cada vuelta de 400 m del test, medidos con el teléfono. */
+    val parciales: List<Double>? = null,
 )
 
 /** Las preferencias de Cardio (ajuste `cardio`; va aparte de `ajustes`, que la PWA reescribe entero). */
@@ -45,6 +55,8 @@ data class PreferenciasCardio(
     val margen: Int = 10,
     /** Cadencia que propone el editor; null = sin metrónomo. */
     val cadencia: Int? = null,
+    /** Grabar el recorrido con el GPS del teléfono, en la calle. */
+    val gps: Boolean = false,
 )
 
 /** La prueba con fecha que se está preparando (ajuste `metaCardio`). */
@@ -72,11 +84,15 @@ data class Posicion(
     val extra: Boolean = false,
     val segundosExtra: Int = 0,
     val msExtra: Long = 0,
+    /** El último paso que terminó por sus metros; null si ninguno. */
+    val meta: MetaCruzada? = null,
 ) {
     companion object {
         val ANTES = Posicion(-1, 0, enPausa = false, terminada = false, totalActivo = 0)
     }
 }
+
+data class MetaCruzada(val paso: Int, val metros: Int, val segundos: Int)
 
 /** Lo que quedó hecho de los tramos que cuentan. */
 data class Hecho(
@@ -89,7 +105,7 @@ data class Hecho(
 
 const val MS_DESHACER = 5_000L
 
-private val DESHACIBLES = setOf(TipoEvento.CORTAR, TipoEvento.SALTAR, TipoEvento.FIN)
+private val DESHACIBLES = setOf(TipoEvento.CORTAR, TipoEvento.SALTAR, TipoEvento.FIN, TipoEvento.META)
 
 fun puedeDeshacer(eventos: List<EventoMarcha>, ahora: Long): Boolean {
     val ultimo = eventos.lastOrNull() ?: return false
@@ -125,6 +141,7 @@ private class Recorrido(private val plano: List<PasoPlano>) {
     var completos = 0
     var cortadoMs: Long? = null
     var cortadoKmh: Double? = null
+    var meta: MetaCruzada? = null
     /** Milisegundos activos en cada paso del plano. */
     val porPaso = LongArray(plano.size)
     /** La hora a la que empezó cada paso; null en los que no se llegó a hacer. */
@@ -213,6 +230,12 @@ private class Recorrido(private val plano: List<PasoPlano>) {
                 if (actual.segundos == null) completar()
                 ir(paso + 1, e.ts, ::aExtra)
             }
+            TipoEvento.META -> if (actual.metros != null) {
+                saltos++
+                completar()
+                meta = MetaCruzada(paso, actual.metros, jsRound(enPaso / 1000.0).toInt())
+                ir(paso + 1, e.ts, ::aExtra)
+            }
             TipoEvento.CORTAR -> {
                 saltos++
                 cortada = true
@@ -238,7 +261,7 @@ private fun recorrer(plano: List<PasoPlano>, eventos: List<EventoMarcha>, ahora:
 
 fun posicion(plano: List<PasoPlano>, eventos: List<EventoMarcha>, ahora: Long): Posicion {
     val r = recorrer(plano, eventos, ahora)
-    return Posicion(r.paso, (r.enPaso / 1000).toInt(), r.pausa, r.terminada, (r.activo / 1000).toInt(), r.saltos, r.cortada, r.enPaso, r.extra, (r.extraMs / 1000).toInt(), r.extraMs)
+    return Posicion(r.paso, (r.enPaso / 1000).toInt(), r.pausa, r.terminada, (r.activo / 1000).toInt(), r.saltos, r.cortada, r.enPaso, r.extra, (r.extraMs / 1000).toInt(), r.extraMs, r.meta)
 }
 
 /** Qué quedó olvidado: el extra sin «Terminar» o una pausa sin «Seguir». */
@@ -284,8 +307,8 @@ fun metrosEnCinta(plano: List<PasoPlano>, eventos: List<EventoMarcha>): Double? 
 }
 
 /** La hora de inicio de cada paso del plano, para recortar el registro del reloj (`ResumenFit.metrosPorPaso`). */
-fun iniciosDePasos(plano: List<PasoPlano>, eventos: List<EventoMarcha>): List<Long?> =
-    recorrer(plano, eventos, eventos.maxOfOrNull { it.ts } ?: 0).inicios.toList()
+fun iniciosDePasos(plano: List<PasoPlano>, eventos: List<EventoMarcha>, ahora: Long = eventos.maxOfOrNull { it.ts } ?: 0): List<Long?> =
+    recorrer(plano, eventos, ahora).inicios.toList()
 
 /** Segundos activos en los pasos abiertos (el test de 2.400 m): el tiempo que se anota del test. */
 fun segundosAbiertos(plano: List<PasoPlano>, eventos: List<EventoMarcha>): Int? {

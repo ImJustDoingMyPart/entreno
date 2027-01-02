@@ -22,7 +22,7 @@ object Cardio {
         when (val f = p.fin) {
             is Fin.Tiempo -> duracion(f.segundos).takeIf { conDuracion }
             Fin.Abierto -> "lo terminás vos"
-            is Fin.Distancia -> "${f.metros} m"
+            is Fin.Distancia -> "${Formato.kg(f.metros.toDouble())} m, con el GPS"
         },
         p.kmh?.let { "${fmt(it)} km/h" },
         p.rpe?.let { "RPE ${fmt(it)}" },

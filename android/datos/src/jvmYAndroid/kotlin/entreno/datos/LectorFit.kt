@@ -33,7 +33,7 @@ object LectorFit {
                     }
                     MesgNum.RECORD -> RecordMesg(m).let { r ->
                         val ts = r.timestamp ?: return@let
-                        registros += RegistroFit(ts.date.time, r.distance?.d(), r.positionLat != null)
+                        registros += RegistroFit(ts.date.time, r.distance?.d(), r.positionLat != null, r.positionLat?.grados(), r.positionLong?.grados())
                     }
                 }
             }
@@ -43,6 +43,9 @@ object LectorFit {
 
     /** El SDK de Java da `Float` y `Short`: 452,4 s llega como 452,39999… Se toma el decimal que escribió el reloj. */
     private fun Number.d(): Double = if (this is Float) toString().toDouble() else toDouble()
+
+    /** El FIT guarda los ángulos en semicírculos: 2^31 son 180 grados. */
+    private fun Int.grados(): Double = this * (180.0 / 2147483648.0)
 
     private fun sesion(s: SessionMesg): SesionFit {
         // El FIT guarda zancadas por minuto (y la fracción aparte): los pasos son el doble.

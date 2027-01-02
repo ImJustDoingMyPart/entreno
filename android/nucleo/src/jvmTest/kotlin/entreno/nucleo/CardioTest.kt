@@ -4,7 +4,6 @@ import entreno.nucleo.Salida.Decir
 import entreno.nucleo.Salida.Sonar
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -45,8 +44,9 @@ class CardioTest {
     }
 
     @Test
-    fun laDistanciaSeRechaza() {
-        assertFailsWith<IllegalArgumentException> { plano(Guion("d", "d", bloques = listOf(Paso("x", Fin.Distancia(400)))), Lugar.CALLE, 0) }
+    fun unPasoPorMetrosNoTieneDuracion() {
+        val p = plano(Guion("d", "d", bloques = listOf(Paso("x", Fin.Distancia(400)))), Lugar.CALLE, 0).single()
+        assertEquals(null to 400, p.segundos to p.metros)
     }
 
     @Test

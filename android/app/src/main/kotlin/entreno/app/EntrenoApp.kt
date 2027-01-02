@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.core.content.edit
 import entreno.datos.Acciones
 import entreno.datos.AccionesCardio
+import entreno.datos.Recorridos
 import entreno.datos.abrirBase
 import entreno.ui.Estado
 import kotlinx.coroutines.CoroutineScope
@@ -23,7 +24,9 @@ class EntrenoApp : Application() {
     val datos by lazy { abrirBase(getDatabasePath("entreno.db").absolutePath) }
     val respaldo by lazy { RespaldoAndroid(this) }
     val acciones by lazy { Acciones(datos, System::currentTimeMillis, { UUID.randomUUID().toString() }, alCerrar = { respaldo.guardar() }) }
-    val accionesCardio by lazy { AccionesCardio(datos, System::currentTimeMillis, { UUID.randomUUID().toString() }, alCerrar = { respaldo.guardar() }) }
+    /** Las coordenadas de las salidas, en la carpeta interna: no van al respaldo ni a `registro.jsonl`. */
+    val recorridos by lazy { Recorridos(filesDir) }
+    val accionesCardio by lazy { AccionesCardio(datos, System::currentTimeMillis, { UUID.randomUUID().toString() }, alCerrar = { respaldo.guardar() }, recorridos = recorridos) }
     /** La voz que eligió `GuiaVoz`, para mostrarla. */
     val vozActual = MutableStateFlow<String?>(null)
     /** La última vez que se usó la voz no había ninguna en español que ande sin red: se avisa en Ajustes. */

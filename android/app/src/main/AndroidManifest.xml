@@ -16,6 +16,15 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
+    <!-- El GPS de Cardio: se pide al prender su interruptor en «Antes», nunca al instalar. Sin él, todo lo demás anda igual. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <!-- Solo para bajar el mapa del recorrido (`MapaRecorrido.kt`). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
@@ -49,7 +58,7 @@
             </intent-filter>
         </activity>
 
-        <service android:name=".GuiaVoz" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+        <service android:name=".GuiaVoz" android:exported="false" android:foregroundServiceType="mediaPlayback|location" />
 
         <receiver android:name=".FinDescanso" android:exported="false" />
         <receiver android:name=".DesdeNotificacion" android:exported="false" />

@@ -61,6 +61,7 @@ object GuionesRotacion {
     private const val ENTRE_PASADAS_SEG = 90
     private const val ANTES_TEST_SEG = 120
     private const val TEST = "2.400 metros a fondo"
+    private const val TEST_GPS = "a fondo"
 
     private const val POR_MINUTO = 60
     private const val MS_POR_KMH = 3.6
@@ -78,10 +79,10 @@ object GuionesRotacion {
     /**
      * `kmhUmbral` es la velocidad con la que terminó el último umbral en cinta (`Cardio.velocidadUmbral`):
      * la voz pide esa para los tramos y para el final de la progresiva. Es una ayuda para guiar y no
-     * cambia qué toca.
+     * cambia qué toca. Con `gps`, el test termina solo al cruzar los 2.400 m.
      */
-    fun guionDe(tipo: TipoRot, lugar: Lugar, p: PlanCarrera.ParametrosRotacion, kmhUmbral: Double? = null): Guion? = when (tipo) {
-        TipoRot.ESPECIFICA -> if (!p.tocaTest) especifica(lugar, p.escalon) else if (lugar == Lugar.CALLE) test() else null
+    fun guionDe(tipo: TipoRot, lugar: Lugar, p: PlanCarrera.ParametrosRotacion, kmhUmbral: Double? = null, gps: Boolean = false): Guion? = when (tipo) {
+        TipoRot.ESPECIFICA -> if (!p.tocaTest) especifica(lugar, p.escalon) else if (lugar == Lugar.CALLE) test(gps) else null
         TipoRot.UMBRAL -> if (p.progresiva) progresiva(lugar, p.minFacil, kmhUmbral ?: UMBRAL_INICIAL_KMH) else umbral(lugar, p.pasoUmbral, kmhUmbral ?: UMBRAL_INICIAL_KMH)
         TipoRot.FACIL -> facil(lugar, p.minFacil)
         TipoRot.LARGA -> larga(lugar, p.minLarga)
@@ -125,13 +126,13 @@ object GuionesRotacion {
         )
     }
 
-    /** El test de 2.400 m, solo en la calle: el test es un paso abierto que termina el corredor. */
-    private fun test() = Guion(
+    /** El test de 2.400 m, solo en la calle: el test termina al cruzar los metros o, sin GPS, lo termina el corredor. */
+    private fun test(gps: Boolean) = Guion(
         "rotacion-test", "Test de 2.400 m",
         bloques = rampa(Lugar.CALLE) + listOf(
             Repetir(PASADAS_TEST, listOf(aVelocidad(Lugar.CALLE, "Pasada", PASADA_SEG, RITMO_KMH), suave(Lugar.CALLE, "Suave", ENTRE_PASADAS_SEG)), sinUltimo = true),
             suave(Lugar.CALLE, "Suave", ANTES_TEST_SEG),
-            Paso("Test", Fin.Abierto, texto = TEST),
+            if (gps) Paso("Test", Fin.Distancia(ProgresoCardio.METROS_TEST.toInt()), texto = TEST_GPS) else Paso("Test", Fin.Abierto, texto = TEST),
             calma(Lugar.CALLE),
         ),
     )

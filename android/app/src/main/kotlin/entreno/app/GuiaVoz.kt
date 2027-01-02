@@ -20,12 +20,14 @@ import entreno.nucleo.Locucion
 import entreno.nucleo.MarchaEnCurso
 import entreno.nucleo.Olvido
 import entreno.nucleo.PasoPlano
+import entreno.nucleo.Pista
 import entreno.nucleo.Posicion
 import entreno.nucleo.Salida
 import entreno.nucleo.olvido
 import entreno.nucleo.plano
 import entreno.nucleo.posicion
 import entreno.nucleo.puedeDeshacer
+import entreno.ui.EstadoGps
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -59,6 +61,15 @@ class GuiaVoz : Service() {
      */
     private var reiniciada = false
     private var muda = false
+
+    /**
+     * Si el servicio corre con el tipo `location`. Android solo lo da con la app a la vista: reiniciado por el
+     * sistema sigue sin GPS hasta que se abre la app.
+     */
+    private var conUbicacion = false
+    private val ubicacion by lazy { Ubicacion(this) { p -> entreno.recorridos.sumar(p); alPunto() } }
+    /** El paso por metros en curso: con cada punto se mira si hay algo que decir, sin leer la base. */
+    private var midiendo: Pair<MarchaEnCurso, List<PasoPlano>>? = null
 
     private lateinit var audio: AudioManager
     private lateinit var tts: TextToSpeech
@@ -102,7 +113,7 @@ class GuiaVoz : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         try {
-            startForeground(AvisoCardio.ID, mostrada ?: preparando(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+            alFrente(intent?.getBooleanExtra(GPS, false) == true)
         } catch (e: ForegroundServiceStartNotAllowedException) {
             // Se retoma al abrir la app.
             entreno.registro.anotar("voz-sin-servicio", "error" to e.message)
@@ -118,6 +129,25 @@ class GuiaVoz : Service() {
             guia = alcance.launch { guiar() }
         } else senal.trySend(Unit)
         return START_STICKY
+    }
+
+    /** Sin permiso, o si Android no da la ubicación desde el segundo plano, la guía sigue y el test queda abierto. */
+    private fun alFrente(gps: Boolean) {
+        val voz = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+        val aviso = mostrada ?: preparando()
+        conUbicacion = gps && Ubicacion.estado(this) != EstadoGps.SIN_PERMISO && runCatching {
+            startForeground(AvisoCardio.ID, aviso, voz or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
+        }.onFailure {
+            if (it !is SecurityException) throw it
+            entreno.registro.anotar("gps-sin-servicio", "error" to it.message)
+        }.isSuccess
+        if (!conUbicacion) startForeground(AvisoCardio.ID, aviso, voz)
+    }
+
+    private fun alPunto() {
+        val (m, pasos) = midiendo ?: return
+        val x = Pista.medir(pasos, m.eventos, entreno.recorridos.pista(), m.guion.deporte, System.currentTimeMillis()) ?: return
+        if (x.cruce != null || x.parciales.size > (m.parciales?.size ?: 0)) senal.trySend(Unit)
     }
 
     private fun prepararVoz() {
@@ -167,6 +197,11 @@ class GuiaVoz : Service() {
         var antes = Posicion.ANTES
         var mostrado: AvisoCardio.Clave? = null
         var ultima: MarchaEnCurso? = null
+        /** El paso al que ya se le avisó que no hay señal, y si se avisó que se perdió. */
+        var sinSenal = -1
+        var perdida = false
+        // Recién arrancada no hay puntos todavía: eso no es haber perdido la señal.
+        val arranque = System.currentTimeMillis()
         while (alcance.isActive) {
             val m: MarchaEnCurso = entreno.accionesCardio.cerrarOlvidada() ?: break
             ultima = m
@@ -185,10 +220,38 @@ class GuiaVoz : Service() {
                     if (m.voz && hayVoz) decir(Locucion.anuncio(pasos, donde.paso, m.velocidades), ahora)
                 }
             }
+            if (m.gps && conUbicacion && !donde.terminada) ubicacion.prender() else ubicacion.apagar()
+            val medicion = if (m.gps) Pista.medir(pasos, m.eventos, entreno.recorridos.pista(), m.guion.deporte, ahora) else null
+            midiendo = if (medicion == null) null else m to pasos
+            if (medicion?.cruce != null) {
+                entreno.registro.anotar("meta", "cruce" to medicion.cruce, "metros" to medicion.recorrido, "parciales" to medicion.parciales.joinToString(" "))
+                val tras = entreno.accionesCardio.meta(medicion.cruce!!, medicion.parciales)
+                // La vuelta que sigue la lee de la base y la anuncia.
+                if (tras != null && tras.eventos.size > m.eventos.size) continue
+            }
             for (salida in Locucion.cruces(pasos, antes, donde, m.velocidades)) when (salida) {
                 is Salida.Decir -> if (m.voz && hayVoz) decir(salida.texto, ahora - salida.atraso)
                 is Salida.Sonar -> if (!enLlamada()) entreno.plataforma.sonar(salida.sonido)
             }
+            if (medicion != null) {
+                val vueltas = medicion.parciales
+                if (vueltas.size > (m.parciales?.size ?: 0)) {
+                    entreno.accionesCardio.parciales(vueltas)
+                    val van = vueltas.size * Pista.METROS_PARCIAL
+                    // La última la dice el cruce, con el tiempo del test.
+                    if (van < medicion.metros && m.voz && hayVoz) decir(Locucion.parcial(van, vueltas.last()), ahora)
+                }
+                val sinPuntos = !medicion.conSenal && ahora - arranque > Pista.MS_HUECO
+                val callada = if (!medicion.senalAlEmpezar) Locucion.SIN_SENAL.takeIf { sinSenal != medicion.paso }
+                else Locucion.SENAL_PERDIDA.takeIf { sinPuntos && !perdida && !donde.enPausa }
+                if (!medicion.senalAlEmpezar) sinSenal = medicion.paso
+                perdida = sinPuntos
+                if (callada != null) {
+                    entreno.registro.anotar("sin-senal", "paso" to medicion.paso, "metros" to medicion.recorrido)
+                    if (m.voz && hayVoz) decir(callada, ahora)
+                }
+            }
+            if (donde.paso != antes.paso || donde.enPausa != antes.enPausa) entreno.recorridos.bajar()
             antes = donde
             // Un corte que terminó la salida se puede deshacer: hasta entonces, la guía espera.
             if (donde.terminada && !puedeDeshacer(m.eventos, ahora)) break
@@ -210,9 +273,14 @@ class GuiaVoz : Service() {
                 getSystemService(NotificationManager::class.java).notify(AvisoCardio.ID, aviso.mientras(m, pasos, donde, ahora, muda).also { mostrada = it })
             }
             val falta = Locucion.espera(pasos, m.eventos, donde, System.currentTimeMillis())
-            withTimeoutOrNull(minOf(falta ?: SIN_NOVEDAD_MS, SIN_NOVEDAD_MS)) { senal.receive() }
+            // Que se perdió la señal no lo avisa nadie: en un paso por metros se mira cada tanto.
+            val tope = if (medicion?.senalAlEmpezar == true && !donde.enPausa) Pista.MS_HUECO else SIN_NOVEDAD_MS
+            withTimeoutOrNull(minOf(falta ?: tope, tope)) { senal.receive() }
         }
         metronomo.marcar(null)
+        midiendo = null
+        ubicacion.apagar()
+        entreno.recorridos.bajar()
         // Terminada y sin guardar: la notificación lleva a la pantalla final.
         if (entreno.datos.leerMarcha() != null) ultima?.let(aviso::mostrarTerminada)
         // Que termine de hablar antes de irse.
@@ -234,6 +302,8 @@ class GuiaVoz : Service() {
 
     override fun onDestroy() {
         alcance.cancel()
+        ubicacion.apagar()
+        entreno.recorridos.bajar()
         tts.shutdown()
         metronomo.callar()
         audio.removeOnModeChangedListener(alCambiarModo)
@@ -243,6 +313,7 @@ class GuiaVoz : Service() {
     }
 
     companion object {
+        private const val GPS = "gps"
         private const val CADA_MS = 250L
         /** Aunque no toque nada, se vuelve a mirar: el reloj del teléfono puede haberse corregido. */
         private const val SIN_NOVEDAD_MS = 60_000L
@@ -260,7 +331,7 @@ class GuiaVoz : Service() {
             // Una pausa olvidada no necesita la guía hasta «Seguir».
             if (olvido(donde, m.eventos, ahora) != null) return
             // Android no deja arrancarlo con la app fuera de la vista; se retoma al abrirla.
-            runCatching { ctx.startForegroundService(Intent(ctx, GuiaVoz::class.java)) }
+            runCatching { ctx.startForegroundService(Intent(ctx, GuiaVoz::class.java).putExtra(GPS, m.gps)) }
                 .onFailure { ctx.entreno.registro.anotar("voz-sin-servicio", "error" to it.message) }
         }
     }

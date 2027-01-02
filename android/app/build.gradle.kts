@@ -53,4 +53,7 @@ dependencies {
     implementation("org.jetbrains.compose.runtime:runtime:1.13.0")
     implementation("org.jetbrains.compose.ui:ui:1.13.0")
     implementation("androidx.activity:activity-compose:1.13.0")
+    // El mapa del recorrido. La variante OpenGL y no la que elige el motor: las fallas por chip de los últimos
+    // lanzamientos son casi todas de Vulkan, y acá solo se dibuja una línea sobre un mapa plano.
+    implementation("org.maplibre.gl:android-sdk-opengl:13.9.0")
 }

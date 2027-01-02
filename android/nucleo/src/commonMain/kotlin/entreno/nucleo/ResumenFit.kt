@@ -25,8 +25,8 @@ data class SesionFit(
 
 data class VueltaFit(val distancia: Double?, val tiempoCrono: Double?, val tiempoTotal: Double?, val fc: Double?)
 
-/** Un registro por segundo: hora, metros acumulados y si trae posición (GPS). */
-data class RegistroFit(val ts: Long, val distancia: Double?, val conPosicion: Boolean)
+/** Un registro por segundo: hora, metros acumulados y, si trae posición (GPS), las coordenadas en grados. */
+data class RegistroFit(val ts: Long, val distancia: Double?, val conPosicion: Boolean, val lat: Double? = null, val lon: Double? = null)
 
 data class MensajesFit(val sesiones: List<SesionFit>, val vueltas: List<VueltaFit>, val registros: List<RegistroFit>)
 
@@ -70,6 +70,19 @@ object ResumenFit {
         )
     }
 
+    /** Por dónde fue, según el reloj. Vacío en cinta. */
+    fun recorrido(r: Importada): List<PuntoPista> = if (!r.gps) emptyList() else r.registros.mapNotNull { x ->
+        PuntoPista(x.ts, x.lat ?: return@mapNotNull null, x.lon ?: return@mapNotNull null)
+    }
+
+    /**
+     * La carrera que ya tiene los datos de este archivo: volver a importarlo recupera su recorrido y no crea
+     * otra. Se reconoce por lo que se copia tal cual del FIT.
+     */
+    fun yaImportada(carreras: List<Carrera>, r: Importada): Carrera? = carreras.lastOrNull {
+        it.fecha == r.fecha && it.fc == r.fc && (it.vueltas ?: emptyList()) == r.vueltas && (r.fc != null || r.vueltas.isNotEmpty())
+    }
+
     /** Un tramo afuera cuenta completo "desde los 390 m del archivo del reloj" ("Programa de running"): 390 de 400. */
     const val COMPLETO = 0.975
 
@@ -110,12 +123,16 @@ object ResumenFit {
             tramos = tramos.copy(reps = completos, cortado = cortado)
         }
         val cinta = c.lugar == Lugar.CINTA && c.distancia > 0
+        // El test que midió el teléfono queda como está: los metros del reloj van en `Guiada.metros`.
+        val delTelefono = c.tipo == TipoCarrera.TEST && c.medidoCon == MedidoCon.TELEFONO
         // Del test se anota la distancia del paso abierto, no la de toda la salida.
         val test = if (c.tipo == TipoCarrera.TEST && pasos != null && metros != null)
             pasos.indices.filter { pasos[it].segundos == null }.mapNotNull { metros[it] }.takeIf { it.isNotEmpty() }?.sum()
         else null
+        val manda = delTelefono || test == null && (cinta || !r.gps && c.distancia > 0)
         return c.copy(
-            distancia = test ?: if (cinta || !r.gps && c.distancia > 0) c.distancia else r.distancia,
+            distancia = if (manda) c.distancia else test ?: r.distancia,
+            medidoCon = if (manda) c.medidoCon else MedidoCon.RELOJ,
             fc = r.fc ?: c.fc,
             vueltas = r.vueltas.ifEmpty { c.vueltas },
             cadencia = r.cadencia ?: c.cadencia,

@@ -53,6 +53,8 @@ object Alto {
     val agarreAncho = 48.dp
     val agarreAlto = 6.dp
     val grafico = 160.dp
+    /** El recorrido en el detalle de una carrera. */
+    val mapa = 240.dp
     val trazo = 2.dp
     val punto = 3.dp
     /** Una pantalla que se desliza por dentro, dibujada en el muestrario. */
